@@ -1,6 +1,7 @@
 """FastAPI entry point: API under /api, the built React app on every other path."""
 import asyncio
 import logging
+import mimetypes
 import time
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator, Awaitable, Callable
@@ -62,6 +63,8 @@ async def security_headers(request: Request, call_next: Callable[[Request], Awai
 
 
 if STATIC_DIR.exists():
+    # The pdf.js worker is an ES module (.mjs); Python's mimetypes may not know the extension → text/plain → refused.
+    mimetypes.add_type("text/javascript", ".mjs")
     app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
 
     @app.get("/{path:path}", include_in_schema=False)

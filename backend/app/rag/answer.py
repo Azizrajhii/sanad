@@ -1,7 +1,9 @@
 """Grounded answer generation: prompt building, follow-up rewriting, citation validation."""
 import logging
 import re
+import threading
 import time
+from collections import OrderedDict
 from collections.abc import Iterator
 
 from app.config import MAX_HISTORY_TURNS
@@ -104,18 +106,73 @@ def source_payload(i: int, h: Hit) -> dict:
     }
 
 
+class AnswerCache:
+    """Small in-memory LRU of finished answers to first questions (no history), e.g. the suggested demo questions.
+
+    Saves LLM quota and makes repeated questions instant. Keyed by collection, its size and the normalised question,
+    so re-indexing or a different uploaded document never serves a stale answer.
+    """
+
+    def __init__(self, size: int = 256, ttl_s: int = 12 * 3600) -> None:
+        self._data: OrderedDict[tuple, tuple[float, dict]] = OrderedDict()
+        self._size, self._ttl = size, ttl_s
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def key(index: Index, question: str) -> tuple:
+        return (index.col.name, len(index.chunks), " ".join(question.lower().split()).rstrip(" ?!.؟"))
+
+    def get(self, key: tuple) -> dict | None:
+        with self._lock:
+            item = self._data.get(key)
+            if not item or time.time() - item[0] > self._ttl:
+                return None
+            self._data.move_to_end(key)
+            return item[1]
+
+    def put(self, key: tuple, done: dict) -> None:
+        with self._lock:
+            self._data[key] = (time.time(), done)
+            self._data.move_to_end(key)
+            while len(self._data) > self._size:
+                self._data.popitem(last=False)
+
+
+answer_cache = AnswerCache()
+
+
+def _replay(done: dict, t0: float) -> Iterator[dict]:
+    """Stream a cached answer in small pieces so the UI keeps its typing effect."""
+    for piece in re.findall(r"\S+\s*", done["answer"]):
+        yield {"type": "token", "text": piece}
+        time.sleep(0.012)
+    yield {**done, "cached": True, "latency_ms": int((time.perf_counter() - t0) * 1000)}
+
+
 def chat_events(index: Index, llm: LLMProvider, question: str, history: list[Turn]) -> Iterator[dict]:
     """Yield SSE payloads: token*, then one 'done' (or 'error')."""
     t0 = time.perf_counter()
+    cache_key = AnswerCache.key(index, question) if not history else None
+    if cache_key and (cached := answer_cache.get(cache_key)):
+        log.info("chat ok cached=true")
+        yield from _replay(cached, t0)
+        return
     try:
         query = standalone_question(llm, question, history)
+        t_ret = time.perf_counter()
         hits = retrieve(index, query)
+        retrieval_ms = int((time.perf_counter() - t_ret) * 1000)
         prompt = build_prompt(hits, query)
-        raw = []
-        for piece in llm.stream(SYSTEM_PROMPT, prompt):
-            raw.append(piece)
-            yield {"type": "token", "text": piece}
-        answer, cited = clean_citations("".join(raw), len(hits))
+        raw: list[str] = []
+        try:
+            for piece in llm.stream(SYSTEM_PROMPT, prompt):
+                raw.append(piece)
+                yield {"type": "token", "text": piece}
+            text = "".join(raw)
+        except LLMError as exc:  # stream dropped (network/quota): one non-streamed attempt; 'done' replaces partial text
+            log.warning("stream failed kind=%s, retrying once without streaming", exc.kind)
+            text = llm.complete(SYSTEM_PROMPT, prompt)
+        answer, cited = clean_citations(text, len(hits))
         if not cited and not is_not_found(answer):
             retry = llm.complete(SYSTEM_PROMPT, prompt + "\n\nReminder: every factual sentence must end with a [n] citation.")
             answer, cited = clean_citations(retry, len(hits))
@@ -125,9 +182,12 @@ def chat_events(index: Index, llm: LLMProvider, question: str, history: list[Tur
         return
     not_found = not cited and is_not_found(answer)
     latency = int((time.perf_counter() - t0) * 1000)
-    log.info("chat ok sources=%d cited=%d not_found=%s latency_ms=%d", len(hits), len(cited), not_found, latency)
-    yield {
+    log.info("chat ok sources=%d cited=%d not_found=%s retrieval_ms=%d latency_ms=%d", len(hits), len(cited), not_found, retrieval_ms, latency)
+    done = {
         "type": "done", "answer": answer, "not_found": not_found, "query": query, "latency_ms": latency,
         "sources": [source_payload(i, hits[i - 1]) for i in sorted(cited)],
         "retrieved": [source_payload(i, h) for i, h in enumerate(hits, start=1)],
     }
+    if cache_key and (cited or not_found):  # only well-formed answers are worth replaying
+        answer_cache.put(cache_key, done)
+    yield done

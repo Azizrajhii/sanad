@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 *.log
 frontend/demo-frames/
+frontend/demo-gif-failure.png

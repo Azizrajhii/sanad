@@ -9,6 +9,7 @@ import { Composer } from './components/Composer'
 import { DocumentsList } from './components/DocumentsList'
 import { UploadDialog } from './components/UploadDialog'
 import type { ViewerTarget } from './components/PdfViewer'
+import { ViewerBoundary } from './components/ViewerBoundary'
 
 // pdf.js is ~1 MB: load it only when a document is first opened.
 const PdfViewer = lazy(() => import('./components/PdfViewer').then((m) => ({ default: m.PdfViewer })))
@@ -59,10 +60,16 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
+  // Follow the streaming answer if the reader is near the bottom; always jump down when a new question is sent.
+  const asked = messages.filter((m) => m.role === 'user').length
+  const lastAsked = useRef(asked)
   useEffect(() => {
     const el = scroller.current
-    if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 240) el.scrollTo({ top: el.scrollHeight })
-  }, [messages])
+    if (!el) return
+    const newQuestion = asked !== lastAsked.current
+    lastAsked.current = asked
+    if (newQuestion || el.scrollHeight - el.scrollTop - el.clientHeight < 240) el.scrollTo({ top: el.scrollHeight })
+  }, [messages, asked])
 
   const open = useCallback(
     (docId: string, title: string, page: number, bboxes: Source['bboxes']) => {
@@ -103,9 +110,12 @@ export default function App() {
       </div>
       <div className="min-h-0 flex-1">
         {tab === 'viewer' && target ? (
-          <Suspense fallback={<div className="m-4 h-2/3 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />}>
-            <PdfViewer target={target} />
-          </Suspense>
+          <ViewerBoundary url={target.url}>
+            <Suspense fallback={<div className="m-4 h-2/3 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />}>
+              {/* key: a new document gets a fresh viewer (page count, page size) */}
+              <PdfViewer key={target.url} target={target} />
+            </Suspense>
+          </ViewerBoundary>
         ) : (
           <DocumentsList docs={docs} error={docsError} isSession={collection === 'session'} onOpen={(d) => open(d.doc_id, d.title, 1, [])} onUpload={() => setUploading(true)} />
         )}

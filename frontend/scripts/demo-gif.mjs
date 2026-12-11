@@ -11,6 +11,7 @@ mkdirSync(DIR, { recursive: true })
 
 const browser = await chromium.launch()
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage()
+page.on('pageerror', (e) => console.error('pageerror:', e.message))
 await page.goto(BASE)
 await page.getByRole('button', { name: 'Combien de jours de congé par an ?' }).waitFor()
 
@@ -28,27 +29,35 @@ const pause = (ms) => page.waitForTimeout(ms)
 const box = page.getByLabel('Your question')
 
 async function ask(q) {
+  const answered = await page.getByText('Copy answer').count()
   await box.click()
-  await box.pressSequentially(q, { delay: 45 })
+  await box.pressSequentially(q, { delay: 28 })
   await pause(300)
   await box.press('Enter')
-  await page.getByText('Copy answer').last().waitFor({ timeout: 60_000 })
+  await page.getByText('Copy answer').nth(answered).waitFor({ timeout: 60_000 }) // this answer, not a previous one
 }
 
-await pause(2200)
-await ask('Combien de jours de congé par an ?')
-await pause(2200)
-await page.getByRole('button', { name: /^Source 1:/ }).last().click()
-await page.getByTestId('highlight').first().waitFor()
-await pause(3500)
-await ask('What is the refund policy?')
-await pause(1500)
-await page.getByRole('button', { name: /^Source 1:/ }).last().click()
-await pause(3000)
-await ask('Quel est le salaire du directeur ?')
-await pause(3000)
-recording = false
-await recorder
+try {
+  await pause(1500)
+  await ask('Combien de jours de congé par an ?')
+  await pause(1500)
+  await page.getByRole('button', { name: /^Source 1:/ }).last().click()
+  await page.getByTestId('highlight').first().waitFor()
+  await pause(2500)
+  await ask('What is the refund policy?')
+  await pause(1000)
+  await page.getByRole('button', { name: /^Source 1:/ }).last().click()
+  await page.getByText(/highlighted passage on page 4/).waitFor()
+  await pause(2500)
+  await ask('Quel est le salaire du directeur ?')
+  await pause(2500)
+} catch (err) {
+  await page.screenshot({ path: `${DIR}/../demo-gif-failure.png` })
+  throw err
+} finally {
+  recording = false
+  await recorder
+}
 await browser.close()
 
 frames.forEach((f, i) => writeFileSync(`${DIR}/${String(i).padStart(4, '0')}_${f.t}.jpg`, f.buf))

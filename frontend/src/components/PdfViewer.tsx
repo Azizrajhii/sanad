@@ -22,6 +22,7 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
   const [numPages, setNumPages] = useState(0)
   const [width, setWidth] = useState(560)
   const [page0, setPage0] = useState({ w: 595, ratio: 842 / 595 })
+  const [sized, setSized] = useState(false) // true once a real page size is known
   const [visible, setVisible] = useState(target.page)
   const file = useMemo(() => ({ url: target.url }), [target.url])
 
@@ -37,15 +38,26 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
     return () => ro.disconnect()
   }, [])
 
-  // Scroll to the cited passage whenever a citation is clicked (nonce changes) or the document finishes loading.
+  // Scroll to the cited passage when a citation is clicked (nonce) and keep it there while the layout settles
+  // (drawer opening, page size arriving) — but never after the user has scrolled the viewer themselves.
+  const lastNonce = useRef(target.nonce)
+  const userMoved = useRef(false)
+  const markUserMoved = () => {
+    userMoved.current = true
+  }
   useEffect(() => {
     const el = scroller.current
     if (!el || !numPages) return
+    const isNew = lastNonce.current !== target.nonce
+    lastNonce.current = target.nonce
+    if (isNew) userMoved.current = false
+    else if (userMoved.current) return
     const firstBox = target.bboxes[0]
     const y = (target.page - 1) * stride + (firstBox ? firstBox[1] * scale - 96 : 0)
     setVisible(target.page)
-    requestAnimationFrame(() => el.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }))
-  }, [target.nonce, target.page, numPages, stride, scale, target.bboxes])
+    // smooth only for a new citation in an already-open document; jump instantly while the document lays out
+    requestAnimationFrame(() => el.scrollTo({ top: Math.max(0, y), behavior: isNew ? 'smooth' : 'instant' }))
+  }, [target.nonce, numPages, sized, width]) // stride/scale derive from width/sized
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -64,7 +76,11 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
       <div
         ref={scroller}
         onScroll={(e) => setVisible(Math.floor((e.currentTarget.scrollTop + stride / 3) / stride) + 1)}
-        className="min-h-0 flex-1 overflow-y-auto bg-slate-100 px-4 py-4 dark:bg-slate-900/60"
+        onWheel={markUserMoved}
+        onTouchStart={markUserMoved}
+        onPointerDown={markUserMoved}
+        onKeyDown={markUserMoved}
+        className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-slate-100 px-4 py-4 dark:bg-slate-900/60"
         data-testid="pdf-scroller"
       >
         <Document
@@ -85,7 +101,11 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
                     renderTextLayer={false}
                     renderAnnotationLayer={false}
                     loading=""
-                    onLoadSuccess={(p) => n === 1 && setPage0({ w: p.originalWidth, ratio: p.originalHeight / p.originalWidth })}
+                    onLoadSuccess={(p) => {
+                      const ratio = p.originalHeight / p.originalWidth
+                      setPage0((cur) => (cur.w === p.originalWidth && cur.ratio === ratio ? cur : { w: p.originalWidth, ratio }))
+                      setSized(true)
+                    }}
                   />
                 )}
                 {n === target.page &&

@@ -17,9 +17,32 @@ test('visitor asks a suggested question, gets a cited answer and sees the highli
 
   // citation pill inside the answer opens the viewer at the cited page with a highlight
   await page.getByRole('button', { name: /^Source 1:/ }).first().click()
-  await expect(page.getByTestId('highlight').first()).toBeVisible()
+  await expect(page.getByTestId('highlight').first()).toBeInViewport()
   await expect(page.locator('[data-page] canvas').first()).toBeVisible()
 
+  expect(errors).toEqual([])
+})
+
+test('switching from a long to a shorter document keeps the viewer working', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'documents panel flow is covered on desktop')
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await page.getByRole('button', { name: /Règlement intérieur.*9 pages/ }).click()
+  await expect(page.locator('[data-page="1"] canvas')).toBeVisible()
+  await page.getByTestId('pdf-scroller').hover()
+  await page.mouse.wheel(0, 20000) // a real gesture, so the viewer stops re-centering on the citation
+  await expect(page.locator('[data-page="9"] canvas')).toBeVisible()
+  await page.getByRole('tab', { name: 'Documents' }).click()
+  await page.getByRole('button', { name: /FAQ Clients.*5 pages/ }).click()
+  await expect(page.getByText('Page 1 of 5')).toBeVisible()
+  await expect(page.locator('[data-page="1"] canvas')).toBeVisible()
+
+  // a citation into a third document lands on the cited page, highlight on screen
+  await page.getByRole('button', { name: 'What is the probation period?' }).click()
+  await page.getByRole('button', { name: /^Source 1:/ }).first().click()
+  await expect(page.getByText(/highlighted passage on page 2/)).toBeVisible()
+  await expect(page.getByTestId('highlight').first()).toBeInViewport()
   expect(errors).toEqual([])
 })
 

@@ -49,3 +49,11 @@ Short, dated record of choices made while building Sanad unattended.
 - Each chunk is embedded as `passage: {doc title} — {section heading}\n{text}` so the section context helps retrieval; the stored/displayed text is the plain paragraph text.
 - **BM25 persistence**: Chroma persists the chunk texts and metadata; the BM25 index is rebuilt from them in memory at startup (milliseconds for this corpus). One source of truth, nothing to keep in sync.
 - Uploaded PDFs go to an **in-memory Chroma client** (`EphemeralClient`) per session, so they disappear on restart by construction; a background task removes sessions older than 1 hour, and the upload folder is wiped at startup.
+
+## Phase 9 — robustness found while recording the demo
+- **Gemini free tier is tiny for `gemini-3.5-flash`: 20 requests/day per project.** It ran out during the evals. The app therefore has a **circuit breaker**: after a 429 the model is skipped for 10 minutes and requests go straight to `gemini-3.5-flash-lite` instead of failing each time first. A public demo needs a billing-enabled key or `GEMINI_MODEL=gemini-3.5-flash-lite` as primary (see PROGRESS → Needs Aziz).
+- **Answer cache**: questions asked without history (the suggested questions, typically) are cached per collection (LRU 256, 12 h; key includes the chunk count so a re-ingest invalidates it). A cached answer is replayed with the same token stream so the UI looks the same. Only cited or honest not-found answers are cached, never errors.
+- **Stream drop recovery**: if the Gemini stream fails after it started, the answer is retried once with a non-streamed call instead of showing half an answer.
+- **`.mjs` MIME type**: Windows' registry maps `.mjs` to `text/plain`, so the pdf.js worker was refused in the production build. `mimetypes.add_type("text/javascript", ".mjs")` at startup + a test.
+- **PDF viewer**: re-keyed by document URL (switching from a 9-page to a 5-page PDF used to ask for page 9 → white screen), wrapped in its own error boundary, and it re-centres on the cited passage while the layout settles (mobile drawer opening, page size arriving) — but never after the user has scrolled it (wheel/touch/pointer/key).
+- Logged retrieval time separately from total latency: retrieval + rerank is ~0.5 s on CPU; the rest is the LLM.
