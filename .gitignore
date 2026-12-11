@@ -10,3 +10,4 @@ backend/app/static/
 test-results/
 playwright-report/
 *.log
+frontend/demo-frames/

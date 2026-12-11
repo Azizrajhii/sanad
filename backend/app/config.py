@@ -17,7 +17,7 @@ STATIC_DIR = Path(os.getenv("STATIC_DIR", BACKEND_DIR / "app" / "static"))
 
 EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
 RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")
-USE_RERANKER = os.getenv("USE_RERANKER", "0") == "1"
+USE_RERANKER = os.getenv("USE_RERANKER", "1") == "1"  # +0.6 s on CPU, best eval scores (DECISIONS.md, phase 6)
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 # gemini-2.5-flash is closed to new API keys (404 "no longer available to new users") — see DECISIONS.md.

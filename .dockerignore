@@ -1,0 +1,16 @@
+.git
+.env
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+backend/data
+backend/app/static
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+portfolio-assets
+eval
+deploy
+*.md
+!frontend/**/*.md

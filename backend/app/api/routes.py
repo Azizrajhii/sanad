@@ -81,6 +81,8 @@ def chat(body: ChatRequest, request: Request) -> StreamingResponse:
 async def upload(request: Request, file: UploadFile = File(...), session_id: str = Form(...)) -> StreamingResponse:
     if not _SESSION_RE.match(session_id):
         raise HTTPException(400, "Invalid session id.")
+    if int(request.headers.get("content-length") or 0) > MAX_UPLOAD_BYTES + 64 * 1024:  # multipart overhead
+        raise HTTPException(413, "File too large: the limit is 10 MB.")
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "File too large: the limit is 10 MB.")

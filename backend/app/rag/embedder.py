@@ -3,6 +3,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from app import config
 from app.config import EMBED_MODEL, RERANK_MODEL
 
 
@@ -34,3 +35,5 @@ def rerank_scores(query: str, passages: list[str]) -> list[float]:
 
 def warm_up() -> None:
     embed_query("warm up")
+    if config.USE_RERANKER:
+        rerank_scores("warm up", ["warm up"])

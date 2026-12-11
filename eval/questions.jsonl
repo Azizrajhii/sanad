@@ -1,0 +1,35 @@
+{"id": "q01", "lang": "fr", "question": "Combien de jours de congé payé par an ?", "expected_doc": "reglement-interieur-nova", "expected_page": 4, "expected_facts": ["24"]}
+{"id": "q02", "lang": "fr", "question": "Combien de jours de télétravail par semaine sont autorisés ?", "expected_doc": "reglement-interieur-nova", "expected_page": 3, "expected_facts": ["2 jours"]}
+{"id": "q03", "lang": "fr", "question": "Quel est le plafond de remboursement pour un repas d'affaires avec un client ?", "expected_doc": "reglement-interieur-nova", "expected_page": 6, "expected_facts": ["120 TND"]}
+{"id": "q04", "lang": "en", "question": "What is the mileage allowance when I use my personal car for work?", "expected_doc": "reglement-interieur-nova", "expected_page": 6, "expected_facts": ["0,450"]}
+{"id": "q05", "lang": "fr", "question": "Dans quel délai faut-il envoyer le certificat médical ?", "expected_doc": "reglement-interieur-nova", "expected_page": 5, "expected_facts": ["48 heures"]}
+{"id": "q06", "lang": "fr", "question": "Pendant combien de jours le salaire est-il maintenu en cas d'arrêt maladie ?", "expected_doc": "reglement-interieur-nova", "expected_page": 5, "expected_facts": ["15", "100 %"]}
+{"id": "q07", "lang": "fr", "question": "Quels sont les horaires de travail pendant le Ramadan ?", "expected_doc": "reglement-interieur-nova", "expected_page": 1, "expected_facts": ["14h30"]}
+{"id": "q08", "lang": "fr", "question": "Quelle est la tolérance de retard à l'arrivée ?", "expected_doc": "reglement-interieur-nova", "expected_page": 2, "expected_facts": ["15 minutes"]}
+{"id": "q09", "lang": "fr", "question": "Quel est le montant de l'indemnité de télétravail ?", "expected_doc": "reglement-interieur-nova", "expected_page": 3, "expected_facts": ["40 TND"]}
+{"id": "q10", "lang": "fr", "question": "Quelle doit être la longueur minimale d'un mot de passe ?", "expected_doc": "reglement-interieur-nova", "expected_page": 8, "expected_facts": ["12 caractères"]}
+{"id": "q11", "lang": "fr", "question": "Quelles sont les sanctions disciplinaires possibles ?", "expected_doc": "reglement-interieur-nova", "expected_page": 9, "expected_facts": ["avertissement", "mise à pied", "licenciement"]}
+{"id": "q12", "lang": "fr", "question": "Combien de jours de congé non pris peut-on reporter sur l'année suivante ?", "expected_doc": "reglement-interieur-nova", "expected_page": 4, "expected_facts": ["6", "31 mars"]}
+{"id": "q13", "lang": "fr", "question": "Combien coûte la formule Business de NovaDesk ?", "expected_doc": "faq-clients-nova", "expected_page": 1, "expected_facts": ["149 TND"]}
+{"id": "q14", "lang": "en", "question": "What is the refund policy?", "expected_doc": "faq-clients-nova", "expected_page": 4, "expected_facts": ["30", "14"]}
+{"id": "q15", "lang": "fr", "question": "Quelles sont les heures du support ?", "expected_doc": "faq-clients-nova", "expected_page": 3, "expected_facts": ["18h", "13h"]}
+{"id": "q16", "lang": "en", "question": "Where is customer data stored?", "expected_doc": "faq-clients-nova", "expected_page": 5, "expected_facts": ["Tunis", "Frankfurt"]}
+{"id": "q17", "lang": "en", "question": "How long does it take to delete my account?", "expected_doc": "faq-clients-nova", "expected_page": 5, "expected_facts": ["7", "30"]}
+{"id": "q18", "lang": "en", "question": "How long is the free trial?", "expected_doc": "faq-clients-nova", "expected_page": 1, "expected_facts": ["14"]}
+{"id": "q19", "lang": "fr", "question": "Quel est le préavis de résiliation du contrat ?", "expected_doc": "contrat-de-service-nova", "expected_page": 6, "expected_facts": ["60 jours"]}
+{"id": "q20", "lang": "fr", "question": "Quelles sont les pénalités en cas de retard de paiement ?", "expected_doc": "contrat-de-service-nova", "expected_page": 3, "expected_facts": ["1,5 %", "100 TND"]}
+{"id": "q21", "lang": "en", "question": "What availability does the service contract guarantee?", "expected_doc": "contrat-de-service-nova", "expected_page": 4, "expected_facts": ["99,5"]}
+{"id": "q22", "lang": "fr", "question": "Quelle est la durée initiale du contrat ?", "expected_doc": "contrat-de-service-nova", "expected_page": 2, "expected_facts": ["24 mois"]}
+{"id": "q23", "lang": "fr", "question": "Combien de temps dure l'obligation de confidentialité après la fin du contrat ?", "expected_doc": "contrat-de-service-nova", "expected_page": 5, "expected_facts": ["5 ans"]}
+{"id": "q24", "lang": "fr", "question": "Quel est le montant de la redevance mensuelle prévue au contrat ?", "expected_doc": "contrat-de-service-nova", "expected_page": 2, "expected_facts": ["4 800"]}
+{"id": "q25", "lang": "en", "question": "What is the probation period?", "expected_doc": "employee-handbook-nova-en", "expected_page": 2, "expected_facts": ["3 months", "6 months"]}
+{"id": "q26", "lang": "en", "question": "What is the annual training budget per employee?", "expected_doc": "employee-handbook-nova-en", "expected_page": 4, "expected_facts": ["1,500"]}
+{"id": "q27", "lang": "en", "question": "What is the maximum annual performance bonus?", "expected_doc": "employee-handbook-nova-en", "expected_page": 3, "expected_facts": ["10%"]}
+{"id": "q28", "lang": "derja", "question": "9addech men nhar congé 3andi fel 3am ?", "expected_doc": "reglement-interieur-nova", "expected_page": 4, "expected_facts": ["24"]}
+{"id": "q29", "lang": "derja", "question": "9addech ynajem ykoun el remboursement mta3 repas m3a client ?", "expected_doc": "reglement-interieur-nova", "expected_page": 6, "expected_facts": ["120"]}
+{"id": "q30", "lang": "derja", "question": "9addech el préavis bech nfasa5 el contrat ?", "expected_doc": "contrat-de-service-nova", "expected_page": 6, "expected_facts": ["60"]}
+{"id": "u01", "lang": "fr", "question": "Quel est le salaire du directeur ?", "expected": "not_found"}
+{"id": "u02", "lang": "en", "question": "Does Nova Systems offer stock options to employees?", "expected": "not_found"}
+{"id": "u03", "lang": "fr", "question": "Combien d'employés travaillent chez Nova Systems ?", "expected": "not_found"}
+{"id": "u04", "lang": "en", "question": "What is the company's annual revenue?", "expected": "not_found"}
+{"id": "u05", "lang": "fr", "question": "Y a-t-il une salle de sport dans les locaux ?", "expected": "not_found"}

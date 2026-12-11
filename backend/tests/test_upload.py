@@ -43,6 +43,19 @@ def test_upload_rejects_non_pdf_and_bad_session(client: TestClient, tmp_path: Pa
     assert _upload(client, good, "../../etc").status_code == 400
 
 
+def test_upload_rejects_large_file(client: TestClient, tmp_path: Path) -> None:
+    big = tmp_path / "big.pdf"
+    big.write_bytes(b"%PDF-1.4\n" + b"0" * (10 * 1024 * 1024 + 1))
+    assert _upload(client, big, uuid.uuid4().hex).status_code == 413
+
+
+def test_upload_rate_limit(client: TestClient, tmp_path: Path) -> None:
+    junk = tmp_path / "junk.pdf"
+    junk.write_bytes(b"not a pdf")
+    codes = [_upload(client, junk, uuid.uuid4().hex).status_code for _ in range(6)]
+    assert codes == [415] * 5 + [429]
+
+
 def test_upload_rejects_too_many_pages(client: TestClient, tmp_path: Path) -> None:
     big = make_pdf(tmp_path / "big.pdf", [[f"page {i}"] for i in range(51)])
     assert _upload(client, big, uuid.uuid4().hex).status_code == 400

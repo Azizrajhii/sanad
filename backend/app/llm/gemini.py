@@ -1,4 +1,4 @@
-"""Google Gemini through the official google-genai SDK, with a lighter fallback model on rate limits."""
+"""Google Gemini through the official google-genai SDK, with a lighter fallback model on rate limits or outages."""
 from collections.abc import Iterator
 
 from google import genai
@@ -20,7 +20,7 @@ class GeminiLLM:
     def _config(model: str, system: str) -> types.GenerateContentConfig:
         return types.GenerateContentConfig(
             system_instruction=system,
-            temperature=0.1,
+            temperature=0.0,
             max_output_tokens=1024,
             # No hidden reasoning tokens = faster answers; "-lite" models reject this setting.
             thinking_config=None if model.endswith("-lite") else types.ThinkingConfig(thinking_budget=0),
@@ -42,9 +42,8 @@ class GeminiLLM:
                         yield part.text
                 return
             except Exception as exc:  # noqa: BLE001 - surface every SDK/network failure as LLMError
-                err = self._wrap(exc)
-                if started or err.kind != "rate_limit" or i == len(self._models) - 1:
-                    raise err from exc
+                if started or i == len(self._models) - 1:
+                    raise self._wrap(exc) from exc  # otherwise: rate limit or outage before any token → try the fallback
 
     def complete(self, system: str, prompt: str) -> str:
         for i, model in enumerate(self._models):
@@ -52,7 +51,6 @@ class GeminiLLM:
                 res = self._client.models.generate_content(model=model, contents=prompt, config=self._config(model, system))
                 return res.text or ""
             except Exception as exc:  # noqa: BLE001
-                err = self._wrap(exc)
-                if err.kind != "rate_limit" or i == len(self._models) - 1:
-                    raise err from exc
+                if i == len(self._models) - 1:
+                    raise self._wrap(exc) from exc
         return ""
