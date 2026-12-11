@@ -103,3 +103,16 @@ v1.0 had torch plus two local models in the process. v1.1 is bounded by Python, 
 | Average latency | 1.90 s | **0.87 s** |
 
 No tuning of chunk size, RRF weights or top-k was needed.
+
+### v1.1 — GitHub and Render (steps 4–5)
+- **Secret scan.** `git log -p --all` was checked for `AIza…`/`hf_…` patterns *and* for the literal values of every key in `.env`: none found, and `.env` was never tracked. A stray `deploy/push.err` (a traceback from the failed Hugging Face push) had been committed. It contained only function names and project paths, no secrets, and was removed the next commit. `*.err` is now ignored.
+- **Public repo** https://github.com/Azizrajhii/sanad, created with `gh` (already authenticated), MIT licence.
+- **Rate-limit key fixed.** With `--forwarded-allow-ips='*'`, uvicorn takes the *first* `X-Forwarded-For` entry, which the client can set, so anyone could get past the per-IP limit and burn the Gemini quota. The limiter now uses the *last* entry, the one Render's proxy appends, and the image no longer passes `--proxy-headers`. A unit test covers it.
+- **Docker image verified in CI** (Docker isn't installed on this machine). `.github/workflows/ci.yml` runs pytest, builds the image, checks that torch, transformers, sentence-transformers, chromadb and onnxruntime are absent, then starts the container with `--memory 512m --cpus 0.5` and **no API key**. Results on GitHub's runner:
+  - cold start to healthy: **2.7 s**
+  - container memory after a chat: **62.5 MiB**
+  - `/api/health` reports 4 documents, and the SPA and a PDF are served
+  - a suggested question is answered from the pre-computed file
+- **Image size: 553 MB** as `docker image ls` reports it. Most of it is the `python:3.12-slim` base, PyMuPDF (116 MB, the MuPDF C library itself), numpy (66 MB) and the Google SDK. The frontend, index and app add about 3 MB. PyMuPDF's unused declared dependencies (onnxruntime, networkx, pymupdf4llm) are skipped with `--no-deps`, there are no build tools in the final stage, and bytecode is pre-compiled so a 0.1-CPU cold start doesn't compile the app.
+- **Render.** The Blueprint is a free plan in Frankfurt with a health check on `/api/health`. `GEMINI_API_KEY` is declared with `sync: false`, so it's entered in the dashboard. `VITE_UPWORK_URL` is set as a variable and also as the Dockerfile's build-arg default. **There is no `RENDER_API_KEY` in `.env`**, so the service wasn't created through the API. DEPLOY.md has the click-by-click Blueprint steps and the cron-job.org keep-alive.
+- **Hugging Face removed.** Docker Spaces need PRO (`402`), so `deploy/push_space.py` and its Space README were deleted, and the docs now cover Render only. Koyeb was never in the docs (it's closed to new accounts).

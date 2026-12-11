@@ -23,3 +23,4 @@ frontend/demo-gif-failure.png
 .mypy_cache/
 .ruff_cache/
 eval/*.tmp.md
+PROMPT*.md
