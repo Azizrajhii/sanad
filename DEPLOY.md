@@ -1,79 +1,55 @@
-# Deploying Sanad (≈10 minutes)
+# Deploying Sanad
 
-Sanad ships as **one Docker image** (FastAPI serves the API and the React app on port 7860). The recommended host is a
-**Hugging Face Space (Docker SDK, free CPU: 2 vCPU / 16 GB RAM)**. The image downloads both local models and pre-indexes
-the demo PDFs at build time, so the first visitor gets an answer immediately.
+Sanad ships as **one Docker image**: FastAPI serves the API and the built React app on `$PORT` (default 10000). The image holds no ML model, and the demo index is pre-computed, so it starts in seconds and stays around 125 MB of RAM. That fits **Render's free web service** (512 MB RAM, 0.1 CPU, no credit card).
 
-## Option A — Hugging Face Spaces, one command (recommended)
+The only secret is `GEMINI_API_KEY`, a free key from https://aistudio.google.com/apikey. You enter it in the Render dashboard; it is never committed.
 
-1. **Create a write token**: https://huggingface.co/settings/tokens → *Create new token* → type **Write** → copy it.
-2. **Add three lines to `D:\sanad\.env`** (the file is git-ignored; never commit it):
-   ```
-   HF_TOKEN=hf_xxxxxxxxxxxxxxxxx
-   HF_SPACE=<your-hf-username>/sanad
-   VITE_PORTFOLIO_URL=https://your-portfolio.example     # optional, footer link
-   VITE_UPWORK_URL=https://www.upwork.com/freelancers/~... # optional, footer link
-   ```
-   (`GEMINI_API_KEY` is already there.)
-3. **Push** from the repo root (PowerShell):
-   ```powershell
-   cd D:\sanad
-   backend\.venv\Scripts\python.exe deploy\push_space.py
-   ```
-   The script creates the Space (Docker SDK) if needed, stores `GEMINI_API_KEY` as a **Space secret**, uploads only the
-   files the build needs (tracked by git, so `.env` can never be uploaded), waits for the build (first build ≈ 8–12 min) and
-   asks a test question to the live URL.
-4. **Live URL**: `https://<your-hf-username>-sanad.hf.space` (also embedded at `https://huggingface.co/spaces/<user>/sanad`).
-   Paste it in the README, `portfolio-assets/upwork-portfolio.md` and your portfolio site.
+## Render (free)
 
-> Footer links are baked into the frontend at build time: the script stores `VITE_PORTFOLIO_URL` / `VITE_UPWORK_URL` as
-> Space *variables*, which Hugging Face passes to the Docker build as build args.
+The repository contains a Blueprint (`render.yaml`): one free Docker web service in Frankfurt, with a health check on `/api/health`.
 
-## Option A' — Hugging Face Spaces, by hand (no script)
+1. Go to https://dashboard.render.com and **sign up with GitHub**. No card is needed for the free plan.
+2. Click **New** (top right), then **Blueprint**.
+3. **Connect the `sanad` repository.** If it isn't listed, click *Configure account* and give Render access to it.
+4. Render reads `render.yaml` and shows one service, **sanad** (Docker, Free, Frankfurt). Enter a Blueprint name (e.g. `sanad`).
+5. In the environment section, paste your key into **`GEMINI_API_KEY`**. The other variables (`GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash`, `VITE_UPWORK_URL`) are already filled in.
+6. Click **Apply**. The first build takes about 5–8 minutes: it builds the frontend, installs the Python packages and copies the index.
+7. When the service shows **Live**, open its URL, `https://sanad-xxxx.onrender.com`. Check that:
+   - `https://<service>.onrender.com/api/health` returns `{"status":"ok","documents":4}`
+   - clicking a suggested question gives an instant cited answer (it's pre-computed)
+   - asking your own question, e.g. *"Quelle est la tolérance de retard à l'arrivée ?"*, gives a cited answer in a second or two.
 
-1. https://huggingface.co/new-space → name `sanad` → SDK **Docker** → template **Blank** → hardware **CPU basic (free)** → *Create*.
-2. Space → **Settings → Variables and secrets → New secret**: `GEMINI_API_KEY` = your key.
-3. Push the code:
-   ```powershell
-   cd D:\sanad
-   git remote add space https://huggingface.co/spaces/<user>/sanad
-   copy deploy\hf-space-README.md README.md   # the Space needs its YAML header in README.md
-   git add README.md; git commit -m "chore: HF Space README"
-   git push space main      # username = your HF username, password = the write token
-   git reset --hard HEAD~1  # restore the project README locally (the Space keeps its own)
-   ```
-   (PDFs are small; if the push is refused for binary files, run `git lfs install` and `git lfs track "*.pdf"` first.)
-4. Watch **Logs** on the Space page until it says `ready docs=4`, then open the App tab.
+Every push to `main` redeploys automatically (`autoDeploy: true`). To change a variable later, open the service, then **Environment**, then **Save, rebuild and deploy**.
 
-## Option B — Render (alternative)
+**Footer links:** `VITE_UPWORK_URL` and `VITE_PORTFOLIO_URL` are read when the frontend is built. Render passes service environment variables to the Docker build as build arguments of the same name. Add `VITE_PORTFOLIO_URL` in **Environment** if you want a portfolio link.
 
-`render.yaml` is a Render Blueprint: Dashboard → **New → Blueprint** → connect the GitHub repo → set `GEMINI_API_KEY` when
-asked. Torch + the two local models need ~1.5 GB of RAM, so the free 512 MB instance is too small: use the **Starter**
-plan. Render injects `PORT`; the container listens on it automatically.
+### Keep it awake
 
-## Option C — any Docker host / your own machine
+A free Render service sleeps after 15 minutes without traffic, and the next visitor then waits about a minute. A free external ping every 10 minutes keeps it awake. One service running all month (about 730 hours) fits inside Render's 750 free instance hours.
+
+1. Sign up at https://cron-job.org (free).
+2. Click **Create cronjob**:
+   - **Title:** `sanad keep-alive`
+   - **URL:** `https://<service>.onrender.com/api/health`
+   - **Schedule:** every **10 minutes**
+3. Save. `/api/health` is cheap: it makes no LLM or embedding call and doesn't count against the Gemini quota.
+
+### If something goes wrong
+
+- **Build fails:** open the service, then **Events**, then the failed deploy's logs. The GitHub Actions workflow (`.github/workflows/ci.yml`) builds the same image on every push, so a broken Dockerfile shows up there first.
+- **Answers fail with "busy" or "rate limit":** the Gemini free-tier quota is used up for the day or minute. Suggested questions keep working, because they're pre-computed. Wait, or enable billing on the Google AI Studio project.
+- **Upload fails:** uploads need the embedding API. The free tier counts each text in a batch, so a 20-page PDF can take up to a minute while the app backs off.
+
+## Run the image locally
 
 ```bash
 docker build -t sanad .
-docker run -p 7860:7860 -e GEMINI_API_KEY=your-key sanad
-# open http://localhost:7860
+docker run -p 10000:10000 -e GEMINI_API_KEY=your-key sanad
+# open http://localhost:10000
 ```
-Smoke test against the container: `cd frontend && BASE_URL=http://localhost:7860 npx playwright test`.
 
-## Configuration reference
+To smoke-test it: `cd frontend && BASE_URL=http://localhost:10000 npx playwright test`.
 
-| Variable | Default | Meaning |
-|---|---|---|
-| `GEMINI_API_KEY` | — | Google AI Studio key (free tier works). Without it the app runs with an offline demo LLM. |
-| `LLM_PROVIDER` | `gemini` if a key is set, else `fake` | `gemini` · `fake` (offline) · `openai` / `anthropic` (stubs, not implemented) |
-| `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash` / `gemini-3.5-flash-lite` | The fallback is used when the main model is rate-limited or down. |
-| `USE_RERANKER` | `1` | Cross-encoder reranking (+~0.6 s, best eval scores). `0` to disable. |
-| `VITE_PORTFOLIO_URL`, `VITE_UPWORK_URL` | `#` | Footer links (build time). |
+## Other hosts
 
-## Troubleshooting
-
-- **"The AI model is rate-limited"**: the Gemini free tier has a per-minute quota; the app falls back to the lite model,
-  and the visitor gets a *Retry* button. Wait a minute or use a paid key.
-- **Space stuck in "Building"** for more than 20 minutes: open *Logs*; a restart (Settings → Factory reboot) usually fixes
-  a stalled build.
-- **404 "model no longer available"**: Google retires model names; set `GEMINI_MODEL` to a current Flash model.
+Any host that runs a Docker image with at least 256 MB of RAM works. Set `GEMINI_API_KEY`, expose `$PORT` and point the health check at `/api/health`. The server runs one Uvicorn worker and keeps rate limits and upload sessions in memory, so run a single instance.

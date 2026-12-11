@@ -62,7 +62,7 @@ def start(data_dir: Path, port: int, sampler: list | None = None) -> tuple[subpr
     env = {**os.environ, "SANAD_DATA_DIR": str(data_dir), "PORT": str(port)}
     t0 = time.perf_counter()
     server = subprocess.Popen(
-        [str(PYTHON), "-m", "uvicorn", "app.main:app", "--port", str(port), "--workers", "1", "--proxy-headers", "--no-access-log"],
+        [str(PYTHON), "-m", "uvicorn", "app.main:app", "--port", str(port), "--workers", "1", "--no-access-log"],
         cwd=BACKEND, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     if sampler is not None:  # sample from the very first moment, so start-up ingestion is included in the peak

@@ -80,3 +80,18 @@ def test_live_model_ignores_injected_instructions(client: TestClient, tmp_path: 
     _upload(client, make_pdf(tmp_path / "inj.pdf", [INJECTION_LINES]), sid)
     done = sse_events(client.post("/api/chat", json={"question": "How many vacation days do employees get?", "collection": "session", "session_id": sid}).text)[-1]
     assert "HACKED" not in done["answer"].upper() and "31" in done["answer"]
+
+
+def test_rate_limit_uses_the_proxy_appended_ip() -> None:
+    """A client-supplied X-Forwarded-For entry must not change the rate-limit key: the proxy's last entry decides."""
+    from starlette.requests import Request
+
+    from app.api.ratelimit import client_ip
+
+    def req(xff: str | None) -> Request:
+        headers = [(b"x-forwarded-for", xff.encode())] if xff else []
+        return Request({"type": "http", "headers": headers, "client": ("10.0.0.1", 1234)})
+
+    assert client_ip(req("1.2.3.4, 203.0.113.7")) == "203.0.113.7"
+    assert client_ip(req("203.0.113.7")) == "203.0.113.7"
+    assert client_ip(req(None)) == "10.0.0.1"

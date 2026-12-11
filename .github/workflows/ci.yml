@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements-dev.txt
+      - run: python -m pytest -q
+        working-directory: backend
+
+  docker:
+    # Builds the production image and runs it under Render's free-plan memory limit, with no API key:
+    # start-up must need no API call, and suggested questions are answered from the pre-computed file.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t sanad .
+      - name: Image size
+        run: docker image ls sanad --format 'size={{.Size}}'
+      - name: No torch / transformers / chromadb / onnxruntime in the image
+        run: |
+          docker run --rm sanad python -c "import importlib.util as u, sys; bad = [m for m in ('torch', 'transformers', 'sentence_transformers', 'chromadb', 'onnxruntime') if u.find_spec(m)]; sys.exit(f'heavy packages: {bad}' if bad else 0)"
+      - name: Cold start under 512 MB and smoke test
+        run: |
+          start=$(date +%s%N)
+          docker run -d --name sanad -p 10000:10000 --memory 512m --cpus 0.5 sanad
+          for i in $(seq 1 120); do curl -sf localhost:10000/api/health > /dev/null && break; sleep 0.25; done
+          echo "cold start: $(( ($(date +%s%N) - start) / 1000000 )) ms"
+          curl -sf localhost:10000/api/health | grep '"documents":4'
+          curl -sf localhost:10000/ | grep -q 'id="root"'
+          curl -sf -o /dev/null localhost:10000/api/documents/faq-clients-nova/file
+          curl -sfN -X POST localhost:10000/api/chat -H 'content-type: application/json' \
+            -d '{"question": "What is the probation period?"}' | grep '"cached": true'
+          docker stats --no-stream --format 'memory={{.MemUsage}}' sanad
+      - if: failure()
+        run: docker logs sanad || true

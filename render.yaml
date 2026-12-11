@@ -1,19 +1,21 @@
-# Alternative to Hugging Face Spaces: Render Blueprint (Dashboard → New → Blueprint → pick this repo).
-# Memory note: torch + the two local models need ~1.5 GB RAM, so the free 512 MB instance is too small;
-# use the "starter" plan (or set USE_RERANKER=0 and pick an instance with at least 1 GB).
+# Render Blueprint: Dashboard → New → Blueprint → pick this repo → enter GEMINI_API_KEY → Apply. See DEPLOY.md.
+# Free web service: 512 MB RAM, 0.1 CPU, sleeps after 15 min without traffic. Sanad peaks at ~125 MB.
 services:
   - type: web
     name: sanad
     runtime: docker
+    plan: free
+    region: frankfurt
     dockerfilePath: ./Dockerfile
-    plan: starter
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: GEMINI_API_KEY
-        sync: false
-      - key: LLM_PROVIDER
-        value: gemini
+        sync: false # entered in the dashboard, never committed
       - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
         value: gemini-3.5-flash
-      - key: USE_RERANKER
-        value: "1"
+      # Read by the frontend build (Docker build arg of the same name).
+      - key: VITE_UPWORK_URL
+        value: https://www.upwork.com/freelancers/~0133b594276e5c594c

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// BASE_URL=http://localhost:7860 npx playwright test  → run against a Docker container or the live Space.
+// BASE_URL=http://localhost:10000 npx playwright test  → run against a Docker container or the live Render URL.
 const external = process.env.BASE_URL
 const python = process.platform === 'win32' ? '.venv\\Scripts\\python.exe' : '.venv/bin/python'
 

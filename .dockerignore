@@ -1,16 +1,24 @@
 .git
+.github
+.claude
 .env
+.env.*
 **/.venv
 **/node_modules
 **/__pycache__
 **/.pytest_cache
-backend/data
+# the committed demo index and suggested answers go into the image; local caches and uploads do not
+backend/data/*
+!backend/data/index
+!backend/data/suggested_answers.json
 backend/app/static
+backend/tests
 frontend/dist
 frontend/test-results
 frontend/playwright-report
+frontend/demo-frames
 portfolio-assets
 eval
-deploy
+scripts
 *.md
 !frontend/**/*.md

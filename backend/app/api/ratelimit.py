@@ -6,6 +6,16 @@ from collections import defaultdict, deque
 from fastapi import HTTPException, Request
 
 
+def client_ip(request: Request) -> str:
+    """The caller's IP. Behind Render's proxy it is the LAST X-Forwarded-For entry: the proxy appends the address it
+    saw, while earlier entries are whatever the client sent (uvicorn's --forwarded-allow-ips='*' trusts the first one,
+    which would let anyone dodge the limit and drain the Gemini quota).
+    shortcut: without a proxy in front, a client can still set the header itself; fine for this demo behind Render."""
+    xff = request.headers.get("x-forwarded-for", "")
+    last = xff.split(",")[-1].strip()
+    return last or (request.client.host if request.client else "unknown")
+
+
 class RateLimiter:
     def __init__(self, limit: int, window_s: int) -> None:
         self.limit, self.window = limit, window_s
@@ -13,7 +23,7 @@ class RateLimiter:
         self._lock = threading.Lock()
 
     def __call__(self, request: Request) -> None:
-        key = request.client.host if request.client else "unknown"
+        key = client_ip(request)
         now = time.monotonic()
         with self._lock:
             q = self._hits[key]
