@@ -11,6 +11,13 @@ Short, dated record of choices made while building Sanad unattended.
 - **LLM selection**: `LLM_PROVIDER` defaults to `gemini` when `GEMINI_API_KEY` is set, otherwise `fake` (deterministic offline answers), so the app always starts.
 - Docker is not installed on this machine: Dockerfile is written and reviewed, not built locally.
 
+## Phase 4 — LLM
+- **Model: `gemini-3.5-flash` instead of `gemini-2.5-flash`.** The API answers 404 "gemini-2.5-flash is no longer available to new users" for this key (same for 2.5-flash-lite). `gemini-3.5-flash` answers in ~1 s with `thinking_budget=0`. `gemini-3.5-flash-lite` is used automatically as a **fallback when the main model is rate-limited** (before any token was streamed). Both are configurable with `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL`.
+- Port **8077** for the local backend: port 8000 is already used by another program on this machine.
+- The answer is streamed token by token, then the final `done` event carries the **cleaned** answer (invalid `[n]` removed, `[1, 2]` normalised to `[1][2]`, or the regenerated answer); the UI swaps the streamed text for it. This makes the citation validation and the single regeneration possible without delaying the stream.
+- `done.sources` contains only the **cited** sources (with their original numbers), `done.retrieved` all 6 retrieved chunks with fusion scores (for the "how it works" view and the eval).
+- Follow-up rewriting only runs when there is history (saves one LLM call on first questions).
+
 ## Phase 3 — ingestion
 - **Chunks never cross a page or a section heading.** Citations are page-level, so a chunk spanning two pages would make the page number ambiguous and the highlight incomplete. Short sections therefore give chunks smaller than the 300–500-token target; long sections are split at sentence boundaries at ~420 estimated tokens with ~15 % sentence overlap.
 - Header/footer bands (top/bottom 5.5 % of the page) are skipped so "Page 3/8 — Document fictif" never pollutes chunks.

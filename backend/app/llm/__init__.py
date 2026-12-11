@@ -1,7 +1,7 @@
 """Pick the LLM backend from LLM_PROVIDER."""
 from functools import lru_cache
 
-from app.config import GEMINI_API_KEY, GEMINI_MODEL, LLM_PROVIDER
+from app.config import GEMINI_API_KEY, GEMINI_FALLBACK_MODEL, GEMINI_MODEL, LLM_PROVIDER
 from app.llm.base import LLMError, LLMProvider
 
 
@@ -10,7 +10,7 @@ def get_llm() -> LLMProvider:
     if LLM_PROVIDER == "gemini":
         from app.llm.gemini import GeminiLLM
 
-        return GeminiLLM(GEMINI_API_KEY, GEMINI_MODEL)
+        return GeminiLLM(GEMINI_API_KEY, GEMINI_MODEL, GEMINI_FALLBACK_MODEL)
     if LLM_PROVIDER == "fake":
         from app.llm.fake import FakeLLM
 

@@ -38,6 +38,7 @@ class _Item:
     kind: str  # "heading" | "para"
     text: str
     bbox: BBox
+    major: bool = False  # heading set in a larger font (chapter level)
 
 
 def _line_text(line: dict) -> str:
@@ -79,7 +80,7 @@ def _page_items(page: pymupdf.Page) -> list[_Item]:
             )
             if is_heading:
                 flush()
-                items.append(_Item("heading", text, list(line["bbox"])))
+                items.append(_Item("heading", text, list(line["bbox"]), major=bigger))
             else:
                 lb = line["bbox"]
                 para_box = list(lb) if para_box is None else [
@@ -124,7 +125,7 @@ def _tail_overlap(text: str) -> str:
 def parse_pdf(path: Path, doc_id: str, doc_title: str) -> tuple[list[Chunk], int]:
     """Return (chunks, page_count). Chunks never cross a page or a section heading."""
     chunks: list[Chunk] = []
-    heading = ""
+    heading = major = ""
     with pymupdf.open(path) as pdf:
         page_count = pdf.page_count
         for pno, page in enumerate(pdf, start=1):
@@ -149,7 +150,10 @@ def parse_pdf(path: Path, doc_id: str, doc_title: str) -> tuple[list[Chunk], int
             for item in _page_items(page):
                 if item.kind == "heading":
                     flush(carry=False)
-                    heading = item.text
+                    if item.major:
+                        major = heading = item.text
+                    else:
+                        heading = f"{major} › {item.text}" if major else item.text
                     continue
                 para_no += 1
                 for piece in _split_long(item.text):
