@@ -16,7 +16,7 @@ test('visitor asks a suggested question, gets a cited answer and sees the highli
   await expect(page.getByText('Copy answer')).toBeVisible()
 
   // citation pill inside the answer opens the viewer at the cited page with a highlight
-  await page.getByRole('button', { name: /^Source 1:/ }).first().click()
+  await page.getByRole('button', { name: /^Source \d+:/ }).first().click()
   await expect(page.getByTestId('highlight').first()).toBeInViewport()
   await expect(page.locator('[data-page] canvas').first()).toBeVisible()
 
@@ -40,7 +40,7 @@ test('switching from a long to a shorter document keeps the viewer working', asy
 
   // a citation into a third document lands on the cited page, highlight on screen
   await page.getByRole('button', { name: 'What is the probation period?' }).click()
-  await page.getByRole('button', { name: /^Source 1:/ }).first().click()
+  await page.getByRole('button', { name: /^Source \d+:/ }).first().click()
   await expect(page.getByText(/highlighted passage on page 2/)).toBeVisible()
   await expect(page.getByTestId('highlight').first()).toBeInViewport()
   expect(errors).toEqual([])
