@@ -15,3 +15,11 @@ playwright-report/
 frontend/demo-frames/
 frontend/demo-gif-failure.png
 *.err
+.env.*
+!.env.example
+.claude/
+.github/modernize/
+*.sqlite
+.mypy_cache/
+.ruff_cache/
+eval/*.tmp.md
