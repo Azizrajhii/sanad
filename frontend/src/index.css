@@ -7,4 +7,16 @@
 }
 
 html, body, #root { height: 100%; }
+.sanad-highlight {
+  background: rgb(250 204 21 / 0.38);
+  mix-blend-mode: multiply;
+  box-shadow: 0 0 0 2px rgb(234 179 8 / 0.55);
+  animation: sanad-flash 1.4s ease-out 1;
+}
+@keyframes sanad-flash {
+  0%, 30% { background: rgb(250 204 21 / 0.75); }
+  100% { background: rgb(250 204 21 / 0.38); }
+}
+@media (prefers-reduced-motion: reduce) { .sanad-highlight { animation: none; } }
+
 body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
