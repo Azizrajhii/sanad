@@ -57,3 +57,49 @@ Short, dated record of choices made while building Sanad unattended.
 - **`.mjs` MIME type**: Windows' registry maps `.mjs` to `text/plain`, so the pdf.js worker was refused in the production build. `mimetypes.add_type("text/javascript", ".mjs")` at startup + a test.
 - **PDF viewer**: re-keyed by document URL (switching from a 9-page to a 5-page PDF used to ask for page 9 → white screen), wrapped in its own error boundary, and it re-centres on the cited passage while the layout settles (mobile drawer opening, page size arriving) — but never after the user has scrolled it (wheel/touch/pointer/key).
 - Logged retrieval time separately from total latency: retrieval + rerank is ~0.5 s on CPU; the rest is the LLM.
+
+## v1.1 — fit a free 512 MB host (Render free: 512 MB RAM, 0.1 CPU)
+Hugging Face Docker Spaces now need a paid plan (`402 Payment Required` on create), so the target became Render's free web service. The local PyTorch models could not fit in 512 MB on 0.1 CPU.
+
+**Embeddings: the Gemini API path, not ONNX.** A three-line check showed `gemini-embedding-001` works with the free key (768 dims via `output_dimensionality`). The returned vectors are *not* unit length at 768 dims (norm ≈ 0.59), so they are normalised. Queries use `RETRIEVAL_QUERY` and chunks use `RETRIEVAL_DOCUMENT`. The ONNX fallback was not needed.
+- **Batching and backoff.** Up to 50 texts per request. 429/5xx errors are retried with exponential backoff (2, 4, 8 … s, up to 5 retries for documents and 2 for a question). The free tier counts the texts inside a batch towards its per-minute limit: embedding the 118 demo chunks took about 1 min because of 429s, and backoff handled it.
+- **Disk cache.** An SQLite file (`data/embed_cache.sqlite`, not committed) maps `sha256(model|dims|task|text)` to a vector, so a text is never embedded twice. Re-running the eval costs no embedding quota. **Uploaded PDFs bypass the disk cache**, so nothing derived from them outlives the 1-hour session.
+- **Committed demo index.** `backend/data/index/demo/` holds `vectors.npy` (118 × 768 float32, 354 KB) and `index.json` (chunks, docs, embedding model and dims). The server loads it at startup with no API call. If the model or dims change, it re-indexes. Document paths are stored relative to `demo-docs/`, so the index works on any machine.
+
+**ChromaDB replaced by NumPy.** At a few hundred chunks, a brute-force `vectors @ query` is instant. Chroma brought onnxruntime, tokenizers, an HNSW index and a SQLite store that weren't needed. The new `Index` keeps the same interface (`add`, `delete_doc`, `vector_search`, `bm25_search`, `by_id`). Session indexes are plain objects, so a purged session frees its memory with its last reference.
+
+**Reranker removed** (it needed torch). With Gemini embeddings, hybrid RRF without a reranker still ranks the right page first in 93.3 % of cases (e5 without a reranker: 86.7 %), and hit@6 stays at 100 %.
+
+**Chat model.** `gemini-3.5-flash-lite` is now the default, with `gemini-3.5-flash` as the fallback. Lite has far more free quota (flash allows 20 requests a day), and the eval holds with it.
+
+**Pre-computed suggested answers.** `backend/data/suggested_answers.json` holds the 6 suggested questions' answers with their sources, built with the real pipeline by `python -m app.scripts.build_suggested_cache`, which reads the questions from `EmptyState.tsx`, so the two lists can't drift. Answers are replayed with the typing effect. The file carries a fingerprint of the demo documents' hashes and the system prompt, and the server ignores it once either changes.
+
+**Dependencies.** Runtime is fastapi, uvicorn (plain: no uvloop or watchfiles), python-multipart, python-dotenv, google-genai, numpy, rank-bm25 and pymupdf. PyMuPDF 2.2 *declares* onnxruntime, networkx, pymupdf4llm and pymupdf-layout (about 70 MB) but never imports them for text extraction, so the Docker image installs it with `--no-deps`. The local venv was rebuilt the same way and all tests pass.
+
+**Uploads.** Limited to 5 MB and 20 pages (was 10 MB and 50 pages), embedded in batches through the API. An embedding failure becomes an error event in the upload stream.
+
+### Measurements (`scripts/measure_memory.py`, Windows laptop, Python 3.12)
+| | Result | Target |
+|---|---|---|
+| Cold start, process start → `/api/health` OK (committed index) | **1.6 s** | < 20 s |
+| RSS idle after start | **86 MB** | |
+| RSS after ingesting the 4 demo PDFs at startup (fresh data dir) | **90 MB** | |
+| RSS after 30 chat requests (6 suggested + 24 eval questions, real Gemini) | **123 MB** | |
+| RSS after one 7-page PDF upload | **125 MB** | |
+| **Peak RSS** (sampled every 100 ms, server + child process) | **125 MB** | < 380 MB |
+| Slowest suggested question (pre-computed, full replay) | **1.9 s** | < 3 s |
+
+v1.0 had torch plus two local models in the process. v1.1 is bounded by Python, FastAPI, PyMuPDF and the Gemini SDK. Render's 0.1 CPU will make start-up slower than the 1.6 s measured here, since imports are CPU-bound. Nothing heavy happens at boot (no model, no API call), which keeps it well inside the 20 s budget.
+
+### Eval before/after (35 questions)
+| Metric | v1.0 (e5 + reranker, flash) | v1.1 (Gemini embeddings, lite) |
+|---|---|---|
+| hit@6 | 100 % | **100 %** |
+| hit@1 | 100 % | 93.3 % |
+| Citation accuracy | 100 % | **100 %** |
+| Fact recall | 97.5 % | **97.5 %** |
+| Refusals | 5/5 | **5/5** |
+| False refusals | 0/30 | **0/30** |
+| Average latency | 1.90 s | **0.87 s** |
+
+No tuning of chunk size, RRF weights or top-k was needed.
