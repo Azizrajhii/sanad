@@ -25,8 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build -t sanad .
-      - name: Image size
-        run: docker image ls sanad --format 'size={{.Size}}'
+      - name: Image size and largest parts
+        run: |
+          docker image ls sanad --format 'size={{.Size}}'
+          docker history sanad --format '{{.Size}}\t{{.CreatedBy}}' | cut -c1-140 | head -12
+          docker run --rm sanad sh -c 'du -sm /usr/local/lib/python3.12/site-packages/* | sort -rn | head -8'
       - name: No torch / transformers / chromadb / onnxruntime in the image
         run: |
           docker run --rm sanad python -c "import importlib.util as u, sys; bad = [m for m in ('torch', 'transformers', 'sentence_transformers', 'chromadb', 'onnxruntime') if u.find_spec(m)]; sys.exit(f'heavy packages: {bad}' if bad else 0)"
