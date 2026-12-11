@@ -15,7 +15,7 @@ log = logging.getLogger("sanad.ingest")
 
 _FR = {"le", "la", "les", "des", "est", "pour", "dans", "une", "du", "et", "au", "sont"}
 _EN = {"the", "and", "is", "for", "of", "to", "are", "with", "your", "will", "be", "a"}
-_BATCH = 16
+_BATCH = 50  # chunks per embedding request (progress is reported per batch)
 
 
 def detect_language(text: str) -> str:
@@ -43,11 +43,12 @@ def ingest_steps(index: Index, path: Path, doc_id: str | None = None, title: str
     if not chunks:
         raise ValueError("No selectable text found in this PDF (scanned documents are not supported yet).")
     sample = " ".join(c.text for c in chunks[:20])
-    doc = DocInfo(doc_id, title, pages, detect_language(sample), file_hash, str(path))
+    # demo docs store a path relative to DEMO_DOCS_DIR so the committed index works on any machine
+    doc = DocInfo(doc_id, title, pages, detect_language(sample), file_hash, path.name if index.persistent else str(path))
     vectors = []
     for start in range(0, len(chunks), _BATCH):
         yield {"stage": "embedding", "progress": round(0.1 + 0.85 * start / len(chunks), 2), "chunks": len(chunks)}
-        vectors.append(embed_passages([Index.search_text(c) for c in chunks[start:start + _BATCH]]))
+        vectors.append(embed_passages([Index.search_text(c) for c in chunks[start:start + _BATCH]], use_cache=index.persistent))
     index.add(doc, chunks, np.vstack(vectors))
     log.info("indexed doc=%s pages=%d chunks=%d", doc_id, pages, len(chunks))
     yield {"stage": "done", "progress": 1.0, "doc": doc, "chunks": len(chunks)}

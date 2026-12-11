@@ -1,0 +1,934 @@
+{
+ "fingerprint": "e96384b8d53be3d7",
+ "answers": {
+  "combien de jours de congé par an": {
+   "type": "done",
+   "answer": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an [1]. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an [1].",
+   "not_found": false,
+   "query": "Combien de jours de congé par an ?",
+   "sources": [
+    {
+     "id": 1,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 1,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.1 — Droit à congé",
+     "snippet": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0328
+    }
+   ],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 1,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.1 — Droit à congé",
+     "snippet": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0328
+    },
+    {
+     "id": 2,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 3,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.3 — Période de congés et report",
+     "snippet": "Les congés peuvent être pris tout au long de l'année, sous réserve des nécessités de service. Un maximum de 6 jours non pris peut être reporté sur l'année suivante ; ces jours reportés doivent être pris avant le 31 mars, faute de quoi ils sont perdus.",
+     "bboxes": [
+      [
+       68.4,
+       271.9,
+       526.9,
+       317.3
+      ]
+     ],
+     "score": 0.0318
+    },
+    {
+     "id": 3,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 4,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.4 — Congés exceptionnels rémunérés",
+     "snippet": "Sur justificatif, le salarié bénéficie de : 3 jours pour son mariage ; 3 jours pour la naissance d'un enfant (congé de paternité) ; 3 jours pour le décès du conjoint, d'un enfant, du père ou de la mère ; 2 jours pour le décès d'un frère, d'une sœur ou d'un grand-parent ; 1 jour p…",
+     "bboxes": [
+      [
+       68.4,
+       343.4,
+       526.9,
+       404.3
+      ]
+     ],
+     "score": 0.0318
+    },
+    {
+     "id": 4,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 2,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.2 — Comment demander un congé",
+     "snippet": "Toute demande de congé est saisie sur le portail NovaRH. Pour un congé de 3 jours ou plus, la demande doit être déposée au moins 15 jours avant la date de départ ; pour 1 ou 2 jours, au moins 48 heures avant. Le responsable hiérarchique valide ou refuse la demande dans un délai d…",
+     "bboxes": [
+      [
+       68.4,
+       184.9,
+       526.9,
+       245.8
+      ]
+     ],
+     "score": 0.0317
+    },
+    {
+     "id": 5,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 5,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.5 — Congé de maternité",
+     "snippet": "La salariée bénéficie d'un congé de maternité de 10 semaines, pendant lequel Nova Systems maintient 100 % du salaire net, en complément des indemnités versées par la CNAM. Une heure d'allaitement par jour est accordée pendant les 9 mois suivant la reprise.",
+     "bboxes": [
+      [
+       68.4,
+       430.4,
+       526.9,
+       475.8
+      ]
+     ],
+     "score": 0.0305
+    },
+    {
+     "id": 6,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 5,
+     "paragraph_index": 3,
+     "section": "Chapitre 5 — Absences et congé maladie › Article 5.3 — Maintien du salaire",
+     "snippet": "Nova Systems maintient 100 % du salaire pendant les 15 premiers jours d'arrêt maladie cumulés sur l'année civile, sans jour de carence. Au-delà, le salarié perçoit les indemnités journalières de la CNAM, complétées par l'assurance groupe à hauteur de 80 % du salaire net pendant 9…",
+     "bboxes": [
+      [
+       68.4,
+       240.9,
+       526.9,
+       286.3
+      ]
+     ],
+     "score": 0.0301
+    }
+   ]
+  },
+  "what is the refund policy": {
+   "type": "done",
+   "answer": "Annual subscriptions come with a 30-day money-back guarantee, offering a full refund if cancelled within 30 days of the first annual payment, while after 30 days they are non-refundable though access continues until the end of the paid year [1]. Monthly plans cannot be refunded for the current month, but cancelling stops future charges at the end of the paid month [4]. Approved refunds are processed within 14 business days to the original payment method, with bank transfers outside Tunisia taking up to 5 additional business days [2]. Duplicate charges and billing errors are always fully refunded regardless of the plan, whereas setup fees, custom development, and delivered training days are non-refundable [3]. When an account is deleted, the subscription is cancelled and the refund rules of section 4 apply to any remaining paid period [6].",
+   "not_found": false,
+   "query": "What is the refund policy?",
+   "sources": [
+    {
+     "id": 1,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 2,
+     "section": "4. Refund policy › 4.1 Can I get a refund?",
+     "snippet": "Annual subscriptions come with a 30-day money-back guarantee: if you cancel within 30 days of your first annual payment, you receive a full refund. After 30 days, annual subscriptions are not refundable, but you keep access until the end of the paid year.",
+     "bboxes": [
+      [
+       68.4,
+       199.9,
+       526.9,
+       245.3
+      ]
+     ],
+     "score": 0.0325
+    },
+    {
+     "id": 2,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 4,
+     "section": "4. Refund policy › 4.3 How long does a refund take?",
+     "snippet": "Approved refunds are processed within 14 business days (remboursement sous 14 jours ouvrables) to the original payment method. Bank transfers to accounts outside Tunisia can take up to 5 additional business days.",
+     "bboxes": [
+      [
+       68.4,
+       327.4,
+       526.9,
+       372.8
+      ]
+     ],
+     "score": 0.0323
+    },
+    {
+     "id": 3,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 5,
+     "section": "4. Refund policy › 4.4 Are there exceptions?",
+     "snippet": "Duplicate charges and billing errors are always refunded in full, regardless of the plan. Setup fees, custom development and training days already delivered are not refundable.",
+     "bboxes": [
+      [
+       68.4,
+       398.9,
+       526.9,
+       428.8
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 4,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 3,
+     "section": "4. Refund policy › 4.2 What about monthly plans?",
+     "snippet": "Monthly plans can be cancelled at any time from Settings > Billing. The current month is not refunded; your plan simply stops at the end of the paid month and you are not charged again.",
+     "bboxes": [
+      [
+       68.4,
+       271.4,
+       526.9,
+       301.3
+      ]
+     ],
+     "score": 0.0312
+    },
+    {
+     "id": 6,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 5,
+     "paragraph_index": 9,
+     "section": "6. Account deletion › 6.4 What happens to my subscription?",
+     "snippet": "Deleting the account cancels the subscription. The refund rules of section 4 apply to any remaining paid period.",
+     "bboxes": [
+      [
+       68.4,
+       670.9,
+       526.9,
+       700.8
+      ]
+     ],
+     "score": 0.0303
+    }
+   ],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 2,
+     "section": "4. Refund policy › 4.1 Can I get a refund?",
+     "snippet": "Annual subscriptions come with a 30-day money-back guarantee: if you cancel within 30 days of your first annual payment, you receive a full refund. After 30 days, annual subscriptions are not refundable, but you keep access until the end of the paid year.",
+     "bboxes": [
+      [
+       68.4,
+       199.9,
+       526.9,
+       245.3
+      ]
+     ],
+     "score": 0.0325
+    },
+    {
+     "id": 2,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 4,
+     "section": "4. Refund policy › 4.3 How long does a refund take?",
+     "snippet": "Approved refunds are processed within 14 business days (remboursement sous 14 jours ouvrables) to the original payment method. Bank transfers to accounts outside Tunisia can take up to 5 additional business days.",
+     "bboxes": [
+      [
+       68.4,
+       327.4,
+       526.9,
+       372.8
+      ]
+     ],
+     "score": 0.0323
+    },
+    {
+     "id": 3,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 5,
+     "section": "4. Refund policy › 4.4 Are there exceptions?",
+     "snippet": "Duplicate charges and billing errors are always refunded in full, regardless of the plan. Setup fees, custom development and training days already delivered are not refundable.",
+     "bboxes": [
+      [
+       68.4,
+       398.9,
+       526.9,
+       428.8
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 4,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 3,
+     "section": "4. Refund policy › 4.2 What about monthly plans?",
+     "snippet": "Monthly plans can be cancelled at any time from Settings > Billing. The current month is not refunded; your plan simply stops at the end of the paid month and you are not charged again.",
+     "bboxes": [
+      [
+       68.4,
+       271.4,
+       526.9,
+       301.3
+      ]
+     ],
+     "score": 0.0312
+    },
+    {
+     "id": 5,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 4,
+     "paragraph_index": 1,
+     "section": "Part B — Frequently asked questions (English)",
+     "snippet": "This part answers our international customers' most frequent questions about refunds, data privacy and account deletion. In case of difference between the French and English versions, the French version prevails.",
+     "bboxes": [
+      [
+       68.4,
+       96.4,
+       526.9,
+       141.8
+      ]
+     ],
+     "score": 0.0305
+    },
+    {
+     "id": 6,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 5,
+     "paragraph_index": 9,
+     "section": "6. Account deletion › 6.4 What happens to my subscription?",
+     "snippet": "Deleting the account cancels the subscription. The refund rules of section 4 apply to any remaining paid period.",
+     "bboxes": [
+      [
+       68.4,
+       670.9,
+       526.9,
+       700.8
+      ]
+     ],
+     "score": 0.0303
+    }
+   ]
+  },
+  "quel est le préavis de résiliation du contrat": {
+   "type": "done",
+   "answer": "Le préavis de résiliation pour convenance est de 60 jours notifié par lettre recommandée avec accusé de réception [1]. Pour la dénonciation du contrat à l'issue de la durée initiale (en cas de renouvellement par tacite reconduction), le préavis est d'au moins 90 jours notifié de la même manière [4]. En cas de manquement grave, un délai de 30 jours est accordé après une mise en demeure pour réparer le manquement avant résiliation [2].",
+   "not_found": false,
+   "query": "Quel est le préavis de résiliation du contrat ?",
+   "sources": [
+    {
+     "id": 1,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 6,
+     "paragraph_index": 3,
+     "section": "Article 14 — Résiliation › 14.1 Résiliation pour convenance",
+     "snippet": "Chacune des Parties peut résilier le contrat à tout moment, sans avoir à justifier d'un motif, moyennant un préavis de 60 jours notifié par lettre recommandée avec accusé de réception. En cas de résiliation par le Client pendant la durée initiale, les redevances restant dues jusq…",
+     "bboxes": [
+      [
+       68.4,
+       268.9,
+       526.9,
+       329.8
+      ]
+     ],
+     "score": 0.0328
+    },
+    {
+     "id": 2,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 6,
+     "paragraph_index": 4,
+     "section": "Article 14 — Résiliation › 14.2 Résiliation pour manquement",
+     "snippet": "En cas de manquement grave de l'une des Parties à ses obligations, non réparé dans un délai de 30 jours après une mise en demeure par lettre recommandée, l'autre Partie peut résilier le contrat de plein droit, sans préjudice de tous dommages et intérêts.",
+     "bboxes": [
+      [
+       68.4,
+       355.9,
+       526.9,
+       401.3
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 4,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 2,
+     "paragraph_index": 1,
+     "section": "Article 4 — Durée et renouvellement",
+     "snippet": "4.1 Le contrat prend effet le 1er février 2026 pour une durée initiale de 24 mois. 4.2 À l'issue de la durée initiale, le contrat est renouvelé par tacite reconduction pour des périodes successives de 12 mois, sauf dénonciation par l'une des Parties notifiée par lettre recommandé…",
+     "bboxes": [
+      [
+       68.4,
+       96.4,
+       437.2,
+       110.8
+      ],
+      [
+       68.4,
+       118.9,
+       526.9,
+       164.3
+      ]
+     ],
+     "score": 0.0313
+    }
+   ],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 6,
+     "paragraph_index": 3,
+     "section": "Article 14 — Résiliation › 14.1 Résiliation pour convenance",
+     "snippet": "Chacune des Parties peut résilier le contrat à tout moment, sans avoir à justifier d'un motif, moyennant un préavis de 60 jours notifié par lettre recommandée avec accusé de réception. En cas de résiliation par le Client pendant la durée initiale, les redevances restant dues jusq…",
+     "bboxes": [
+      [
+       68.4,
+       268.9,
+       526.9,
+       329.8
+      ]
+     ],
+     "score": 0.0328
+    },
+    {
+     "id": 2,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 6,
+     "paragraph_index": 4,
+     "section": "Article 14 — Résiliation › 14.2 Résiliation pour manquement",
+     "snippet": "En cas de manquement grave de l'une des Parties à ses obligations, non réparé dans un délai de 30 jours après une mise en demeure par lettre recommandée, l'autre Partie peut résilier le contrat de plein droit, sans préjudice de tous dommages et intérêts.",
+     "bboxes": [
+      [
+       68.4,
+       355.9,
+       526.9,
+       401.3
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 3,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 6,
+     "paragraph_index": 5,
+     "section": "Article 14 — Résiliation › 14.3 Réversibilité",
+     "snippet": "En fin de contrat, quelle qu'en soit la cause, le Prestataire met à disposition du Client l'export complet de ses données dans un format standard (CSV et JSON) dans un délai de 15 jours, puis supprime les données de ses systèmes dans les 90 jours. Une assistance à la réversibilit…",
+     "bboxes": [
+      [
+       68.4,
+       427.4,
+       526.9,
+       488.3
+      ]
+     ],
+     "score": 0.0315
+    },
+    {
+     "id": 4,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 2,
+     "paragraph_index": 1,
+     "section": "Article 4 — Durée et renouvellement",
+     "snippet": "4.1 Le contrat prend effet le 1er février 2026 pour une durée initiale de 24 mois. 4.2 À l'issue de la durée initiale, le contrat est renouvelé par tacite reconduction pour des périodes successives de 12 mois, sauf dénonciation par l'une des Parties notifiée par lettre recommandé…",
+     "bboxes": [
+      [
+       68.4,
+       96.4,
+       437.2,
+       110.8
+      ],
+      [
+       68.4,
+       118.9,
+       526.9,
+       164.3
+      ]
+     ],
+     "score": 0.0313
+    },
+    {
+     "id": 5,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 7,
+     "paragraph_index": 1,
+     "section": "Article 15 — Force majeure",
+     "snippet": "Aucune des Parties ne peut être tenue responsable d'un manquement résultant d'un cas de force majeure au sens de la jurisprudence tunisienne. Si l'événement dure plus de 60 jours, chaque Partie peut résilier le contrat sans indemnité.",
+     "bboxes": [
+      [
+       68.4,
+       96.4,
+       526.9,
+       141.8
+      ]
+     ],
+     "score": 0.0299
+    },
+    {
+     "id": 6,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 1,
+     "paragraph_index": 1,
+     "section": "Contrat de prestation de services SaaS — NovaDesk",
+     "snippet": "Contrat n° NS-2026-014 — signé à Ariana le 20 janvier 2026 Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used for demonstration only…",
+     "bboxes": [
+      [
+       68.4,
+       126.5,
+       323.5,
+       139.5
+      ],
+      [
+       70.4,
+       155.6,
+       522.5,
+       179.8
+      ]
+     ],
+     "score": 0.0295
+    }
+   ]
+  },
+  "quelles sont les heures du support": {
+   "type": "done",
+   "answer": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés [1]. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques [1].",
+   "not_found": false,
+   "query": "Quelles sont les heures du support ?",
+   "sources": [
+    {
+     "id": 1,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 3,
+     "paragraph_index": 1,
+     "section": "3. Support client et niveaux de service (SLA) › 3.1 Quelles sont les heures du support ?",
+     "snippet": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0328
+    }
+   ],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 3,
+     "paragraph_index": 1,
+     "section": "3. Support client et niveaux de service (SLA) › 3.1 Quelles sont les heures du support ?",
+     "snippet": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0328
+    },
+    {
+     "id": 2,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 3,
+     "paragraph_index": 3,
+     "section": "3. Support client et niveaux de service (SLA) › 3.3 Quels sont les délais de première réponse ?",
+     "snippet": "Starter : 24 heures ouvrées. Business : 8 heures ouvrées. Enterprise : 1 heure pour un incident critique (priorité P1), 4 heures pour un incident majeur (P2) et 1 jour ouvré pour les autres demandes.",
+     "bboxes": [
+      [
+       68.4,
+       240.9,
+       526.9,
+       286.3
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 3,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 3,
+     "paragraph_index": 2,
+     "section": "3. Support client et niveaux de service (SLA) › 3.2 Comment contacter le support ?",
+     "snippet": "Par le chat intégré à NovaDesk, par courriel à support@nova-systems.example ou par téléphone au +216 70 000 000 (numéro fictif) pendant les heures d'ouverture.",
+     "bboxes": [
+      [
+       68.4,
+       184.9,
+       526.9,
+       214.8
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 4,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 3,
+     "paragraph_index": 4,
+     "section": "3. Support client et niveaux de service (SLA) › 3.4 Quelle disponibilité garantissez-vous ?",
+     "snippet": "La plateforme vise une disponibilité mensuelle de 99,5 % pour les formules Starter et Business et garantit contractuellement 99,9 % pour la formule Enterprise. Les maintenances planifiées sont annoncées 72 heures à l'avance et réalisées entre 22h00 et 6h00.",
+     "bboxes": [
+      [
+       68.4,
+       312.4,
+       526.9,
+       357.8
+      ]
+     ],
+     "score": 0.0312
+    },
+    {
+     "id": 5,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 1,
+     "paragraph_index": 3,
+     "section": "Partie A — Questions fréquentes (Français)",
+     "snippet": "NovaDesk est la plateforme de gestion de la relation client et du support éditée par Nova Systems SARL. Cette FAQ répond aux questions les plus fréquentes de nos clients sur les abonnements, la facturation et le support. The English part (Part B) covers refunds, data privacy and …",
+     "bboxes": [
+      [
+       68.4,
+       210.4,
+       526.9,
+       271.3
+      ]
+     ],
+     "score": 0.0303
+    },
+    {
+     "id": 6,
+     "doc_id": "contrat-de-service-nova",
+     "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+     "page": 4,
+     "paragraph_index": 2,
+     "section": "Article 8 — Niveaux de service (SLA) et crédits de service › 8.2 Délais de prise en charge",
+     "snippet": "Le Prestataire prend en charge les Incidents dans les délais suivants : priorité P1 (Plateforme inaccessible) : 1 heure, 24 h/24 et 7 j/7 ; priorité P2 (fonction majeure dégradée) : 4 heures ouvrées ; priorité P3 (autre Incident) : 1 jour ouvré. Le délai de rétablissement d'un In…",
+     "bboxes": [
+      [
+       68.4,
+       184.9,
+       526.9,
+       245.8
+      ]
+     ],
+     "score": 0.0301
+    }
+   ]
+  },
+  "what is the probation period": {
+   "type": "done",
+   "answer": "The probation period is 3 months for employees and 6 months for managers and executives (cadres) [2]. It can be renewed once for the same duration by a written agreement signed before the end of the first period [2].",
+   "not_found": false,
+   "query": "What is the probation period?",
+   "sources": [
+    {
+     "id": 2,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 2,
+     "paragraph_index": 1,
+     "section": "3. Probation period › 3.1 Duration",
+     "snippet": "The probation period is 3 months for employees and 6 months for managers and executives (cadres). It can be renewed once, for the same duration, by written agreement signed before the end of the first period.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0323
+    }
+   ],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 2,
+     "paragraph_index": 2,
+     "section": "3. Probation period › 3.2 During probation",
+     "snippet": "Either party may end the employment contract during the probation period with a notice of 1 week, without compensation. Remote work is not available during probation.",
+     "bboxes": [
+      [
+       68.4,
+       184.9,
+       526.9,
+       214.8
+      ]
+     ],
+     "score": 0.0325
+    },
+    {
+     "id": 2,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 2,
+     "paragraph_index": 1,
+     "section": "3. Probation period › 3.1 Duration",
+     "snippet": "The probation period is 3 months for employees and 6 months for managers and executives (cadres). It can be renewed once, for the same duration, by written agreement signed before the end of the first period.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0323
+    },
+    {
+     "id": 3,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 2,
+     "paragraph_index": 3,
+     "section": "3. Probation period › 3.3 End of probation review",
+     "snippet": "Two weeks before the end of the probation period, your manager holds a review meeting with you. Confirmation of your position is sent to you in writing.",
+     "bboxes": [
+      [
+       68.4,
+       240.9,
+       526.9,
+       270.8
+      ]
+     ],
+     "score": 0.032
+    },
+    {
+     "id": 4,
+     "doc_id": "faq-clients-nova",
+     "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+     "page": 5,
+     "paragraph_index": 7,
+     "section": "6. Account deletion › 6.2 Is deletion immediate?",
+     "snippet": "No. A 7-day grace period applies, during which the request can be cancelled. After the grace period, all data is permanently deleted from production systems within 30 days, and from backups within the following 35 days.",
+     "bboxes": [
+      [
+       68.4,
+       543.4,
+       526.9,
+       588.8
+      ]
+     ],
+     "score": 0.0281
+    },
+    {
+     "id": 5,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 1,
+     "paragraph_index": 8,
+     "section": "2. Onboarding › 2.4 30-day check-in",
+     "snippet": "At the end of your first month, you have a 30-minute check-in with your manager and the People & Culture team to share feedback on your onboarding.",
+     "bboxes": [
+      [
+       68.4,
+       566.4,
+       526.9,
+       596.3
+      ]
+     ],
+     "score": 0.0156
+    },
+    {
+     "id": 6,
+     "doc_id": "employee-handbook-nova-en",
+     "doc_title": "Employee Handbook — Nova Systems",
+     "page": 1,
+     "paragraph_index": 6,
+     "section": "2. Onboarding › 2.2 Your onboarding buddy",
+     "snippet": "Every newcomer is paired with an onboarding buddy, an experienced colleague from another team, who meets you at least once a week during your first month to answer practical questions.",
+     "bboxes": [
+      [
+       68.4,
+       438.9,
+       526.9,
+       468.8
+      ]
+     ],
+     "score": 0.0154
+    }
+   ]
+  },
+  "quel est le salaire du directeur": {
+   "type": "done",
+   "answer": "Je ne trouve pas cette information dans les documents. Vous pouvez demander quelle est l'indemnité forfaitaire de télétravail versée par mois.",
+   "not_found": true,
+   "query": "Quel est le salaire du directeur ?",
+   "sources": [],
+   "retrieved": [
+    {
+     "id": 1,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 5,
+     "paragraph_index": 3,
+     "section": "Chapitre 5 — Absences et congé maladie › Article 5.3 — Maintien du salaire",
+     "snippet": "Nova Systems maintient 100 % du salaire pendant les 15 premiers jours d'arrêt maladie cumulés sur l'année civile, sans jour de carence. Au-delà, le salarié perçoit les indemnités journalières de la CNAM, complétées par l'assurance groupe à hauteur de 80 % du salaire net pendant 9…",
+     "bboxes": [
+      [
+       68.4,
+       240.9,
+       526.9,
+       286.3
+      ]
+     ],
+     "score": 0.0328
+    },
+    {
+     "id": 2,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 5,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.5 — Congé de maternité",
+     "snippet": "La salariée bénéficie d'un congé de maternité de 10 semaines, pendant lequel Nova Systems maintient 100 % du salaire net, en complément des indemnités versées par la CNAM. Une heure d'allaitement par jour est accordée pendant les 9 mois suivant la reprise.",
+     "bboxes": [
+      [
+       68.4,
+       430.4,
+       526.9,
+       475.8
+      ]
+     ],
+     "score": 0.0299
+    },
+    {
+     "id": 3,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 3,
+     "paragraph_index": 5,
+     "section": "Chapitre 3 — Télétravail › Article 3.5 — Indemnité",
+     "snippet": "Une indemnité forfaitaire de télétravail de 40 TND par mois est versée avec le salaire à tout salarié ayant effectué au moins 4 jours de télétravail dans le mois.",
+     "bboxes": [
+      [
+       68.4,
+       383.9,
+       526.9,
+       413.8
+      ]
+     ],
+     "score": 0.0298
+    },
+    {
+     "id": 4,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 9,
+     "paragraph_index": 1,
+     "section": "Chapitre 9 — Discipline et sanctions › Article 9.1 — Échelle des sanctions",
+     "snippet": "Selon la gravité des faits, les sanctions applicables sont : l'avertissement verbal ; l'avertissement écrit ; le blâme inscrit au dossier ; la mise à pied disciplinaire de 1 à 3 jours sans salaire ; le licenciement pour faute grave.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0289
+    },
+    {
+     "id": 5,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 4,
+     "paragraph_index": 1,
+     "section": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.1 — Droit à congé",
+     "snippet": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an.",
+     "bboxes": [
+      [
+       68.4,
+       113.4,
+       526.9,
+       158.8
+      ]
+     ],
+     "score": 0.0161
+    },
+    {
+     "id": 6,
+     "doc_id": "reglement-interieur-nova",
+     "doc_title": "Règlement intérieur — Nova Systems SARL",
+     "page": 1,
+     "paragraph_index": 1,
+     "section": "Règlement intérieur — Nova Systems SARL",
+     "snippet": "Version 3.1 — en vigueur au 1er janvier 2026 — Direction des Ressources Humaines Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used …",
+     "bboxes": [
+      [
+       68.4,
+       101.5,
+       427.9,
+       114.5
+      ],
+      [
+       70.4,
+       130.6,
+       522.5,
+       154.8
+      ]
+     ],
+     "score": 0.0159
+    }
+   ]
+  }
+ }
+}

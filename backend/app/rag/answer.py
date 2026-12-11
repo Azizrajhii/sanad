@@ -1,12 +1,15 @@
 """Grounded answer generation: prompt building, follow-up rewriting, citation validation."""
+import hashlib
+import json
 import logging
 import re
 import threading
 import time
 from collections import OrderedDict
 from collections.abc import Iterator
+from functools import lru_cache
 
-from app.config import MAX_HISTORY_TURNS
+from app.config import DEMO_COLLECTION, MAX_HISTORY_TURNS, SUGGESTED_PATH
 from app.llm.base import LLMError, LLMProvider
 from app.models.schemas import Turn
 from app.rag.retrieve import Hit, retrieve
@@ -120,7 +123,7 @@ class AnswerCache:
 
     @staticmethod
     def key(index: Index, question: str) -> tuple:
-        return (index.col.name, len(index.chunks), " ".join(question.lower().split()).rstrip(" ?!.؟"))
+        return (index.name, len(index.chunks), normalise_question(question))
 
     def get(self, key: tuple) -> dict | None:
         with self._lock:
@@ -141,6 +144,31 @@ class AnswerCache:
 answer_cache = AnswerCache()
 
 
+def normalise_question(question: str) -> str:
+    return " ".join(question.lower().split()).rstrip(" ?!.؟")
+
+
+def suggested_fingerprint(index: Index) -> str:
+    """Changes when the demo documents or the prompt change, so a stale pre-computed answer is never served."""
+    return hashlib.sha256(f"{index.fingerprint()}|{SYSTEM_PROMPT}".encode()).hexdigest()[:16]
+
+
+@lru_cache(maxsize=1)
+def _suggested() -> dict:
+    try:
+        return json.loads(SUGGESTED_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def suggested_answer(index: Index, question: str) -> dict | None:
+    """Pre-computed answer to a suggested demo question (backend/data/suggested_answers.json), if still valid."""
+    data = _suggested()
+    if index.name != DEMO_COLLECTION or data.get("fingerprint") != suggested_fingerprint(index):
+        return None
+    return data.get("answers", {}).get(normalise_question(question))
+
+
 def _replay(done: dict, t0: float) -> Iterator[dict]:
     """Stream a cached answer in small pieces so the UI keeps its typing effect."""
     for piece in re.findall(r"\S+\s*", done["answer"]):
@@ -149,11 +177,11 @@ def _replay(done: dict, t0: float) -> Iterator[dict]:
     yield {**done, "cached": True, "latency_ms": int((time.perf_counter() - t0) * 1000)}
 
 
-def chat_events(index: Index, llm: LLMProvider, question: str, history: list[Turn]) -> Iterator[dict]:
-    """Yield SSE payloads: token*, then one 'done' (or 'error')."""
+def chat_events(index: Index, llm: LLMProvider, question: str, history: list[Turn], use_cache: bool = True) -> Iterator[dict]:
+    """Yield SSE payloads: token*, then one 'done' (or 'error'). use_cache=False always runs the full pipeline."""
     t0 = time.perf_counter()
-    cache_key = AnswerCache.key(index, question) if not history else None
-    if cache_key and (cached := answer_cache.get(cache_key)):
+    cache_key = AnswerCache.key(index, question) if use_cache and not history else None
+    if cache_key and (cached := suggested_answer(index, question) or answer_cache.get(cache_key)):
         log.info("chat ok cached=true")
         yield from _replay(cached, t0)
         return

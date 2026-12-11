@@ -3,7 +3,6 @@
 Usage (from the repo root):
   backend/.venv/Scripts/python eval/run_eval.py                 # full eval with the configured LLM
   backend/.venv/Scripts/python eval/run_eval.py --retrieval-only  # no LLM calls (hit@6 only)
-  backend/.venv/Scripts/python eval/run_eval.py --no-reranker     # ablation: hybrid retrieval without the cross-encoder
 """
 import argparse
 import json
@@ -23,7 +22,6 @@ from app import config  # noqa: E402
 from app.ingest.service import ingest_dir  # noqa: E402
 from app.llm import LLMError, get_llm  # noqa: E402
 from app.rag.answer import chat_events  # noqa: E402
-from app.rag.embedder import warm_up  # noqa: E402
 from app.rag.retrieve import retrieve  # noqa: E402
 from app.rag.store import Registry  # noqa: E402
 
@@ -50,7 +48,7 @@ def run_question(index, llm, q: dict, retrieval_only: bool) -> dict:  # noqa: AN
         retrieved = [{"doc_id": h.chunk.doc_id, "page": h.chunk.page} for h in hits]
         return {"retrieved": retrieved, "sources": [], "answer": "", "not_found": None, "latency": time.perf_counter() - t0}
     for attempt in range(4):
-        events = list(chat_events(index, llm, q["question"], []))
+        events = list(chat_events(index, llm, q["question"], [], use_cache=False))  # measure the real pipeline
         last = events[-1]
         if last["type"] == "done":
             return {"retrieved": last["retrieved"], "sources": last["sources"], "answer": last["answer"],
@@ -66,10 +64,9 @@ def run_question(index, llm, q: dict, retrieval_only: bool) -> dict:  # noqa: AN
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--retrieval-only", action="store_true")
-    ap.add_argument("--reranker", action=argparse.BooleanOptionalAction, default=config.USE_RERANKER)
+    ap.add_argument("--baseline", default=str(ROOT / "eval" / "report-v1.0.json"), help="rows of an earlier run to compare with")
     ap.add_argument("--out", default=str(ROOT / "eval" / "report.md"))
     args = ap.parse_args()
-    config.USE_RERANKER = args.reranker
 
     questions = [json.loads(line) for line in (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     registry = Registry()
@@ -84,7 +81,6 @@ def main() -> None:
             print(f"No LLM available ({exc}); running retrieval-only.")
             retrieval_only = True
 
-    warm_up()  # model loading is not part of the measured latency
     rows = []
     for q in questions:
         r = run_question(registry.demo, llm, q, retrieval_only)
@@ -117,13 +113,31 @@ def pct(x: float) -> str:
     return f"{x * 100:.1f} %"
 
 
+def summary(rows: list[dict]) -> dict[str, str]:
+    """Headline numbers of one run (also computed for the baseline, to show before/after)."""
+    ans = [r for r in rows if r["answerable"]]
+    una = [r for r in rows if not r["answerable"]]
+    out = {"hit@6": pct(sum(r["hit"] for r in ans) / len(ans)), "hit@1": pct(sum(r["rr"] == 1 for r in ans) / len(ans))}
+    if "facts" in ans[0]:
+        facts = [f for r in ans for f in r["facts"]]
+        out |= {
+            "citation accuracy": pct(sum(r["cite_ok"] for r in ans) / len(ans)),
+            "fact recall": pct(sum(facts) / len(facts)),
+            "refusals": f"{sum(r['refused'] for r in una)}/{len(una)}",
+            "false refusals": f"{sum(r['false_refusal'] for r in ans)}/{len(ans)}",
+        }
+    lat = [r["latency"] for r in rows]
+    out["avg latency"] = f"{statistics.mean(lat):.2f} s"
+    return out
+
+
 def write_report(rows: list[dict], retrieval_only: bool, args: argparse.Namespace) -> None:
     ans = [r for r in rows if r["answerable"]]
     una = [r for r in rows if not r["answerable"]]
     hit = sum(r["hit"] for r in ans) / len(ans)
     lat = [r["latency"] for r in rows]
     metrics = [
-        ("Retrieval hit@6 (correct page among the 6 sources)", pct(hit), "≥ 90 %"),
+        ("Retrieval hit@6 (correct page among the 6 sources)", pct(hit), "≥ 95 %"),
         ("Retrieval hit@1 (correct page ranked first)", pct(sum(r["rr"] == 1 for r in ans) / len(ans)), "—"),
         ("Retrieval MRR", f"{statistics.mean(r['rr'] for r in ans):.3f}", "—"),
     ]
@@ -132,8 +146,8 @@ def write_report(rows: list[dict], retrieval_only: bool, args: argparse.Namespac
         metrics += [
             ("Citation accuracy (answer cites the expected page)", pct(sum(r["cite_ok"] for r in ans) / len(ans)), "—"),
             ("Citation precision (cited sources from the right document)", pct(statistics.mean(r["cite_precision"] for r in ans)), "—"),
-            ("Fact recall (expected figures present in the answer)", pct(sum(facts) / len(facts)), "≥ 85 %"),
-            ("Refusal accuracy (unanswerable → \"not in the documents\")", f"{sum(r['refused'] for r in una)}/{len(una)}", "≥ 4/5"),
+            ("Fact recall (expected figures present in the answer)", pct(sum(facts) / len(facts)), "≥ 90 %"),
+            ("Refusal accuracy (unanswerable → \"not in the documents\")", f"{sum(r['refused'] for r in una)}/{len(una)}", "5/5"),
             ("False refusals on answerable questions", f"{sum(r['false_refusal'] for r in ans)}/{len(ans)}", "0"),
         ]
     metrics += [
@@ -149,8 +163,7 @@ def write_report(rows: list[dict], retrieval_only: bool, args: argparse.Namespac
         "# Sanad — evaluation report",
         "",
         f"Run on {date.today().isoformat()} · {len(ans)} answerable + {len(una)} unanswerable questions (FR, EN, Tunisian Derja) · "
-        f"LLM: {model} · embeddings: `{config.EMBED_MODEL}` · hybrid dense + BM25 (RRF)"
-        + (" + cross-encoder reranker" if args.reranker else ""),
+        f"LLM: {model} · embeddings: `{config.EMBED_MODEL}` ({config.EMBED_DIM} dims, Gemini API) · hybrid dense + BM25 (RRF)",
         "",
         "## Metrics",
         "",
@@ -169,6 +182,13 @@ def write_report(rows: list[dict], retrieval_only: bool, args: argparse.Namespac
             fs = [f for r in rs for f in r["facts"]]
             line += f" {pct(sum(fs) / len(fs))} |"
         lines.append(line)
+    base_path = Path(args.baseline)
+    if base_path.exists() and not retrieval_only:
+        before, after = summary(json.loads(base_path.read_text(encoding="utf-8"))), summary(rows)
+        lines += ["", "## Before / after", "",
+                  "v1.0 = local `multilingual-e5-small` + cross-encoder reranker, `gemini-3.5-flash` (PyTorch models in the server process). "
+                  "v1.1 = Gemini API embeddings, no reranker, `gemini-3.5-flash-lite` (fits 512 MB).", "",
+                  "| Metric | v1.0 | v1.1 |", "|---|---|---|", *[f"| {k} | {before.get(k, '—')} | {v} |" for k, v in after.items()]]
     lines += ["", "## Per question", "", "| Id | Lang | Question | Page hit | Cited page | Facts | Latency |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["answerable"]:

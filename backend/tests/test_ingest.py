@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.config import DEMO_DOCS_DIR
@@ -32,4 +34,17 @@ def test_reingest_does_not_duplicate(client: TestClient) -> None:
     idx = client.app.state.registry.demo
     before = len(idx.chunks)
     assert ingest_dir(idx, DEMO_DOCS_DIR) == []
-    assert len(idx.chunks) == before == idx.col.count()
+    assert len(idx.chunks) == before == len(idx._vecs)
+
+
+def test_index_round_trips_through_disk(client: TestClient) -> None:
+    """The committed demo index is loaded from vectors.npy + index.json without any embedding call."""
+    from app.config import INDEX_DIR
+    from app.rag.store import Index
+
+    demo = client.app.state.registry.demo
+    reloaded = Index("demo", INDEX_DIR / "demo")
+    assert [c.id for c in reloaded.chunks] == [c.id for c in demo.chunks]
+    assert reloaded.docs.keys() == demo.docs.keys() and all(not Path(d.path).is_absolute() for d in reloaded.docs.values())
+    q = demo._vecs[3]
+    assert reloaded.vector_search(q, 1) == [demo.chunks[3].id]

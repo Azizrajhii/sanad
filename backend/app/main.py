@@ -13,7 +13,6 @@ from fastapi.staticfiles import StaticFiles
 from app.api.routes import router
 from app.config import DEMO_DOCS_DIR, LLM_PROVIDER, STATIC_DIR
 from app.ingest.service import ingest_dir
-from app.rag.embedder import warm_up
 from app.rag.store import Registry
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s level=%(levelname)s logger=%(name)s %(message)s")
@@ -33,7 +32,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if not registry.demo.docs and DEMO_DOCS_DIR.exists():
         log.info("demo index empty, ingesting %s", DEMO_DOCS_DIR.name)
         ingest_dir(registry.demo, DEMO_DOCS_DIR)
-    warm_up()
     app.state.registry = registry
     log.info("ready docs=%d chunks=%d llm=%s", len(registry.demo.docs), len(registry.demo.chunks), LLM_PROVIDER)
     task = asyncio.create_task(_purge_loop(registry))

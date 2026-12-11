@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app.config import MAX_UPLOAD_BYTES, MAX_UPLOAD_PAGES
 from tests.conftest import make_pdf, sse_events
 
 INJECTION_LINES = [
@@ -45,7 +46,7 @@ def test_upload_rejects_non_pdf_and_bad_session(client: TestClient, tmp_path: Pa
 
 def test_upload_rejects_large_file(client: TestClient, tmp_path: Path) -> None:
     big = tmp_path / "big.pdf"
-    big.write_bytes(b"%PDF-1.4\n" + b"0" * (10 * 1024 * 1024 + 1))
+    big.write_bytes(b"%PDF-1.4\n" + b"0" * (MAX_UPLOAD_BYTES + 1))
     assert _upload(client, big, uuid.uuid4().hex).status_code == 413
 
 
@@ -57,7 +58,7 @@ def test_upload_rate_limit(client: TestClient, tmp_path: Path) -> None:
 
 
 def test_upload_rejects_too_many_pages(client: TestClient, tmp_path: Path) -> None:
-    big = make_pdf(tmp_path / "big.pdf", [[f"page {i}"] for i in range(51)])
+    big = make_pdf(tmp_path / "big.pdf", [[f"page {i}"] for i in range(MAX_UPLOAD_PAGES + 1)])
     assert _upload(client, big, uuid.uuid4().hex).status_code == 400
 
 

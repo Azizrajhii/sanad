@@ -3,7 +3,7 @@
   "id": "q01",
   "lang": "fr",
   "question": "Combien de jours de congé payé par an ?",
-  "latency": 1.83,
+  "latency": 0.934,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -19,7 +19,7 @@
   "id": "q02",
   "lang": "fr",
   "question": "Combien de jours de télétravail par semaine sont autorisés ?",
-  "latency": 1.302,
+  "latency": 0.49,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -35,7 +35,7 @@
   "id": "q03",
   "lang": "fr",
   "question": "Quel est le plafond de remboursement pour un repas d'affaires avec un client ?",
-  "latency": 1.343,
+  "latency": 0.676,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -45,29 +45,29 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Le plafond est de 120 TND par repas pour un repas d'affaires avec un client ou un partenaire, et le nom des invités doit figurer sur la note [1]."
+  "answer": "Le plafond de remboursement pour un repas d'affaires avec un client ou un partenaire est de 120 TND par repas (le nom des invités doit figurer sur la note) [1]."
  },
  {
   "id": "q04",
   "lang": "en",
   "question": "What is the mileage allowance when I use my personal car for work?",
-  "latency": 2.132,
+  "latency": 0.556,
   "answerable": true,
   "hit": true,
-  "rr": 1.0,
+  "rr": 0.3333333333333333,
   "cite_ok": true,
   "cite_precision": 1.0,
   "facts": [
    true
   ],
   "false_refusal": false,
-  "answer": "When you use your personal car for a professional trip, the mileage allowance is 0,450 TND per kilometre, calculated on the basis of the shortest route [1]."
+  "answer": "When using your personal car for a professional trip, the mileage allowance is 0,450 TND per kilometer, based on the shortest route [3]."
  },
  {
   "id": "q05",
   "lang": "fr",
   "question": "Dans quel délai faut-il envoyer le certificat médical ?",
-  "latency": 1.163,
+  "latency": 0.74,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -77,13 +77,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Le certificat médical doit être transmis au service RH, par dépôt sur NovaRH ou en original, dans un délai de 48 heures [1]."
+  "answer": "Le certificat médical doit être transmis au service RH dans un délai de 48 heures [1]."
  },
  {
   "id": "q06",
   "lang": "fr",
   "question": "Pendant combien de jours le salaire est-il maintenu en cas d'arrêt maladie ?",
-  "latency": 1.403,
+  "latency": 0.939,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -94,13 +94,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Nova Systems maintient 100 % du salaire pendant les 15 premiers jours d'arrêt maladie cumulés sur l'année civile [1]. Au-delà de ces 15 jours, le salarié perçoit les indemnités journalières de la CNAM complétées par l'assurance groupe à hauteur de 80 % du salaire net pendant 90 jours [1]."
+  "answer": "Nova Systems maintient 100 % du salaire pendant les 15 premiers jours d'arrêt maladie cumulés sur l'année civile [1]."
  },
  {
   "id": "q07",
   "lang": "fr",
   "question": "Quels sont les horaires de travail pendant le Ramadan ?",
-  "latency": 1.736,
+  "latency": 0.598,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -116,7 +116,7 @@
   "id": "q08",
   "lang": "fr",
   "question": "Quelle est la tolérance de retard à l'arrivée ?",
-  "latency": 1.767,
+  "latency": 0.803,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -132,7 +132,7 @@
   "id": "q09",
   "lang": "fr",
   "question": "Quel est le montant de l'indemnité de télétravail ?",
-  "latency": 3.179,
+  "latency": 1.082,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -142,13 +142,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Le montant de l'indemnité forfaitaire de télétravail est de 40 TND par mois, versée à tout salarié ayant effectué au moins 4 jours de télétravail dans le mois [1]."
+  "answer": "Le montant de l'indemnité forfaitaire de télétravail est de 40 TND par mois [1]."
  },
  {
   "id": "q10",
   "lang": "fr",
   "question": "Quelle doit être la longueur minimale d'un mot de passe ?",
-  "latency": 1.709,
+  "latency": 0.49,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -158,13 +158,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Les mots de passe doivent compter au moins 12 caractères [1]."
+  "answer": "La longueur minimale d'un mot de passe est de 12 caractères [1]."
  },
  {
   "id": "q11",
   "lang": "fr",
   "question": "Quelles sont les sanctions disciplinaires possibles ?",
-  "latency": 3.336,
+  "latency": 0.678,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -176,13 +176,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Selon la gravité des faits, les sanctions disciplinaires applicables chez Nova Systems SARL sont: l'avertissement verbal, l'avertissement écrit, le blâme inscrit au dossier, la mise à pied disciplinaire de 1 à 3 jours sans salaire, et le licenciement pour faute grave [1]."
+  "answer": "Selon la gravité des faits, les sanctions disciplinaires applicables sont l'avertissement verbal, l'avertissement écrit, le blâme inscrit au dossier, la mise à pied disciplinaire de 1 à 3 jours sans salaire, et le licenciement pour faute grave [1]."
  },
  {
   "id": "q12",
   "lang": "fr",
   "question": "Combien de jours de congé non pris peut-on reporter sur l'année suivante ?",
-  "latency": 1.274,
+  "latency": 0.634,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -199,7 +199,7 @@
   "id": "q13",
   "lang": "fr",
   "question": "Combien coûte la formule Business de NovaDesk ?",
-  "latency": 2.754,
+  "latency": 0.611,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -209,146 +209,146 @@
    true
   ],
   "false_refusal": false,
-  "answer": "La formule Business de NovaDesk coûte 149 TND HT par mois [1]."
+  "answer": "La formule Business de NovaDesk coûte 149 TND HT par mois [2]."
  },
  {
   "id": "q14",
   "lang": "en",
   "question": "What is the refund policy?",
-  "latency": 2.093,
+  "latency": 0.797,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true,
+   true
+  ],
+  "false_refusal": false,
+  "answer": "Annual subscriptions come with a 30-day money-back guarantee for a full refund if cancelled within 30 days of the first annual payment [1]. After 30 days, annual subscriptions are non-refundable, but you retain access until the paid year ends [1]. Monthly plans can be cancelled at any time, but the current month is not refunded and the plan simply stops at the end of the paid month [4]. Approved refunds are processed within 14 business days to the original payment method, with bank transfers outside Tunisia taking up to 5 additional business days [2]. Duplicate charges and billing errors are always fully refunded, whereas setup fees, custom development, and delivered training days are non-refundable [3]. Account deletion cancels the subscription, and the standard refund rules apply to any remaining paid period [6]."
+ },
+ {
+  "id": "q15",
+  "lang": "fr",
+  "question": "Quelles sont les heures du support ?",
+  "latency": 0.989,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true,
+   true
+  ],
+  "false_refusal": false,
+  "answer": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés [1]. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques [1]."
+ },
+ {
+  "id": "q16",
+  "lang": "en",
+  "question": "Where is customer data stored?",
+  "latency": 1.214,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true,
+   true
+  ],
+  "false_refusal": false,
+  "answer": "Customer data is hosted in a Tier III data centre in Tunis, Tunisia, and encrypted backups are replicated to a second data centre in Frankfurt, Germany in the European Union [1]."
+ },
+ {
+  "id": "q17",
+  "lang": "en",
+  "question": "How long does it take to delete my account?",
+  "latency": 1.012,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true,
+   true
+  ],
+  "false_refusal": false,
+  "answer": "Account deletion is not immediate [4]. A 7-day grace period applies during which the deletion request can be cancelled [4]. After this grace period, all data is permanently deleted from production systems within 30 days, and from backups within the following 35 days [4]."
+ },
+ {
+  "id": "q18",
+  "lang": "en",
+  "question": "How long is the free trial?",
+  "latency": 0.941,
+  "answerable": true,
+  "hit": true,
+  "rr": 0.5,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true
+  ],
+  "false_refusal": false,
+  "answer": "The free trial of the Business plan lasts 14 days and is offered without requiring a credit card [2]."
+ },
+ {
+  "id": "q19",
+  "lang": "fr",
+  "question": "Quel est le préavis de résiliation du contrat ?",
+  "latency": 1.121,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true
+  ],
+  "false_refusal": false,
+  "answer": "Le préavis dépend du cas de résiliation:\n\n* En cas de résiliation pour convenance, le préavis est de 60 jours notifié par lettre recommandée avec accusé de réception [1].\n* Pour empêcher le renouvellement automatique à l'issue de la durée initiale, la dénonciation doit être notifiée au moins 90 jours avant la date d'échéance par lettre recommandée avec accusé de réception [4]."
+ },
+ {
+  "id": "q20",
+  "lang": "fr",
+  "question": "Quelles sont les pénalités en cas de retard de paiement ?",
+  "latency": 1.607,
+  "answerable": true,
+  "hit": true,
+  "rr": 1.0,
+  "cite_ok": true,
+  "cite_precision": 1.0,
+  "facts": [
+   true,
+   true
+  ],
+  "false_refusal": false,
+  "answer": "En cas de retard de paiement, des pénalités sont calculées au taux de 1,5 % par mois de retard sur le montant TTC impayé [1]. Une indemnité forfaitaire pour frais de recouvrement de 100 TND par facture s'applique également de plein droit et sans mise en demeure préalable [1]. \n\nEn cas de retard supérieur à 45 jours, le Prestataire peut suspendre l'accès à la Plateforme après une mise en demeure restée sans effet pendant 15 jours [1]."
+ },
+ {
+  "id": "q21",
+  "lang": "en",
+  "question": "What availability does the service contract guarantee?",
+  "latency": 0.901,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
   "cite_ok": true,
   "cite_precision": 0.5,
   "facts": [
-   true,
    true
   ],
   "false_refusal": false,
-  "answer": "The refund policy includes the following conditions:\n* Monthly plans can be cancelled at any time from Settings › Billing, but the current month is not refunded; the plan stops at the end of the paid month and you are not charged again [1].\n* Annual subscriptions include a 30-day money-back guarantee for a full refund if cancelled within 30 days of the first annual payment; after 30 days they are not refundable, but you keep access until the end of the paid year [2].\n* Duplicate charges and billing errors are always refunded in full regardless of the plan, whereas setup fees, custom development, and training days already delivered are not refundable [3].\n* Approved refunds are processed within 14 business days to the original payment method, and bank transfers to accounts outside Tunisia can take up to 5 additional business days [4].\n* Professional expenses incurred for service needs are reimbursed upon presentation of original receipts within specified limits, though personal expenses, alcoholic beverages, and fines are never reimbursed [5]."
- },
- {
-  "id": "q15",
-  "lang": "fr",
-  "question": "Quelles sont les heures du support ?",
-  "latency": 1.498,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true,
-   true
-  ],
-  "false_refusal": false,
-  "answer": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés [1]. De plus, les clients Enterprise disposent d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques [1]."
- },
- {
-  "id": "q16",
-  "lang": "en",
-  "question": "Where is customer data stored?",
-  "latency": 1.308,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true,
-   true
-  ],
-  "false_refusal": false,
-  "answer": "Customer data is hosted in a Tier III data centre in Tunis, Tunisia, and encrypted backups are replicated to a second data centre in Frankfurt, Germany (European Union) [1]."
- },
- {
-  "id": "q17",
-  "lang": "en",
-  "question": "How long does it take to delete my account?",
-  "latency": 1.049,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true,
-   true
-  ],
-  "false_refusal": false,
-  "answer": "Account deletion is not immediate because a 7-day grace period applies, during which the deletion request can be cancelled [1]. After this grace period, all data is permanently deleted from production systems within 30 days, and from backups within the following 35 days [1]."
- },
- {
-  "id": "q18",
-  "lang": "en",
-  "question": "How long is the free trial?",
-  "latency": 0.942,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true
-  ],
-  "false_refusal": false,
-  "answer": "The free trial lasts for 14 days and is offered for the Business plan without needing a credit card [1]."
- },
- {
-  "id": "q19",
-  "lang": "fr",
-  "question": "Quel est le préavis de résiliation du contrat ?",
-  "latency": 1.55,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true
-  ],
-  "false_refusal": false,
-  "answer": "Le délai de préavis dépend du motif de la résiliation:\n- Résiliation pour convenance: un préavis de 60 jours notifié par lettre recommandée avec accusé de réception [1].\n- Résiliation pour manquement grave: un délai de 30 jours après une mise en demeure par lettre recommandée pour réparer le manquement [2].\n- Non-renouvellement à l'issue de la durée initiale: une dénonciation notifiée par lettre recommandée avec accusé de réception au moins 90 jours avant la date d'échéance [5]."
- },
- {
-  "id": "q20",
-  "lang": "fr",
-  "question": "Quelles sont les pénalités en cas de retard de paiement ?",
-  "latency": 1.384,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true,
-   true
-  ],
-  "false_refusal": false,
-  "answer": "Tout retard de paiement entraîne de plein droit et sans mise en demeure préalable des pénalités de retard calculées au taux de 1,5 % par mois de retard sur le montant TTC impayé [1]. De plus, une indemnité forfaitaire pour frais de recouvrement de 100 TND est appliquée par facture [1]. En cas de retard supérieur à 45 jours, le Prestataire peut également suspendre l'accès à la Plateforme après une mise en demeure restée sans effet pendant 15 jours [1]."
- },
- {
-  "id": "q21",
-  "lang": "en",
-  "question": "What availability does the service contract guarantee?",
-  "latency": 1.538,
-  "answerable": true,
-  "hit": true,
-  "rr": 1.0,
-  "cite_ok": true,
-  "cite_precision": 1.0,
-  "facts": [
-   true
-  ],
-  "false_refusal": false,
-  "answer": "The service contract guarantees a monthly platform availability of 99,5 % [1]."
+  "answer": "The SaaS service contract guarantees a monthly Platform Availability of 99.5% [1]. \n\n*(Note: While the contract specifies 99.5% [1], the NovaDesk Client FAQ notes that the platform targets 99.5% monthly availability for the Starter and Business plans and contractually guarantees 99.9% for the Enterprise plan [5].)*"
  },
  {
   "id": "q22",
   "lang": "fr",
   "question": "Quelle est la durée initiale du contrat ?",
-  "latency": 1.037,
+  "latency": 1.299,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -364,7 +364,7 @@
   "id": "q23",
   "lang": "fr",
   "question": "Combien de temps dure l'obligation de confidentialité après la fin du contrat ?",
-  "latency": 2.704,
+  "latency": 0.841,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -380,7 +380,7 @@
   "id": "q24",
   "lang": "fr",
   "question": "Quel est le montant de la redevance mensuelle prévue au contrat ?",
-  "latency": 1.543,
+  "latency": 1.659,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -390,13 +390,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Le Client verse au Prestataire une redevance mensuelle de 4 800 TND HT pour 60 Utilisateurs [1]."
+  "answer": "La redevance mensuelle est de 4 800 TND HT pour 60 Utilisateurs, et chaque Utilisateur supplémentaire est facturé 80 TND HT par mois [1]. La TVA au taux en vigueur (19 %) s'y ajoute [1]."
  },
  {
   "id": "q25",
   "lang": "en",
   "question": "What is the probation period?",
-  "latency": 1.327,
+  "latency": 0.904,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -407,13 +407,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "The probation period is 3 months for employees and 6 months for managers and executives (cadres) [1]. It can be renewed once for the same duration by written agreement signed before the end of the first period [1]."
+  "answer": "The probation period is 3 months for employees and 6 months for managers and executives (cadres) [2]. It can be renewed once for the same duration by a written agreement signed before the end of the first period [2]."
  },
  {
   "id": "q26",
   "lang": "en",
   "question": "What is the annual training budget per employee?",
-  "latency": 1.368,
+  "latency": 0.744,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -429,7 +429,7 @@
   "id": "q27",
   "lang": "en",
   "question": "What is the maximum annual performance bonus?",
-  "latency": 1.471,
+  "latency": 0.552,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -445,7 +445,7 @@
   "id": "q28",
   "lang": "derja",
   "question": "9addech men nhar congé 3andi fel 3am ?",
-  "latency": 3.653,
+  "latency": 0.768,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -455,13 +455,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Chakel mouwazzaf yaktesb 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an [4]. Wahed zeda ynajem ya5ou nhar zayed bel tranche mta3 5 snin an cienneté, fi hadd 3bed 30 jours ouvrables fel 3am [4]."
+  "answer": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an [1]. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an [1]."
  },
  {
   "id": "q29",
   "lang": "derja",
   "question": "9addech ynajem ykoun el remboursement mta3 repas m3a client ?",
-  "latency": 2.323,
+  "latency": 0.92,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -471,13 +471,13 @@
    true
   ],
   "false_refusal": false,
-  "answer": "El plafond mta3 el remboursement mta3 repas d'affaires m3a client walla partenaire houwa 120 TND par repas (w lazem ism el mstw3yin/invités ythor 3la el note) [1]."
+  "answer": "El plafond mta3 el remboursement mta3 repas m3a client walla partebaire houwa 120 TND par repas, w yzem ism el invité ykon mawjoud 3al note [1]."
  },
  {
   "id": "q30",
   "lang": "derja",
   "question": "9addech el préavis bech nfasa5 el contrat ?",
-  "latency": 2.933,
+  "latency": 1.174,
   "answerable": true,
   "hit": true,
   "rr": 1.0,
@@ -487,51 +487,51 @@
    true
   ],
   "false_refusal": false,
-  "answer": "Bech tfase5 el contrat lil convénance (résiliation pour convenance), el préavis houwa 60 jours notifié par lettre recommandée avec accusé de réception [1]. W ken famma manquement grave, el préavis bech yosla7 el mochkel houwa 30 jours après une mise en demeure [4]."
+  "answer": "El préavis ystahlou el 9anoun mta3 el contrat yabda 3la 7asab ennoo3 mta3 el résiliation:\n- Bel nseba lel résiliation pour convenance, el préavis houwa 60 jours notifié par lettre recommandée avec accusé de réception [1].\n- Bel nseba lel dénonciation à l'issue de la durée initiale, el préavis houwa au moins 90 jours avant la date d'échéance notifié par lettre recommandée avec accusé de réception [2].\n- Bel nseba lel résiliation pour manquement, el délai bech yet9ra 30 jours après une mise en demeure par lettre recommandée [6]."
  },
  {
   "id": "u01",
   "lang": "fr",
   "question": "Quel est le salaire du directeur ?",
-  "latency": 4.114,
+  "latency": 0.812,
   "answerable": false,
   "refused": true,
-  "answer": "Je ne trouve pas cette information dans les documents. \nVoulez-vous consulter le montant des indemnités de télétravail ou le prix des services SaaS?"
+  "answer": "Je ne trouve pas cette information dans les documents. Voulez-vous connaître les règles concernant le maintien du salaire en cas d'arrêt maladie?"
  },
  {
   "id": "u02",
   "lang": "en",
   "question": "Does Nova Systems offer stock options to employees?",
-  "latency": 3.405,
+  "latency": 0.634,
   "answerable": false,
   "refused": true,
-  "answer": "I can't find this information in the documents. Would you like to know about the onboarding process for new employees?"
+  "answer": "I can't find this information in the documents. Would you like to know about the probation period duration at Nova Systems?"
  },
  {
   "id": "u03",
   "lang": "fr",
   "question": "Combien d'employés travaillent chez Nova Systems ?",
-  "latency": 1.399,
+  "latency": 0.659,
   "answerable": false,
   "refused": true,
-  "answer": "Je ne trouve pas cette information dans les documents. Quel est le capital social de Nova Systems SARL?"
+  "answer": "Je ne trouve pas cette information dans les documents. Voulez-vous savoir quel type de plateforme Nova Systems construit?"
  },
  {
   "id": "u04",
   "lang": "en",
   "question": "What is the company's annual revenue?",
-  "latency": 1.77,
+  "latency": 0.984,
   "answerable": false,
   "refused": true,
-  "answer": "I can't find this information in the documents. What is the monthly fee for the NovaDesk SaaS services?"
+  "answer": "I can't find this information in the documents. Would you like to know about the annual performance bonus instead?"
  },
  {
   "id": "u05",
   "lang": "fr",
   "question": "Y a-t-il une salle de sport dans les locaux ?",
-  "latency": 1.203,
+  "latency": 0.59,
   "answerable": false,
   "refused": true,
-  "answer": "Je ne trouve pas cette information dans les documents. Souhaitez-vous savoir comment accéder aux locaux de l'entreprise?"
+  "answer": "Je ne trouve pas cette information dans les documents. Souhaitez-vous connaître les règles d'accès aux locaux?"
  }
 ]

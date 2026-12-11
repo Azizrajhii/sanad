@@ -1,12 +1,9 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0+cpu
-sentence-transformers==6.3.0
-transformers==5.27.0
-chromadb==1.5.9
-rank-bm25==0.2.2
-pymupdf==2.2
+# Runtime only: no torch / sentence-transformers / transformers / chromadb (embeddings come from the Gemini API).
 fastapi==0.167.0
-uvicorn[standard]==0.56.0
+uvicorn==0.56.0
 python-multipart==0.0.34
 python-dotenv==1.2.4
 google-genai==3.9.0
+numpy==2.5.5
+rank-bm25==0.2.2
+pymupdf==2.2

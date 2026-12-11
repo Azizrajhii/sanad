@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "D:\sanad\backend\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+  File "D:\sanad\backend\.venv\Lib\site-packages\httpx2\_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\sanad\deploy\push_space.py", line 62, in <module>
+    main()
+  File "D:\sanad\deploy\push_space.py", line 29, in main
+    api.create_repo(space, repo_type="space", space_sdk="docker", exist_ok=True)
+  File "D:\sanad\backend\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\sanad\backend\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4968, in create_repo
+    raise err
+  File "D:\sanad\backend\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4952, in create_repo
+    hf_raise_for_status(r)
+  File "D:\sanad\backend\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 1016, in hf_raise_for_status
+    raise _format(HfHubHTTPError, str(e), response) from e
+huggingface_hub.errors.HfHubHTTPError: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: Root=1-6b1bcebc-0f33568c20b559f2039319f2;c936f1a2-c0fc-4853-85b4-3b7d6056e3b9)
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro

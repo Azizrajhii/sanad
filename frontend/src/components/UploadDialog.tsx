@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, FileUp, Loader2, ShieldCheck, X } from 'lucide-react'
 import { uploadPdf, type DocMeta } from '../api'
 
-const MAX_BYTES = 10 * 1024 * 1024
+const MAX_BYTES = 5 * 1024 * 1024
 const STAGE: Record<string, string> = { upload: 'Uploading…', parsing: 'Reading pages…', embedding: 'Indexing passages…', done: 'Ready!' }
 
 interface Props {
@@ -30,7 +30,7 @@ export function UploadDialog({ onClose, onDone }: Props) {
     if (!file || busy) return
     setError(null)
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) return setError('Please choose a PDF file.')
-    if (file.size > MAX_BYTES) return setError('This file is larger than 10 MB.')
+    if (file.size > MAX_BYTES) return setError('This file is larger than 5 MB.')
     setStage('upload')
     setProgress(0.03)
     try {
@@ -93,7 +93,7 @@ export function UploadDialog({ onClose, onDone }: Props) {
           >
             <FileUp className="size-8 text-indigo-500" aria-hidden />
             <span className="text-sm font-medium">Drop a PDF here or click to choose</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">PDF with selectable text · max 10 MB · max 50 pages</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">PDF with selectable text · max 5 MB · max 20 pages</span>
           </button>
         ) : (
           <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-800/60" aria-live="polite">

@@ -1,0 +1,2148 @@
+{
+ "embed_model": "gemini-embedding-001",
+ "dim": 768,
+ "docs": [
+  {
+   "doc_id": "contrat-de-service-nova",
+   "title": "Contrat de prestation de services SaaS — NovaDesk",
+   "pages": 7,
+   "language": "fr",
+   "file_hash": "8bab9e90843ba961c17c60fdee74d56a3c2d1035663408ba08ae2ec80dc5e2b9",
+   "path": "Contrat_de_service_Nova.pdf"
+  },
+  {
+   "doc_id": "employee-handbook-nova-en",
+   "title": "Employee Handbook — Nova Systems",
+   "pages": 5,
+   "language": "en",
+   "file_hash": "dba26138a12a691552bdbd6a71cde945b895d7a6105894d24c8f14bc8ca97f4d",
+   "path": "Employee_Handbook_Nova_EN.pdf"
+  },
+  {
+   "doc_id": "faq-clients-nova",
+   "title": "FAQ Clients — NovaDesk by Nova Systems",
+   "pages": 5,
+   "language": "fr",
+   "file_hash": "f875e709ee70ba9a80e9fefd01afb7d04800b420de560a6d2411d41531ab9e39",
+   "path": "FAQ_Clients_Nova.pdf"
+  },
+  {
+   "doc_id": "reglement-interieur-nova",
+   "title": "Règlement intérieur — Nova Systems SARL",
+   "pages": 9,
+   "language": "fr",
+   "file_hash": "26d790c4b12320459f04672e6538e0cdde3c059c3c3a35c7a41ff99f570eefc2",
+   "path": "Reglement_interieur_Nova.pdf"
+  }
+ ],
+ "chunks": [
+  {
+   "id": "contrat-de-service-nova:p1:0",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 1,
+   "paragraph_index": 1,
+   "section_heading": "Contrat de prestation de services SaaS — NovaDesk",
+   "text": "Contrat n° NS-2026-014 — signé à Ariana le 20 janvier 2026 Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used for demonstration only.",
+   "bboxes": [
+    [
+     68.4,
+     126.5,
+     323.5,
+     139.5
+    ],
+    [
+     70.4,
+     155.6,
+     522.5,
+     179.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p1:1",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 1,
+   "paragraph_index": 3,
+   "section_heading": "Article 1 — Parties",
+   "text": "Le présent contrat est conclu entre : Nova Systems SARL, société à responsabilité limitée au capital de 50 000 TND, immatriculée au Registre National des Entreprises sous le numéro fictif 1234567A, dont le siège est situé 27 Avenue des Jasmins (adresse fictive), 2088 Ariana, Tunisie, représentée par M. Mehdi Karoui en sa qualité de gérant, ci-après « le Prestataire » ; et Atlas Logistique SA (société fictive), société anonyme au capital de 400 000 TND, dont le siège est situé Zone industrielle Sud (adresse fictive), 3000 Sfax, Tunisie, représentée par Mme Sonia Trabelsi en sa qualité de directrice générale, ci-après « le Client ». Le Prestataire et le Client sont ensemble désignés « les Parties ».",
+   "bboxes": [
+    [
+     68.4,
+     235.4,
+     526.9,
+     296.3
+    ],
+    [
+     68.4,
+     304.4,
+     526.9,
+     365.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p1:2",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 1,
+   "paragraph_index": 5,
+   "section_heading": "Article 2 — Définitions",
+   "text": "« Plateforme » désigne le logiciel NovaDesk accessible en ligne en mode SaaS. « Utilisateur » désigne toute personne physique habilitée par le Client à accéder à la Plateforme. « Incident » désigne tout dysfonctionnement reproductible de la Plateforme. « Disponibilité » désigne le pourcentage du temps, mesuré sur un mois civil, pendant lequel la Plateforme est accessible, hors maintenances planifiées. « Jour ouvré » désigne un jour du lundi au vendredi, hors jours fériés en Tunisie.",
+   "bboxes": [
+    [
+     68.4,
+     406.4,
+     526.9,
+     498.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p1:3",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 1,
+   "paragraph_index": 6,
+   "section_heading": "Article 3 — Objet et périmètre des services",
+   "text": "3.1 Le Prestataire met à la disposition du Client la Plateforme NovaDesk dans sa formule Business pour 60 Utilisateurs nommés, avec 250 Go de stockage, l'accès à l'API et le connecteur avec l'ERP du Client. 3.2 Le Prestataire réalise en outre les prestations initiales suivantes : la migration des données historiques du Client (dans la limite de 200 000 tickets), le paramétrage des flux de travail et une formation de 2 jours pour 12 administrateurs, dispensée dans les locaux du Client à Sfax. 3.3 Sont exclus du périmètre : les développements spécifiques, les interventions sur le système d'information du Client et les formations supplémentaires. Ces prestations font l'objet de devis séparés sur la base d'un tarif de 450 TND HT par jour-homme.",
+   "bboxes": [
+    [
+     68.4,
+     539.4,
+     526.9,
+     584.8
+    ],
+    [
+     68.4,
+     592.9,
+     526.9,
+     638.3
+    ],
+    [
+     68.4,
+     646.4,
+     526.9,
+     691.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p2:4",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 2,
+   "paragraph_index": 1,
+   "section_heading": "Article 4 — Durée et renouvellement",
+   "text": "4.1 Le contrat prend effet le 1er février 2026 pour une durée initiale de 24 mois. 4.2 À l'issue de la durée initiale, le contrat est renouvelé par tacite reconduction pour des périodes successives de 12 mois, sauf dénonciation par l'une des Parties notifiée par lettre recommandée avec accusé de réception au moins 90 jours avant la date d'échéance.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     437.2,
+     110.8
+    ],
+    [
+     68.4,
+     118.9,
+     526.9,
+     164.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p2:5",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 2,
+   "paragraph_index": 3,
+   "section_heading": "Article 5 — Prix",
+   "text": "5.1 En contrepartie des services, le Client verse au Prestataire une redevance mensuelle de 4 800 TND HT pour 60 Utilisateurs. Chaque Utilisateur supplémentaire est facturé 80 TND HT par mois. 5.2 Les prestations initiales de l'article 3.2 sont facturées forfaitairement 6 000 TND HT, payables à la signature du contrat. 5.3 La redevance peut être révisée une fois par an, à la date anniversaire du contrat, avec un préavis écrit de 60 jours. L'augmentation ne peut excéder 5 % de la redevance de l'année précédente. Tous les prix s'entendent hors taxes ; la TVA au taux en vigueur (19 %) s'y ajoute.",
+   "bboxes": [
+    [
+     68.4,
+     205.4,
+     526.9,
+     235.3
+    ],
+    [
+     68.4,
+     243.4,
+     526.9,
+     273.3
+    ],
+    [
+     68.4,
+     281.4,
+     526.9,
+     326.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p3:6",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 3,
+   "paragraph_index": 1,
+   "section_heading": "Article 6 — Conditions de facturation et de paiement",
+   "text": "6.1 La redevance est facturée trimestriellement et d'avance, le premier jour de chaque trimestre civil. 6.2 Les factures sont payables par virement bancaire dans un délai de 30 jours à compter de la date d'émission de la facture. Aucun escompte n'est accordé en cas de paiement anticipé. 6.3 Toute contestation d'une facture doit être formulée par écrit dans les 15 jours suivant sa réception ; la partie non contestée reste payable à l'échéance.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     526.9,
+     126.3
+    ],
+    [
+     68.4,
+     134.4,
+     526.9,
+     164.3
+    ],
+    [
+     68.4,
+     172.4,
+     526.9,
+     202.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p3:7",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 3,
+   "paragraph_index": 4,
+   "section_heading": "Article 7 — Retard de paiement et pénalités",
+   "text": "7.1 Tout retard de paiement entraîne de plein droit, sans mise en demeure préalable, des pénalités de retard calculées au taux de 1,5 % par mois de retard sur le montant TTC impayé, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 100 TND par facture. 7.2 En cas de retard supérieur à 45 jours, le Prestataire peut suspendre l'accès à la Plateforme après une mise en demeure restée sans effet pendant 15 jours. La suspension ne dispense pas le Client du paiement des redevances.",
+   "bboxes": [
+    [
+     68.4,
+     243.4,
+     526.9,
+     288.8
+    ],
+    [
+     68.4,
+     296.9,
+     526.9,
+     342.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p4:8",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 4,
+   "paragraph_index": 1,
+   "section_heading": "Article 8 — Niveaux de service (SLA) et crédits de service › 8.1 Disponibilité",
+   "text": "Le Prestataire garantit une Disponibilité mensuelle de la Plateforme de 99,5 %. Les maintenances planifiées, notifiées au moins 72 heures à l'avance, réalisées entre 22h00 et 6h00 et limitées à 8 heures par mois, ne sont pas comptées comme indisponibilité.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p4:9",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 4,
+   "paragraph_index": 2,
+   "section_heading": "Article 8 — Niveaux de service (SLA) et crédits de service › 8.2 Délais de prise en charge",
+   "text": "Le Prestataire prend en charge les Incidents dans les délais suivants : priorité P1 (Plateforme inaccessible) : 1 heure, 24 h/24 et 7 j/7 ; priorité P2 (fonction majeure dégradée) : 4 heures ouvrées ; priorité P3 (autre Incident) : 1 jour ouvré. Le délai de rétablissement d'un Incident P1 est de 8 heures au maximum.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     245.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p4:10",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 4,
+   "paragraph_index": 3,
+   "section_heading": "Article 8 — Niveaux de service (SLA) et crédits de service › 8.3 Crédits de service",
+   "text": "Si la Disponibilité mensuelle est inférieure à l'engagement, le Client bénéficie d'un crédit sur la redevance du mois concerné : 5 % pour une Disponibilité comprise entre 99,0 % et 99,5 % ; 10 % entre 98,0 % et 99,0 % ; 20 % en dessous de 98,0 %. Le total des crédits ne peut excéder 30 % de la redevance mensuelle. 8.4 Les crédits de service doivent être demandés par écrit dans les 30 jours suivant la fin du mois concerné. Ils sont imputés sur la facture suivante et constituent la seule indemnisation due au titre de l'indisponibilité.",
+   "bboxes": [
+    [
+     68.4,
+     271.9,
+     526.9,
+     332.8
+    ],
+    [
+     68.4,
+     340.9,
+     526.9,
+     386.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p4:11",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 4,
+   "paragraph_index": 5,
+   "section_heading": "Article 9 — Obligations du Client",
+   "text": "Le Client s'engage à utiliser la Plateforme conformément à sa documentation, à garder confidentiels les identifiants de ses Utilisateurs, à désigner un interlocuteur technique unique et à signaler tout Incident dans les meilleurs délais par le portail de support. Le Client est seul responsable du contenu des données qu'il saisit sur la Plateforme.",
+   "bboxes": [
+    [
+     68.4,
+     427.4,
+     526.9,
+     488.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p5:12",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 5,
+   "paragraph_index": 1,
+   "section_heading": "Article 10 — Protection des données personnelles",
+   "text": "10.1 Pour les données personnelles traitées via la Plateforme, le Client agit en qualité de responsable du traitement et le Prestataire en qualité de sous-traitant, conformément à la loi organique n° 2004-63 du 27 juillet 2004.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     526.9,
+     141.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p5:13",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 5,
+   "paragraph_index": 2,
+   "section_heading": "Article 10 — Protection des données personnelles › 10.2 Les données sont hébergées en Tunisie",
+   "text": "Le Prestataire notifie au Client toute violation de données personnelles dans un délai de 48 heures après en avoir pris connaissance.",
+   "bboxes": [
+    [
+     68.4,
+     167.9,
+     526.9,
+     197.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p5:14",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 5,
+   "paragraph_index": 3,
+   "section_heading": "Article 11 — Confidentialité",
+   "text": "Chaque Partie s'engage à garder strictement confidentielles les informations de l'autre Partie dont elle a connaissance à l'occasion du contrat et à ne les utiliser que pour son exécution. Cette obligation s'applique pendant toute la durée du contrat et pendant 5 ans après sa fin, quelle qu'en soit la cause. Elle ne s'applique pas aux informations tombées dans le domaine public sans faute de la Partie qui les reçoit.",
+   "bboxes": [
+    [
+     68.4,
+     238.9,
+     526.9,
+     315.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p5:15",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 5,
+   "paragraph_index": 4,
+   "section_heading": "Article 12 — Propriété intellectuelle",
+   "text": "Le Prestataire reste seul titulaire des droits de propriété intellectuelle sur la Plateforme. Le Client bénéficie d'un droit d'utilisation non exclusif et non transférable pour la durée du contrat. Le Client reste propriétaire de l'ensemble de ses données.",
+   "bboxes": [
+    [
+     68.4,
+     356.4,
+     526.9,
+     401.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p6:16",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 6,
+   "paragraph_index": 1,
+   "section_heading": "Article 13 — Responsabilité",
+   "text": "13.1 Chaque Partie est responsable des dommages directs causés à l'autre Partie par une faute prouvée dans l'exécution du contrat. Aucune Partie n'est responsable des dommages indirects, tels que la perte de chiffre d'affaires, de clientèle ou d'image. 13.2 La responsabilité totale du Prestataire, toutes causes confondues, est plafonnée au montant hors taxes effectivement payé par le Client au titre du contrat au cours des 12 mois précédant le fait générateur du dommage. Ce plafond ne s'applique pas en cas de faute lourde ou de faute intentionnelle.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     526.9,
+     141.8
+    ],
+    [
+     68.4,
+     149.9,
+     526.9,
+     210.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p6:17",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 6,
+   "paragraph_index": 3,
+   "section_heading": "Article 14 — Résiliation › 14.1 Résiliation pour convenance",
+   "text": "Chacune des Parties peut résilier le contrat à tout moment, sans avoir à justifier d'un motif, moyennant un préavis de 60 jours notifié par lettre recommandée avec accusé de réception. En cas de résiliation par le Client pendant la durée initiale, les redevances restant dues jusqu'à la fin de la durée initiale deviennent exigibles à hauteur de 50 %.",
+   "bboxes": [
+    [
+     68.4,
+     268.9,
+     526.9,
+     329.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p6:18",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 6,
+   "paragraph_index": 4,
+   "section_heading": "Article 14 — Résiliation › 14.2 Résiliation pour manquement",
+   "text": "En cas de manquement grave de l'une des Parties à ses obligations, non réparé dans un délai de 30 jours après une mise en demeure par lettre recommandée, l'autre Partie peut résilier le contrat de plein droit, sans préjudice de tous dommages et intérêts.",
+   "bboxes": [
+    [
+     68.4,
+     355.9,
+     526.9,
+     401.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p6:19",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 6,
+   "paragraph_index": 5,
+   "section_heading": "Article 14 — Résiliation › 14.3 Réversibilité",
+   "text": "En fin de contrat, quelle qu'en soit la cause, le Prestataire met à disposition du Client l'export complet de ses données dans un format standard (CSV et JSON) dans un délai de 15 jours, puis supprime les données de ses systèmes dans les 90 jours. Une assistance à la réversibilité de 10 jours-homme maximum peut être fournie au tarif de l'article 3.3.",
+   "bboxes": [
+    [
+     68.4,
+     427.4,
+     526.9,
+     488.3
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p7:20",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 7,
+   "paragraph_index": 1,
+   "section_heading": "Article 15 — Force majeure",
+   "text": "Aucune des Parties ne peut être tenue responsable d'un manquement résultant d'un cas de force majeure au sens de la jurisprudence tunisienne. Si l'événement dure plus de 60 jours, chaque Partie peut résilier le contrat sans indemnité.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     526.9,
+     141.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p7:21",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 7,
+   "paragraph_index": 2,
+   "section_heading": "Article 16 — Droit applicable et litiges",
+   "text": "16.1 Le contrat est soumis au droit tunisien. 16.2 En cas de différend, les Parties recherchent d'abord une solution amiable pendant un délai de 30 jours à compter de la notification du différend. À défaut d'accord dans ce délai, le litige est porté devant les tribunaux compétents de Tunis.",
+   "bboxes": [
+    [
+     68.4,
+     182.9,
+     271.5,
+     197.3
+    ],
+    [
+     68.4,
+     205.4,
+     526.9,
+     250.8
+    ]
+   ]
+  },
+  {
+   "id": "contrat-de-service-nova:p7:22",
+   "doc_id": "contrat-de-service-nova",
+   "doc_title": "Contrat de prestation de services SaaS — NovaDesk",
+   "page": 7,
+   "paragraph_index": 4,
+   "section_heading": "Article 17 — Dispositions finales",
+   "text": "Le contrat, ses annexes (Annexe 1 : description de la formule Business ; Annexe 2 : plan de migration) et ses éventuels avenants constituent l'intégralité de l'accord entre les Parties. Toute modification fait l'objet d'un avenant écrit signé par les deux Parties. Fait à Ariana, le 20 janvier 2026, en deux exemplaires originaux. Pour Nova Systems SARL : M. Mehdi Karoui, gérant. Pour Atlas Logistique SA : Mme Sonia Trabelsi, directrice générale.",
+   "bboxes": [
+    [
+     68.4,
+     291.9,
+     526.9,
+     368.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:0",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 1,
+   "section_heading": "Employee Handbook — Nova Systems",
+   "text": "Edition 2026 — People & Culture team — applies to all employees from 1 January 2026 Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used for demonstration only.",
+   "bboxes": [
+    [
+     68.4,
+     101.5,
+     437.4,
+     114.5
+    ],
+    [
+     70.4,
+     130.6,
+     522.5,
+     154.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:1",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 3,
+   "section_heading": "1. Welcome to Nova Systems",
+   "text": "Nova Systems SARL builds NovaDesk, a customer-support platform used by companies across North Africa. This handbook explains how we work together: your first weeks, how we evaluate and grow people, and the behaviour we expect from everyone. It complements the internal rules (Règlement intérieur), which prevail in case of conflict. If something in this handbook is unclear, ask your manager or write to people@nova-systems.example. The handbook is reviewed every year in December.",
+   "bboxes": [
+    [
+     68.4,
+     210.4,
+     526.9,
+     271.3
+    ],
+    [
+     68.4,
+     279.4,
+     526.9,
+     309.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:2",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 5,
+   "section_heading": "2. Onboarding › 2.1 Your first day",
+   "text": "New employees are welcomed at 9:00 on their first day at the Ariana head office by a member of the People & Culture team. You receive your badge, your laptop (already configured) and your accounts. Your IT accounts are activated within 24 hours of your arrival at the latest.",
+   "bboxes": [
+    [
+     68.4,
+     367.4,
+     526.9,
+     412.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:3",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 6,
+   "section_heading": "2. Onboarding › 2.2 Your onboarding buddy",
+   "text": "Every newcomer is paired with an onboarding buddy, an experienced colleague from another team, who meets you at least once a week during your first month to answer practical questions.",
+   "bboxes": [
+    [
+     68.4,
+     438.9,
+     526.9,
+     468.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:4",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 7,
+   "section_heading": "2. Onboarding › 2.3 The 4-week onboarding programme",
+   "text": "Week 1 covers the company, our product and the mandatory security awareness training, which must be completed within your first 5 working days. Week 2 is spent shadowing your team. In weeks 3 and 4 you deliver a first small project with your manager.",
+   "bboxes": [
+    [
+     68.4,
+     494.9,
+     526.9,
+     540.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p1:5",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "paragraph_index": 8,
+   "section_heading": "2. Onboarding › 2.4 30-day check-in",
+   "text": "At the end of your first month, you have a 30-minute check-in with your manager and the People & Culture team to share feedback on your onboarding.",
+   "bboxes": [
+    [
+     68.4,
+     566.4,
+     526.9,
+     596.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p2:6",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "paragraph_index": 1,
+   "section_heading": "3. Probation period › 3.1 Duration",
+   "text": "The probation period is 3 months for employees and 6 months for managers and executives (cadres). It can be renewed once, for the same duration, by written agreement signed before the end of the first period.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p2:7",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "paragraph_index": 2,
+   "section_heading": "3. Probation period › 3.2 During probation",
+   "text": "Either party may end the employment contract during the probation period with a notice of 1 week, without compensation. Remote work is not available during probation.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p2:8",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "paragraph_index": 3,
+   "section_heading": "3. Probation period › 3.3 End of probation review",
+   "text": "Two weeks before the end of the probation period, your manager holds a review meeting with you. Confirmation of your position is sent to you in writing.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     270.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p3:9",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 3,
+   "paragraph_index": 1,
+   "section_heading": "4. Performance reviews › 4.1 Rhythm",
+   "text": "We hold two formal performance reviews per year, in June (mid-year review) and in December (annual review). Objectives (OKRs) are set and updated every quarter with your manager.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     143.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p3:10",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 3,
+   "paragraph_index": 2,
+   "section_heading": "4. Performance reviews › 4.2 Rating scale",
+   "text": "Performance is rated on a scale from 1 (does not meet expectations) to 5 (exceptional). Each review combines a self-assessment, your manager's assessment and feedback from at least two peers.",
+   "bboxes": [
+    [
+     68.4,
+     169.4,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p3:11",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 3,
+   "paragraph_index": 3,
+   "section_heading": "4. Performance reviews › 4.3 Salary review and bonus",
+   "text": "Salaries are reviewed once a year, in January, based on the December review. An annual performance bonus of up to 10% of the gross annual salary can be paid in February, depending on your rating and the company's results.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p3:12",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 3,
+   "paragraph_index": 4,
+   "section_heading": "4. Performance reviews › 4.4 Performance improvement plan",
+   "text": "When performance is below expectations (rating 1 or 2), the manager and the employee agree on a performance improvement plan (PIP) lasting 60 days, with clear objectives and weekly follow-up meetings.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p4:13",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 4,
+   "paragraph_index": 1,
+   "section_heading": "5. Training and development › 5.1 Training budget",
+   "text": "Every employee has an individual training budget of 1,500 TND per year, which can be used for courses, conferences or books related to their role. The budget is not carried over to the next year.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     143.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p4:14",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 4,
+   "paragraph_index": 2,
+   "section_heading": "5. Training and development › 5.2 Certifications",
+   "text": "The cost of a professional certification (for example cloud or project-management certifications) is reimbursed up to 3,000 TND, provided you pass the exam. In return, you commit to stay with the company for 12 months after the reimbursement; otherwise the amount is repaid pro rata.",
+   "bboxes": [
+    [
+     68.4,
+     169.4,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p4:15",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 4,
+   "paragraph_index": 3,
+   "section_heading": "5. Training and development › 5.3 Training days",
+   "text": "Each employee is entitled to 5 training days per year during working time. Training requests are submitted through the NovaRH portal and approved by the manager.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     270.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p4:16",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 4,
+   "paragraph_index": 4,
+   "section_heading": "5. Training and development › 5.4 Internal learning",
+   "text": "Tech Talks take place every Thursday from 16:00 to 17:00. Any employee can present a topic, and sessions are recorded for remote colleagues.",
+   "bboxes": [
+    [
+     68.4,
+     296.9,
+     526.9,
+     326.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:17",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 1,
+   "section_heading": "6. Code of conduct › 6.1 Respect and inclusion",
+   "text": "We treat everyone with respect, regardless of gender, origin, religion, disability or opinion. Harassment, discrimination and humiliating behaviour are not tolerated and lead to disciplinary action.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:18",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 2,
+   "section_heading": "6. Code of conduct › 6.2 Conflicts of interest",
+   "text": "Any situation in which your personal interests could conflict with those of Nova Systems (for example a financial interest in a supplier or a side activity with a client) must be declared in writing to your manager and to People & Culture.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     230.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:19",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 3,
+   "section_heading": "6. Code of conduct › 6.3 Gifts",
+   "text": "You may accept gifts or invitations from clients or suppliers only if their value does not exceed 100 TND. Any gift above this value must be declined or declared to the finance department.",
+   "bboxes": [
+    [
+     68.4,
+     256.4,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:20",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 4,
+   "section_heading": "6. Code of conduct › 6.4 Social media",
+   "text": "You may say you work at Nova Systems, but you must never share confidential information, client names or internal documents online. Only the communication team speaks on behalf of the company.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:21",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 5,
+   "section_heading": "6. Code of conduct › 6.5 Speaking up",
+   "text": "If you witness a breach of this code, report it to your manager, to People & Culture, or anonymously to ethics@nova-systems.example. Nova Systems protects good-faith whistleblowers against any retaliation.",
+   "bboxes": [
+    [
+     68.4,
+     383.9,
+     526.9,
+     429.3
+    ]
+   ]
+  },
+  {
+   "id": "employee-handbook-nova-en:p5:22",
+   "doc_id": "employee-handbook-nova-en",
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 5,
+   "paragraph_index": 6,
+   "section_heading": "6. Code of conduct › 6.6 Dress code",
+   "text": "The dress code is business casual. Formal business attire is expected for client meetings and events.",
+   "bboxes": [
+    [
+     68.4,
+     455.4,
+     526.9,
+     485.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:0",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 1,
+   "section_heading": "FAQ Clients — NovaDesk by Nova Systems",
+   "text": "Mise à jour / Updated: 15 janvier 2026 — Service Clients Nova Systems Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used for demonstration only.",
+   "bboxes": [
+    [
+     68.4,
+     101.5,
+     370.9,
+     114.5
+    ],
+    [
+     70.4,
+     130.6,
+     522.5,
+     154.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:1",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 3,
+   "section_heading": "Partie A — Questions fréquentes (Français)",
+   "text": "NovaDesk est la plateforme de gestion de la relation client et du support éditée par Nova Systems SARL. Cette FAQ répond aux questions les plus fréquentes de nos clients sur les abonnements, la facturation et le support. The English part (Part B) covers refunds, data privacy and account deletion.",
+   "bboxes": [
+    [
+     68.4,
+     210.4,
+     526.9,
+     271.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:2",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 4,
+   "section_heading": "1. Abonnements et tarifs › 1.1 Quelles sont les offres disponibles ?",
+   "text": "NovaDesk propose trois formules. Starter : 49 TND HT par mois, jusqu'à 5 utilisateurs et 10 Go de stockage. Business : 149 TND HT par mois, jusqu'à 25 utilisateurs, 100 Go de stockage, accès à l'API et aux automatisations. Enterprise : sur devis, à partir de 990 TND HT par mois, utilisateurs illimités, authentification unique (SSO), gestionnaire de compte dédié et SLA de 99,9 %.",
+   "bboxes": [
+    [
+     68.4,
+     329.4,
+     526.9,
+     390.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:3",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 5,
+   "section_heading": "1. Abonnements et tarifs › 1.2 Existe-t-il une remise pour un paiement annuel ?",
+   "text": "Oui. Le paiement annuel donne droit à une remise de 15 % sur le prix mensuel de la formule choisie. La remise s'applique dès la première facture annuelle.",
+   "bboxes": [
+    [
+     68.4,
+     416.4,
+     526.9,
+     446.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:4",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 6,
+   "section_heading": "1. Abonnements et tarifs › 1.3 Puis-je essayer NovaDesk gratuitement ?",
+   "text": "Oui. Un essai gratuit de 14 jours de la formule Business est proposé sans carte bancaire. À la fin de l'essai, le compte passe automatiquement en lecture seule tant qu'aucune formule n'a été choisie ; les données sont conservées 30 jours.",
+   "bboxes": [
+    [
+     68.4,
+     472.4,
+     526.9,
+     517.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:5",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 7,
+   "section_heading": "1. Abonnements et tarifs › 1.4 Puis-je changer de formule ?",
+   "text": "Vous pouvez passer à une formule supérieure à tout moment : la différence est facturée au prorata des jours restants. Le passage à une formule inférieure prend effet au début de la période de facturation suivante.",
+   "bboxes": [
+    [
+     68.4,
+     543.9,
+     526.9,
+     589.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:6",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 8,
+   "section_heading": "1. Abonnements et tarifs › 1.5 Qu'est-ce qu'un utilisateur supplémentaire ?",
+   "text": "Au-delà du nombre d'utilisateurs inclus, chaque utilisateur supplémentaire est facturé 9 TND HT par mois en Starter et 6 TND HT par mois en Business.",
+   "bboxes": [
+    [
+     68.4,
+     615.4,
+     526.9,
+     645.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p1:7",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 1,
+   "paragraph_index": 9,
+   "section_heading": "2. Facturation et paiement › 2.1 Quand suis-je facturé ?",
+   "text": "Les abonnements mensuels sont facturés le 1er de chaque mois, à terme à échoir. Les abonnements annuels sont facturés en une fois à la date de souscription. Les factures sont disponibles dans Paramètres > Facturation et envoyées par courriel.",
+   "bboxes": [
+    [
+     68.4,
+     703.4,
+     526.9,
+     748.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p2:8",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 2,
+   "paragraph_index": 1,
+   "section_heading": "2. Facturation et paiement › 2.2 Quels moyens de paiement acceptez-vous ?",
+   "text": "Carte bancaire (Visa, Mastercard, carte nationale), virement bancaire et, pour la formule Enterprise uniquement, chèque. Le prélèvement automatique est disponible pour les clients domiciliés en Tunisie.",
+   "bboxes": [
+    [
+     68.4,
+     87.4,
+     526.9,
+     132.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p2:9",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 2,
+   "paragraph_index": 2,
+   "section_heading": "2. Facturation et paiement › 2.3 Les prix incluent-ils la TVA ?",
+   "text": "Non, les prix sont indiqués hors taxes. La TVA au taux de 19 % est ajoutée sur la facture pour les clients établis en Tunisie.",
+   "bboxes": [
+    [
+     68.4,
+     158.9,
+     526.9,
+     188.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p2:10",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 2,
+   "paragraph_index": 3,
+   "section_heading": "2. Facturation et paiement › 2.4 Que se passe-t-il en cas de paiement refusé ?",
+   "text": "Nous réessayons le paiement automatiquement après 3 jours puis après 7 jours et vous prévenons par courriel. Sans régularisation 15 jours après l'échéance, le compte est suspendu (lecture seule) jusqu'au paiement.",
+   "bboxes": [
+    [
+     68.4,
+     214.9,
+     526.9,
+     260.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p3:11",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 3,
+   "paragraph_index": 1,
+   "section_heading": "3. Support client et niveaux de service (SLA) › 3.1 Quelles sont les heures du support ?",
+   "text": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p3:12",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 3,
+   "paragraph_index": 2,
+   "section_heading": "3. Support client et niveaux de service (SLA) › 3.2 Comment contacter le support ?",
+   "text": "Par le chat intégré à NovaDesk, par courriel à support@nova-systems.example ou par téléphone au +216 70 000 000 (numéro fictif) pendant les heures d'ouverture.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p3:13",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 3,
+   "paragraph_index": 3,
+   "section_heading": "3. Support client et niveaux de service (SLA) › 3.3 Quels sont les délais de première réponse ?",
+   "text": "Starter : 24 heures ouvrées. Business : 8 heures ouvrées. Enterprise : 1 heure pour un incident critique (priorité P1), 4 heures pour un incident majeur (P2) et 1 jour ouvré pour les autres demandes.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p3:14",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 3,
+   "paragraph_index": 4,
+   "section_heading": "3. Support client et niveaux de service (SLA) › 3.4 Quelle disponibilité garantissez-vous ?",
+   "text": "La plateforme vise une disponibilité mensuelle de 99,5 % pour les formules Starter et Business et garantit contractuellement 99,9 % pour la formule Enterprise. Les maintenances planifiées sont annoncées 72 heures à l'avance et réalisées entre 22h00 et 6h00.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p3:15",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 3,
+   "paragraph_index": 5,
+   "section_heading": "3. Support client et niveaux de service (SLA) › 3.5 Que se passe-t-il si la disponibilité n'est pas respectée ?",
+   "text": "Les clients Enterprise reçoivent un avoir de 10 % de la redevance mensuelle pour une disponibilité comprise entre 99,0 % et 99,9 %, et de 25 % en dessous de 99,0 %. La demande d'avoir doit être faite dans les 30 jours suivant la fin du mois concerné.",
+   "bboxes": [
+    [
+     68.4,
+     383.9,
+     526.9,
+     429.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p4:16",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 4,
+   "paragraph_index": 1,
+   "section_heading": "Part B — Frequently asked questions (English)",
+   "text": "This part answers our international customers' most frequent questions about refunds, data privacy and account deletion. In case of difference between the French and English versions, the French version prevails.",
+   "bboxes": [
+    [
+     68.4,
+     96.4,
+     526.9,
+     141.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p4:17",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 4,
+   "paragraph_index": 2,
+   "section_heading": "4. Refund policy › 4.1 Can I get a refund?",
+   "text": "Annual subscriptions come with a 30-day money-back guarantee: if you cancel within 30 days of your first annual payment, you receive a full refund. After 30 days, annual subscriptions are not refundable, but you keep access until the end of the paid year.",
+   "bboxes": [
+    [
+     68.4,
+     199.9,
+     526.9,
+     245.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p4:18",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 4,
+   "paragraph_index": 3,
+   "section_heading": "4. Refund policy › 4.2 What about monthly plans?",
+   "text": "Monthly plans can be cancelled at any time from Settings > Billing. The current month is not refunded; your plan simply stops at the end of the paid month and you are not charged again.",
+   "bboxes": [
+    [
+     68.4,
+     271.4,
+     526.9,
+     301.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p4:19",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 4,
+   "paragraph_index": 4,
+   "section_heading": "4. Refund policy › 4.3 How long does a refund take?",
+   "text": "Approved refunds are processed within 14 business days (remboursement sous 14 jours ouvrables) to the original payment method. Bank transfers to accounts outside Tunisia can take up to 5 additional business days.",
+   "bboxes": [
+    [
+     68.4,
+     327.4,
+     526.9,
+     372.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p4:20",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 4,
+   "paragraph_index": 5,
+   "section_heading": "4. Refund policy › 4.4 Are there exceptions?",
+   "text": "Duplicate charges and billing errors are always refunded in full, regardless of the plan. Setup fees, custom development and training days already delivered are not refundable.",
+   "bboxes": [
+    [
+     68.4,
+     398.9,
+     526.9,
+     428.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:21",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 1,
+   "section_heading": "5. Data privacy and security › 5.1 Where is my data stored?",
+   "text": "Customer data is hosted in a Tier III data centre in Tunis, Tunisia. Encrypted backups are replicated to a second data centre in Frankfurt, Germany (European Union).",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     143.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:22",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 2,
+   "section_heading": "5. Data privacy and security › 5.2 How is my data protected?",
+   "text": "Data is encrypted in transit with TLS 1.3 and at rest with AES-256. Access by Nova Systems staff is limited to support engineers, logged, and only with your permission for a specific ticket.",
+   "bboxes": [
+    [
+     68.4,
+     169.4,
+     526.9,
+     199.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:23",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 3,
+   "section_heading": "5. Data privacy and security › 5.3 Which regulations do you follow?",
+   "text": "Nova Systems processes personal data in compliance with Tunisian Organic Law no. 2004-63 on the protection of personal data and applies the principles of the EU General Data Protection Regulation (GDPR) for European customers. Nova Systems acts as a data processor; the customer remains the data controller.",
+   "bboxes": [
+    [
+     68.4,
+     225.4,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:24",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 4,
+   "section_heading": "5. Data privacy and security › 5.4 How long do you keep my data?",
+   "text": "Data is kept for as long as your subscription is active. After cancellation, data remains available for export for 90 days and is then permanently deleted. Backups are kept for 35 days on a rolling basis.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:25",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 5,
+   "section_heading": "5. Data privacy and security › 5.5 Do you sell or share my data?",
+   "text": "No. Nova Systems never sells customer data and never uses it to train artificial-intelligence models. Data is shared only with the sub-processors listed on our website, for hosting and email delivery.",
+   "bboxes": [
+    [
+     68.4,
+     383.9,
+     526.9,
+     429.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:26",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 6,
+   "section_heading": "6. Account deletion › 6.1 How do I delete my account?",
+   "text": "The account owner can request deletion from Settings > Account > Delete account, or by writing to privacy@nova-systems.example from the owner's email address.",
+   "bboxes": [
+    [
+     68.4,
+     487.4,
+     526.9,
+     517.3
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:27",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 7,
+   "section_heading": "6. Account deletion › 6.2 Is deletion immediate?",
+   "text": "No. A 7-day grace period applies, during which the request can be cancelled. After the grace period, all data is permanently deleted from production systems within 30 days, and from backups within the following 35 days.",
+   "bboxes": [
+    [
+     68.4,
+     543.4,
+     526.9,
+     588.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:28",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 8,
+   "section_heading": "6. Account deletion › 6.3 Can I export my data first?",
+   "text": "Yes. Before deletion, you can export all your tickets, contacts and attachments in CSV or JSON format from Settings > Data export. Exports remain downloadable for 7 days.",
+   "bboxes": [
+    [
+     68.4,
+     614.9,
+     526.9,
+     644.8
+    ]
+   ]
+  },
+  {
+   "id": "faq-clients-nova:p5:29",
+   "doc_id": "faq-clients-nova",
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "paragraph_index": 9,
+   "section_heading": "6. Account deletion › 6.4 What happens to my subscription?",
+   "text": "Deleting the account cancels the subscription. The refund rules of section 4 apply to any remaining paid period.",
+   "bboxes": [
+    [
+     68.4,
+     670.9,
+     526.9,
+     700.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:0",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 1,
+   "section_heading": "Règlement intérieur — Nova Systems SARL",
+   "text": "Version 3.1 — en vigueur au 1er janvier 2026 — Direction des Ressources Humaines Nova Systems SARL, ses clients, ses adresses et les personnes citées sont entièrement fictifs. Ce document sert uniquement à la démonstration de l'assistant Sanad. / Entirely fictional company, used for demonstration only.",
+   "bboxes": [
+    [
+     68.4,
+     101.5,
+     427.9,
+     114.5
+    ],
+    [
+     70.4,
+     130.6,
+     522.5,
+     154.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:1",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 1 — Dispositions générales › Article 1.1 — Objet",
+   "text": "Le présent règlement intérieur fixe les règles de vie au travail applicables au sein de Nova Systems SARL, société à responsabilité limitée au capital de 50 000 TND, dont le siège est situé au 27 Avenue des Jasmins (adresse fictive), 2088 Ariana, Tunisie. Il précise notamment les horaires, le télétravail, les congés, les frais professionnels, l'usage du matériel, les règles de sécurité et les sanctions disciplinaires.",
+   "bboxes": [
+    [
+     68.4,
+     227.4,
+     526.9,
+     303.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:2",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 1 — Dispositions générales › Article 1.2 — Champ d'application",
+   "text": "Le règlement s'applique à l'ensemble des salariés, quelle que soit la nature de leur contrat (CDI, CDD, contrat de stage ou d'alternance), ainsi qu'aux consultants externes présents dans les locaux pour les règles d'hygiène et de sécurité. Il s'applique au siège d'Ariana comme à l'antenne commerciale de Sfax.",
+   "bboxes": [
+    [
+     68.4,
+     329.9,
+     526.9,
+     390.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:3",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 1 — Dispositions générales › Article 1.3 — Entrée en vigueur et diffusion",
+   "text": "Le présent règlement entre en vigueur le 1er janvier 2026 et remplace la version 2.4 du 1er mars 2023. Il est affiché dans les locaux, publié sur le portail interne NovaRH et remis à chaque nouveau salarié lors de son intégration. Toute modification est soumise pour avis aux représentants du personnel au moins 30 jours avant son application.",
+   "bboxes": [
+    [
+     68.4,
+     416.9,
+     526.9,
+     477.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:4",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 6,
+   "section_heading": "Chapitre 2 — Horaires de travail › Article 2.1 — Durée du travail",
+   "text": "La durée hebdomadaire de travail est fixée à 40 heures, réparties du lundi au vendredi. Les horaires de référence sont de 8h30 à 17h30, avec une pause déjeuner d'une heure prise entre 12h00 et 14h00.",
+   "bboxes": [
+    [
+     68.4,
+     535.9,
+     526.9,
+     581.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:5",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 7,
+   "section_heading": "Chapitre 2 — Horaires de travail › Article 2.2 — Horaires flexibles et plages fixes",
+   "text": "Chaque salarié peut commencer sa journée entre 7h30 et 9h30 et la terminer entre 16h30 et 18h30, à condition d'être présent pendant les plages fixes de 9h30 à 12h00 et de 14h00 à 16h00 et d'effectuer 40 heures par semaine.",
+   "bboxes": [
+    [
+     68.4,
+     607.4,
+     526.9,
+     652.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p1:6",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 1,
+   "paragraph_index": 8,
+   "section_heading": "Chapitre 2 — Horaires de travail › Article 2.3 — Horaires d'été et du mois de Ramadan",
+   "text": "Du 1er juillet au 31 août, la société applique la séance unique : de 7h30 à 14h00 du lundi au vendredi, sans pause déjeuner obligatoire. Pendant le mois de Ramadan, les horaires sont de 8h00 à 14h30.",
+   "bboxes": [
+    [
+     68.4,
+     678.9,
+     526.9,
+     724.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p2:7",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 2,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 2 — Horaires de travail › Article 2.4 — Pointage et retards",
+   "text": "Le temps de présence est enregistré par badge à l'entrée des locaux. Une tolérance de 15 minutes est admise sur l'heure d'arrivée dans les plages fixes. Au-delà de trois retards non justifiés dans le même mois civil, le salarié reçoit un avertissement verbal de son responsable.",
+   "bboxes": [
+    [
+     68.4,
+     87.4,
+     526.9,
+     132.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p2:8",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 2,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 2 — Horaires de travail › Article 2.5 — Heures supplémentaires",
+   "text": "Les heures supplémentaires ne sont effectuées qu'à la demande écrite du responsable hiérarchique. Elles sont majorées de 50 % pour les 8 premières heures de la semaine et de 75 % au-delà, ou compensées en repos de durée équivalente majorée, au choix du salarié.",
+   "bboxes": [
+    [
+     68.4,
+     158.9,
+     526.9,
+     204.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p3:9",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 3,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 3 — Télétravail › Article 3.1 — Éligibilité",
+   "text": "Le télétravail est ouvert aux salariés ayant validé leur période d'essai et dont le poste le permet. Les fonctions d'accueil, de logistique et de support matériel sur site en sont exclues.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     143.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p3:10",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 3,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 3 — Télétravail › Article 3.2 — Nombre de jours",
+   "text": "Le salarié éligible peut télétravailler jusqu'à 2 jours par semaine. Le mardi est la journée d'équipe : la présence sur site est obligatoire ce jour-là pour tous les salariés. Les jours de télétravail non utilisés ne sont pas reportables d'une semaine à l'autre.",
+   "bboxes": [
+    [
+     68.4,
+     169.4,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p3:11",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 3,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 3 — Télétravail › Article 3.3 — Demande",
+   "text": "La demande de jour de télétravail est déposée sur le portail NovaRH au moins 48 heures à l'avance et validée par le responsable hiérarchique. Un télétravail exceptionnel (grève des transports, intempéries) peut être accordé le jour même par le responsable.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p3:12",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 3,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 3 — Télétravail › Article 3.4 — Conditions d'exercice",
+   "text": "En télétravail, le salarié reste joignable pendant les plages fixes, se connecte exclusivement via le VPN de l'entreprise et travaille dans un lieu calme garantissant la confidentialité des échanges. Il est interdit de travailler depuis un réseau Wi-Fi public non sécurisé.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p3:13",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 3,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 3 — Télétravail › Article 3.5 — Indemnité",
+   "text": "Une indemnité forfaitaire de télétravail de 40 TND par mois est versée avec le salaire à tout salarié ayant effectué au moins 4 jours de télétravail dans le mois.",
+   "bboxes": [
+    [
+     68.4,
+     383.9,
+     526.9,
+     413.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p4:14",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 4,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.1 — Droit à congé",
+   "text": "Chaque salarié acquiert 2 jours ouvrables de congé payé par mois de travail effectif, soit 24 jours ouvrables par an. Un jour supplémentaire est accordé par tranche de 5 ans d'ancienneté, dans la limite de 30 jours ouvrables par an.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p4:15",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 4,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.2 — Comment demander un congé",
+   "text": "Toute demande de congé est saisie sur le portail NovaRH. Pour un congé de 3 jours ou plus, la demande doit être déposée au moins 15 jours avant la date de départ ; pour 1 ou 2 jours, au moins 48 heures avant. Le responsable hiérarchique valide ou refuse la demande dans un délai de 5 jours ouvrables ; sans réponse dans ce délai, la demande est réputée acceptée.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     245.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p4:16",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 4,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.3 — Période de congés et report",
+   "text": "Les congés peuvent être pris tout au long de l'année, sous réserve des nécessités de service. Un maximum de 6 jours non pris peut être reporté sur l'année suivante ; ces jours reportés doivent être pris avant le 31 mars, faute de quoi ils sont perdus.",
+   "bboxes": [
+    [
+     68.4,
+     271.9,
+     526.9,
+     317.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p4:17",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 4,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.4 — Congés exceptionnels rémunérés",
+   "text": "Sur justificatif, le salarié bénéficie de : 3 jours pour son mariage ; 3 jours pour la naissance d'un enfant (congé de paternité) ; 3 jours pour le décès du conjoint, d'un enfant, du père ou de la mère ; 2 jours pour le décès d'un frère, d'une sœur ou d'un grand-parent ; 1 jour pour le mariage d'un enfant ; 1 jour pour la circoncision d'un enfant.",
+   "bboxes": [
+    [
+     68.4,
+     343.4,
+     526.9,
+     404.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p4:18",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 4,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 4 — Congés payés et congés exceptionnels › Article 4.5 — Congé de maternité",
+   "text": "La salariée bénéficie d'un congé de maternité de 10 semaines, pendant lequel Nova Systems maintient 100 % du salaire net, en complément des indemnités versées par la CNAM. Une heure d'allaitement par jour est accordée pendant les 9 mois suivant la reprise.",
+   "bboxes": [
+    [
+     68.4,
+     430.4,
+     526.9,
+     475.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p5:19",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 5,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 5 — Absences et congé maladie › Article 5.1 — Information de l'employeur",
+   "text": "En cas d'absence pour maladie, le salarié prévient son responsable hiérarchique avant 10h00 le premier jour d'absence, par téléphone ou par message, sauf impossibilité justifiée.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     143.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p5:20",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 5,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 5 — Absences et congé maladie › Article 5.2 — Certificat médical",
+   "text": "Un certificat médical est obligatoire dès le premier jour d'absence pour maladie. Il doit être transmis au service RH, par dépôt sur NovaRH ou en original, dans un délai de 48 heures. À défaut, l'absence est considérée comme injustifiée.",
+   "bboxes": [
+    [
+     68.4,
+     169.4,
+     526.9,
+     214.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p5:21",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 5,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 5 — Absences et congé maladie › Article 5.3 — Maintien du salaire",
+   "text": "Nova Systems maintient 100 % du salaire pendant les 15 premiers jours d'arrêt maladie cumulés sur l'année civile, sans jour de carence. Au-delà, le salarié perçoit les indemnités journalières de la CNAM, complétées par l'assurance groupe à hauteur de 80 % du salaire net pendant 90 jours.",
+   "bboxes": [
+    [
+     68.4,
+     240.9,
+     526.9,
+     286.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p5:22",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 5,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 5 — Absences et congé maladie › Article 5.4 — Contre-visite et reprise",
+   "text": "L'employeur peut organiser une contre-visite médicale à ses frais. Après un arrêt de plus de 21 jours consécutifs, une visite de reprise auprès du médecin du travail est obligatoire avant le retour à son poste.",
+   "bboxes": [
+    [
+     68.4,
+     312.4,
+     526.9,
+     357.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p5:23",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 5,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 5 — Absences et congé maladie › Article 5.5 — Autres absences",
+   "text": "Toute absence non liée à la maladie doit être autorisée à l'avance par le responsable. Une absence injustifiée de plus de 2 jours consécutifs peut entraîner une procédure disciplinaire.",
+   "bboxes": [
+    [
+     68.4,
+     383.9,
+     526.9,
+     413.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p6:24",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 6,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 6 — Frais professionnels et remboursements › Article 6.1 — Principe",
+   "text": "Les frais engagés pour les besoins du service sont remboursés sur présentation des justificatifs originaux (factures, tickets, billets), dans les limites des plafonds ci-dessous. Les dépenses personnelles, les boissons alcoolisées et les amendes ne sont jamais remboursées.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p6:25",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 6,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 6 — Frais professionnels et remboursements › Article 6.2 — Repas",
+   "text": "Le plafond est de 120 TND par repas pour un repas d'affaires avec un client ou un partenaire (le nom des invités doit figurer sur la note). Pour un repas individuel pris en mission hors du gouvernorat d'affectation, le plafond est de 45 TND par repas.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     230.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p6:26",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 6,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 6 — Frais professionnels et remboursements › Article 6.3 — Hébergement",
+   "text": "Les nuits d'hôtel sont remboursées dans la limite de 250 TND par nuit en Tunisie et de 180 EUR par nuit à l'étranger, petit-déjeuner inclus. La réservation passe de préférence par l'assistante de direction.",
+   "bboxes": [
+    [
+     68.4,
+     256.4,
+     526.9,
+     301.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p6:27",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 6,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 6 — Frais professionnels et remboursements › Article 6.4 — Transport",
+   "text": "L'utilisation du véhicule personnel pour un déplacement professionnel est indemnisée à 0,450 TND par kilomètre, sur la base de l'itinéraire le plus court. Les péages et le stationnement sont remboursés sur justificatif. Les déplacements en taxi sont autorisés lorsque aucun transport en commun adapté n'existe.",
+   "bboxes": [
+    [
+     68.4,
+     327.9,
+     526.9,
+     388.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p6:28",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 6,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 6 — Frais professionnels et remboursements › Article 6.5 — Procédure et délais",
+   "text": "La note de frais est saisie sur NovaRH dans les 30 jours suivant la dépense, avec les justificatifs numérisés. Après validation par le responsable, le remboursement est effectué par virement dans un délai de 10 jours ouvrables. Une avance sur frais peut être demandée pour toute mission dont le coût estimé dépasse 500 TND.",
+   "bboxes": [
+    [
+     68.4,
+     414.9,
+     526.9,
+     475.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p7:29",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 7,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 7 — Matériel et équipements › Article 7.1 — Matériel fourni",
+   "text": "Chaque salarié reçoit un ordinateur portable, un casque audio et, selon le poste, un écran supplémentaire. Les commerciaux et les ingénieurs d'astreinte reçoivent également un téléphone professionnel. Les ordinateurs sont renouvelés tous les 3 ans.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p7:30",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 7,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 7 — Matériel et équipements › Article 7.2 — Usage",
+   "text": "Le matériel est destiné à un usage professionnel. Un usage personnel raisonnable est toléré s'il ne nuit ni à la sécurité ni au travail. L'installation de logiciels non approuvés par le service informatique est interdite.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     230.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p7:31",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 7,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 7 — Matériel et équipements › Article 7.3 — Perte, vol et casse",
+   "text": "Toute perte ou tout vol de matériel doit être déclaré au service informatique dans les 24 heures, accompagné, en cas de vol, d'une copie de la déclaration à la police. En cas de dommage résultant d'une négligence avérée, une participation forfaitaire de 200 TND peut être demandée au salarié.",
+   "bboxes": [
+    [
+     68.4,
+     256.4,
+     526.9,
+     317.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p7:32",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 7,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 7 — Matériel et équipements › Article 7.4 — Restitution",
+   "text": "L'ensemble du matériel, des badges et des clés est restitué au plus tard le dernier jour de présence du salarié. Le solde de tout compte n'est remis qu'après restitution complète.",
+   "bboxes": [
+    [
+     68.4,
+     343.4,
+     526.9,
+     373.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p8:33",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 8,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 8 — Sécurité des personnes et de l'information › Article 8.1 — Accès aux locaux",
+   "text": "Le badge nominatif est porté de façon visible dans les locaux et ne doit jamais être prêté. Les visiteurs sont enregistrés à l'accueil et accompagnés en permanence. Un exercice d'évacuation incendie est organisé deux fois par an.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p8:34",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 8,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 8 — Sécurité des personnes et de l'information › Article 8.2 — Mots de passe et authentification",
+   "text": "Les mots de passe comptent au moins 12 caractères et sont changés tous les 90 jours. L'authentification à deux facteurs (MFA) est obligatoire pour la messagerie, le VPN et tous les outils clients.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     230.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p8:35",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 8,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 8 — Sécurité des personnes et de l'information › Article 8.3 — Poste de travail",
+   "text": "L'écran est verrouillé à chaque absence du poste ; le verrouillage automatique intervient après 5 minutes d'inactivité. La politique du bureau propre s'applique : aucun document confidentiel ne reste sur le bureau en fin de journée. L'utilisation de clés USB personnelles est interdite.",
+   "bboxes": [
+    [
+     68.4,
+     256.4,
+     526.9,
+     301.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p8:36",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 8,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 8 — Sécurité des personnes et de l'information › Article 8.4 — Incidents de sécurité",
+   "text": "Tout incident ou soupçon d'incident (courriel d'hameçonnage, perte de données, accès suspect) est signalé à l'adresse security@nova-systems.example dans un délai d'une heure. Le salarié ne doit pas tenter de traiter lui-même l'incident.",
+   "bboxes": [
+    [
+     68.4,
+     327.9,
+     526.9,
+     373.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p8:37",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 8,
+   "paragraph_index": 5,
+   "section_heading": "Chapitre 8 — Sécurité des personnes et de l'information › Article 8.5 — Données clients",
+   "text": "Les données des clients ne peuvent être copiées hors des systèmes de l'entreprise. Leur consultation est limitée aux besoins du poste et toute extraction doit être autorisée par le responsable de la sécurité des systèmes d'information.",
+   "bboxes": [
+    [
+     68.4,
+     399.4,
+     526.9,
+     444.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p9:38",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 9,
+   "paragraph_index": 1,
+   "section_heading": "Chapitre 9 — Discipline et sanctions › Article 9.1 — Échelle des sanctions",
+   "text": "Selon la gravité des faits, les sanctions applicables sont : l'avertissement verbal ; l'avertissement écrit ; le blâme inscrit au dossier ; la mise à pied disciplinaire de 1 à 3 jours sans salaire ; le licenciement pour faute grave.",
+   "bboxes": [
+    [
+     68.4,
+     113.4,
+     526.9,
+     158.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p9:39",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 9,
+   "paragraph_index": 2,
+   "section_heading": "Chapitre 9 — Discipline et sanctions › Article 9.2 — Procédure",
+   "text": "Aucune sanction autre que l'avertissement verbal ne peut être prononcée sans que le salarié ait été convoqué à un entretien préalable, par écrit, au moins 5 jours ouvrables à l'avance. Le salarié peut se faire assister par un membre du personnel de son choix. La décision lui est notifiée par écrit et motivée.",
+   "bboxes": [
+    [
+     68.4,
+     184.9,
+     526.9,
+     245.8
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p9:40",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 9,
+   "paragraph_index": 3,
+   "section_heading": "Chapitre 9 — Discipline et sanctions › Article 9.3 — Conseil de discipline",
+   "text": "La mise à pied et le licenciement sont soumis à l'avis préalable du conseil de discipline, composé de deux représentants de la direction et de deux représentants du personnel, qui se réunit dans les 15 jours suivant l'entretien préalable.",
+   "bboxes": [
+    [
+     68.4,
+     271.9,
+     526.9,
+     317.3
+    ]
+   ]
+  },
+  {
+   "id": "reglement-interieur-nova:p9:41",
+   "doc_id": "reglement-interieur-nova",
+   "doc_title": "Règlement intérieur — Nova Systems SARL",
+   "page": 9,
+   "paragraph_index": 4,
+   "section_heading": "Chapitre 9 — Discipline et sanctions › Article 9.4 — Prescription et recours",
+   "text": "Aucun fait fautif ne peut donner lieu à sanction au-delà d'un délai de 2 mois à compter du jour où la direction en a eu connaissance. Le salarié peut contester la sanction auprès de la Direction des Ressources Humaines dans un délai de 15 jours après sa notification.",
+   "bboxes": [
+    [
+     68.4,
+     343.4,
+     526.9,
+     388.8
+    ]
+   ]
+  }
+ ]
+}

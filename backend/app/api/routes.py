@@ -59,9 +59,7 @@ def document_file(doc_id: str, request: Request, collection: str = "demo", sessi
     doc = _index(_registry(request), collection, session_id).docs.get(doc_id)
     if not doc:
         raise HTTPException(404, "Document not found.")
-    path = Path(doc.path)
-    if not path.exists() and collection == "demo":
-        path = DEMO_DOCS_DIR / path.name  # the repo moved since ingestion
+    path = DEMO_DOCS_DIR / Path(doc.path).name if collection == "demo" else Path(doc.path)
     if not path.exists():
         raise HTTPException(404, "Document file is no longer available.")
     return FileResponse(path, media_type="application/pdf", headers={"Cache-Control": "public, max-age=3600"})
@@ -82,10 +80,10 @@ async def upload(request: Request, file: UploadFile = File(...), session_id: str
     if not _SESSION_RE.match(session_id):
         raise HTTPException(400, "Invalid session id.")
     if int(request.headers.get("content-length") or 0) > MAX_UPLOAD_BYTES + 64 * 1024:  # multipart overhead
-        raise HTTPException(413, "File too large: the limit is 10 MB.")
+        raise HTTPException(413, f"File too large: the limit is {MAX_UPLOAD_BYTES // 2**20} MB.")
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(413, "File too large: the limit is 10 MB.")
+        raise HTTPException(413, f"File too large: the limit is {MAX_UPLOAD_BYTES // 2**20} MB.")
     if not data.startswith(b"%PDF-"):
         raise HTTPException(415, "This file is not a PDF.")
     try:
@@ -121,6 +119,8 @@ async def upload(request: Request, file: UploadFile = File(...), session_id: str
                     step = {"stage": "done", "progress": 1.0, "doc": {"doc_id": doc.doc_id, "title": doc.title, "pages": doc.pages, "language": doc.language}}
                 yield step
         except ValueError as exc:
+            yield {"stage": "error", "message": str(exc)}
+        except LLMError as exc:  # embedding API busy or quota exhausted
             yield {"stage": "error", "message": str(exc)}
         log.info("upload pages=%d bytes=%d", pages, len(data))
 

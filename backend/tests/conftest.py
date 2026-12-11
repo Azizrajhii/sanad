@@ -6,6 +6,7 @@ from pathlib import Path
 # Isolated data dir + offline LLM, set before the app modules read their config.
 os.environ["SANAD_DATA_DIR"] = tempfile.mkdtemp(prefix="sanad-test-")
 os.environ["LLM_PROVIDER"] = os.environ.get("TEST_LLM_PROVIDER", "fake")
+os.environ["EMBED_PROVIDER"] = os.environ.get("TEST_EMBED_PROVIDER", "fake")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pytest  # noqa: E402
