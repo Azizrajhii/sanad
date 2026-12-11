@@ -1,0 +1,72 @@
+"""FastAPI entry point: API under /api, the built React app on every other path."""
+import asyncio
+import logging
+import time
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator, Awaitable, Callable
+
+from fastapi import FastAPI, Request, Response
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from app.api.routes import router
+from app.config import DEMO_DOCS_DIR, LLM_PROVIDER, STATIC_DIR
+from app.ingest.service import ingest_dir
+from app.rag.embedder import warm_up
+from app.rag.store import Registry
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s level=%(levelname)s logger=%(name)s %(message)s")
+log = logging.getLogger("sanad")
+
+
+async def _purge_loop(registry: Registry) -> None:
+    while True:
+        await asyncio.sleep(300)
+        if n := registry.purge_expired():
+            log.info("purged expired sessions=%d", n)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    registry = Registry()
+    if not registry.demo.docs and DEMO_DOCS_DIR.exists():
+        log.info("demo index empty, ingesting %s", DEMO_DOCS_DIR.name)
+        ingest_dir(registry.demo, DEMO_DOCS_DIR)
+    warm_up()
+    app.state.registry = registry
+    log.info("ready docs=%d chunks=%d llm=%s", len(registry.demo.docs), len(registry.demo.chunks), LLM_PROVIDER)
+    task = asyncio.create_task(_purge_loop(registry))
+    yield
+    task.cancel()
+
+
+app = FastAPI(title="Sanad", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.include_router(router)
+
+
+@app.middleware("http")
+async def access_log(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+    t0 = time.perf_counter()
+    response = await call_next(request)
+    if request.url.path.startswith("/api"):
+        log.info("http method=%s path=%s status=%d ms=%d", request.method, request.url.path, response.status_code, (time.perf_counter() - t0) * 1000)
+    return response
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
+
+if STATIC_DIR.exists():
+    app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        file = (STATIC_DIR / path).resolve()
+        if path and file.is_file() and file.is_relative_to(STATIC_DIR.resolve()):
+            return FileResponse(file)
+        return FileResponse(STATIC_DIR / "index.html")
