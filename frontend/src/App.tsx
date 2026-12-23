@@ -93,19 +93,22 @@ export default function App({ review }: { review?: ReviewState }) {
     if (desktop && history.state?.sheet) history.back()
   }, [desktop])
 
-  // Follow the streaming answer if the reader is near the bottom; always jump down when a new question is sent.
+  // A new question brings its turn into view. Its answer is then followed while the reader is near the bottom,
+  // but never past the start of the question and never backwards.
   const answers = messages.filter((m) => m.role === 'assistant')
   const asked = answers.length
-  const lastAsked = useRef(asked)
+  const last = answers.at(-1)
+  const lastId = useRef(last?.id)
   useEffect(() => {
     const el = scroller.current
-    const newQuestion = asked !== lastAsked.current
-    lastAsked.current = asked
-    if (!el || !asked) return // the empty state is read from its top
-    if (newQuestion || el.scrollHeight - el.scrollTop - el.clientHeight < 240) el.scrollTo({ top: el.scrollHeight })
-  }, [messages, asked])
+    const newQuestion = last?.id !== lastId.current // a retry too: it replaces the last turn
+    lastId.current = last?.id
+    if (!el || !last) return // the empty state is read from its top
+    if (!newQuestion && el.scrollHeight - el.scrollTop - el.clientHeight >= 240) return
+    const start = [...el.querySelectorAll<HTMLElement>('.turn-q')].at(-1)!.offsetTop - 24 // the space above the first question
+    el.scrollTo({ top: newQuestion ? start : Math.max(el.scrollTop, start) }) // the browser stops at the end of the content
+  }, [messages])
 
-  const last = answers.at(-1)
   useEffect(() => {
     if (!last) return
     if (last.status === 'pending') announce('Searching the documents')

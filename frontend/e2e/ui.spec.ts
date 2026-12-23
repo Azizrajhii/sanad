@@ -1,6 +1,29 @@
 // UI behaviour that needs no answer from the model: ?state=… shows recorded real answers.
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+const recorded = JSON.parse(readFileSync(new URL('../src/review/fixtures.json', import.meta.url), 'utf8'))
+
+/** Replaces the chat endpoint with a stream that the test feeds through send(). */
+const controlChat = (page: Page) =>
+  page.addInitScript(() => {
+    const real = window.fetch
+    const w = window as any
+    window.fetch = (url, init) =>
+      String(url).includes('/api/chat')
+        ? Promise.resolve(new Response(new ReadableStream({ start: (c) => (w.chat = c) }), { headers: { 'content-type': 'text/event-stream' } }))
+        : real(url, init)
+  })
+/** Sends events in one piece; the final event also ends the stream. Resolves after the next paint. */
+const send = async (page: Page, ...events: { type: string; [k: string]: unknown }[]) => {
+  await page.waitForFunction(() => (window as any).chat)
+  await page.evaluate(async (events) => {
+    const w = window as any
+    w.chat.enqueue(new TextEncoder().encode(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('')))
+    if (events.at(-1)!.type !== 'token') w.chat = w.chat.close()
+    await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 20))
+  }, events)
+}
 
 test('theme is light whatever the OS prefers, and the choice is remembered', async ({ browser, baseURL }) => {
   const page = await (await browser.newContext({ baseURL, colorScheme: 'dark' })).newPage()
@@ -108,9 +131,8 @@ const MOCKED = [
 ].join('\n')
 
 test('citations inside bold and long runs of citations never break or widen the answer', async ({ page }) => {
-  const { refund } = JSON.parse(readFileSync(new URL('../src/review/fixtures.json', import.meta.url), 'utf8'))
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void ((window as any).copied = t) } }))
-  await page.route('**/api/chat', (r) => r.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ ...refund.done, type: 'done', answer: MOCKED })}\n\n` }))
+  await page.route('**/api/chat', (r) => r.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ ...recorded.refund.done, type: 'done', answer: MOCKED })}\n\n` }))
   await page.goto('/')
   await page.getByLabel('Your question').fill('Quel préavis ?')
   await page.keyboard.press('Enter')
@@ -179,23 +201,119 @@ test('every example question is visible above the field on a phone', async ({ pa
 })
 
 test('bold that is still open while the answer streams is shown as bold, not as asterisks', async ({ page }) => {
-  await page.addInitScript(() => {
-    const real = window.fetch
-    window.fetch = (url, init) =>
-      String(url).includes('/api/chat')
-        ? Promise.resolve(new Response(new ReadableStream({ start: (c) => ((window as any).send = (text: string) => c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify({ type: 'token', text })}\n\n`))) }), { headers: { 'content-type': 'text/event-stream' } }))
-        : real(url, init)
-  })
+  await controlChat(page)
   await page.goto('/')
   await page.getByLabel('Your question').fill('Quel préavis ?')
   await page.keyboard.press('Enter')
   const answer = page.locator('.answer-body')
-  for (const [token, bold] of [['- Le délai **', 0], ['de 60 jours', 1], [' [1', 1], [']', 1], ['*', 1], ['* suffit', 1]] as const) {
-    await page.waitForFunction(() => 'send' in window)
-    await page.evaluate((t) => (window as any).send(t), token)
+  for (const [text, bold] of [['- Le délai **', 0], ['de 60 jours', 1], [' [1', 1], [']', 1], ['*', 1], ['* suffit', 1]] as const) {
+    await send(page, { type: 'token', text })
     await expect(answer.locator('strong')).toHaveCount(bold)
     await expect(answer).not.toContainText('*')
   }
   await expect(answer.locator('strong .cite-ph')).toHaveText('1')
   await expect(answer).toHaveText('Le délai de 60 jours 1 suffit')
+})
+
+/** Newest question and first answer line (or status, refusal, error), in px from the top of the chat; `height` is its visible height. */
+const newestTurn = (page: Page) =>
+  page.evaluate(() => {
+    const turn = [...document.querySelectorAll('.turn')].at(-1)!
+    const scroller = turn.closest('.overflow-y-auto')!
+    const top = scroller.getBoundingClientRect().top
+    const first = turn.querySelector('.refusal p, .answer-body > *, .answer-error p, .answer-pending-status')!
+    const line = document.createRange()
+    line.selectNodeContents(first)
+    const { top: lineTop, bottom: lineBottom } = line.getClientRects()[0]
+    return { question: Math.round(turn.querySelector('.turn-q')!.getBoundingClientRect().top - top), line: Math.round(lineTop - top), lineBottom: lineBottom - top, height: scroller.clientHeight, scrollTop: scroller.scrollTop }
+  })
+const expectStartVisible = async (page: Page, what: string) => {
+  const at = await newestTurn(page)
+  expect(at.question, `${what}: question`).toBeGreaterThanOrEqual(0)
+  expect(at.lineBottom, `${what}: first line`).toBeLessThanOrEqual(at.height)
+  return at
+}
+const askQuestion = async (page: Page, question: string) => {
+  await page.getByLabel('Your question').fill(question)
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.turn-q').last()).toHaveText(question)
+}
+const pieces = (text: string) => text.match(/[^]{1,60}/g)!.map((text) => ({ type: 'token', text }))
+const { conge, preavis, refund, refusal } = recorded
+const long = { ...refund.done, answer: [1, 2, 3].map(() => refund.done.answer).join('\n\n') }
+const ANSWERS = { short: conge.done, medium: preavis.done, long }
+
+for (const [width, height] of [[1440, 900], [1440, 1080], [390, 844]]) {
+  test(`the newest question and the start of its answer stay visible at ${width}x${height}`, async ({ page, isMobile }) => {
+    test.skip(isMobile !== width < 1024)
+    await page.setViewportSize({ width, height })
+    await controlChat(page)
+    for (const [name, done] of Object.entries(ANSWERS))
+      for (const streamed of [false, true]) {
+        await page.goto('/')
+        for (const turn of ['first', 'second']) {
+          const what = `${name}, ${streamed ? 'streamed' : 'at once'}, ${turn} question`
+          await askQuestion(page, `${turn} ?`)
+          await expectStartVisible(page, `${what}, waiting`)
+          if (streamed)
+            for (const piece of pieces(done.answer)) {
+              await send(page, piece)
+              await expectStartVisible(page, `${what}, streaming`)
+            }
+          await send(page, { ...done, type: 'done' })
+          await expect(page.getByText('Copy answer')).toHaveCount(turn === 'first' ? 1 : 2)
+          await expectStartVisible(page, what)
+        }
+      }
+  })
+}
+
+test('following an answer stops when the reader scrolls away and never moves backwards', async ({ page }) => {
+  await controlChat(page)
+  await page.goto('/')
+  await expect(page.locator('.suggestion').first()).toBeVisible()
+  await askQuestion(page, 'first ?')
+  await send(page, { ...long, type: 'done' })
+  await askQuestion(page, 'second ?')
+  const scrollTo = (top: number) => page.locator('.thread').evaluate((el, top) => (el.closest('.overflow-y-auto')!.scrollTop = top), top)
+
+  // it follows: the question rises to the top, then stays there while the rest of the answer arrives
+  const start = (await newestTurn(page)).question
+  const seen: number[] = []
+  for (const piece of pieces(long.answer)) {
+    await send(page, piece)
+    seen.push((await newestTurn(page)).question)
+  }
+  expect(start).toBeGreaterThan(100)
+  expect(seen).toEqual([...seen].sort((a, b) => b - a))
+  expect(seen.at(-1)).toBe(24)
+
+  // the reader goes to the end: nothing pulls them back to the question
+  await scrollTo(1e6)
+  const end = (await newestTurn(page)).scrollTop
+  await send(page, { type: 'token', text: ' Suite.' })
+  expect((await newestTurn(page)).scrollTop).toBeGreaterThanOrEqual(end)
+
+  // the reader goes back to the first answer: they stay there, also when the sources arrive
+  await scrollTo(40)
+  await send(page, { type: 'token', text: ' Fin.' })
+  await send(page, { ...long, type: 'done' })
+  expect((await newestTurn(page)).scrollTop).toBe(40)
+})
+
+test('an error, its retry and a refusal are visible with their question', async ({ page }) => {
+  await controlChat(page)
+  await page.goto('/')
+  await askQuestion(page, 'first ?')
+  await send(page, { ...long, type: 'done' })
+  await askQuestion(page, 'second ?')
+  await send(page, { type: 'error', code: 'unavailable', message: '' })
+  await expectStartVisible(page, 'error')
+  await expect(page.getByRole('button', { name: 'Retry this question' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Retry this question' }).click()
+  await expect(page.locator('.answer-pending')).toBeVisible()
+  await expectStartVisible(page, 'retry')
+  await send(page, { ...refusal.done, type: 'done' })
+  await expect(page.getByText('no answer invented')).toBeVisible()
+  await expectStartVisible(page, 'refusal')
 })
