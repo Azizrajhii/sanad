@@ -35,7 +35,7 @@ Live demo: [LIVE_DEMO_URL] · Code: https://github.com/Azizrajhii/sanad
 RAG · LLM · Gemini API · Python · FastAPI · NumPy · Docker · React · TypeScript · Tailwind CSS · Chatbot Development · AI Development
 
 ## Media order
-1. `demo.gif`: question, cited answer, highlighted PDF, honest refusal (27 s)
+1. `demo.gif`: question, cited answer, highlighted PDF, honest refusal (28 s)
 2. `02-answer.jpg`: cited answer with source cards
 3. `03-pdf-highlight.jpg`: the cited passage highlighted in the PDF
 4. `05-mobile.jpg`: mobile layout
