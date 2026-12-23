@@ -58,7 +58,7 @@ export default function App({ review }: { review?: ReviewState }) {
     setTarget(null)
     setTab('docs')
     setCollection(c)
-    announce(c === 'session' ? 'Now answering from your uploaded PDF' : 'Back on the demo documents')
+    announce(c === 'session' ? 'Using your uploaded PDF' : 'Back on the demo documents')
     focusThread()
   }
 

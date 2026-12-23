@@ -182,7 +182,7 @@ export function Turn({ msg, asked, isLast, isSession, openId, onCite, onAsk, onR
             <div className="refusal">
               <p className="flex items-start gap-2 font-head text-display text-ok">
                 <Check className="size-5 flex-none translate-y-0.5" strokeWidth={2} aria-hidden />
-                Not in the documents{'\u00a0'}— no answer invented
+                <span>Not in the documents{'\u00a0'}— <span className="whitespace-nowrap">no answer invented</span></span>
               </p>
               {body}
               {retrieved.length > 0 && (
