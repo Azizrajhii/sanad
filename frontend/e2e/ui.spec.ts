@@ -1,4 +1,5 @@
 // UI behaviour that needs no answer from the model: ?state=… shows recorded real answers.
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 test('theme is light whatever the OS prefers, and the choice is remembered', async ({ browser, baseURL }) => {
@@ -95,4 +96,106 @@ test('the marker waits for the cited page to be painted', async ({ page }) => {
   const pill = page.getByRole('button', { name: /^Source \d+:/ }).first()
   await pill.click()
   await expect.poll(() => page.evaluate(() => (window as any).seen)).toEqual(['painted'])
+})
+
+const LONG_WORD = 'anticonstitutionnellements' // 26 letters
+const MOCKED = [
+  '**Le contrat peut être résilié à tout moment avec un préavis de 60 jours notifié par lettre recommandée [1].**',
+  '**Le client [2] doit prévenir le prestataire avant la fin du mois [1, 3].** Puis **le remboursement**[4] et **la clôture du dossier** [6].',
+  `- ${LONG_WORD} [1][2][3][4][6][1].`,
+  `- ${LONG_WORD} [1] [2] [3] [4] [6] [1].`,
+  '- **Délai de préavis [1]** : 60 jours **[2]**.',
+].join('\n')
+
+test('citations inside bold and long runs of citations never break or widen the answer', async ({ page }) => {
+  const { refund } = JSON.parse(readFileSync(new URL('../src/review/fixtures.json', import.meta.url), 'utf8'))
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void ((window as any).copied = t) } }))
+  await page.route('**/api/chat', (r) => r.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ ...refund.done, type: 'done', answer: MOCKED })}\n\n` }))
+  await page.goto('/')
+  await page.getByLabel('Your question').fill('Quel préavis ?')
+  await page.keyboard.press('Enter')
+
+  const answer = page.locator('.answer-body')
+  const pills = answer.getByRole('button', { name: /^Source \d+:/ })
+  await expect(pills).toHaveCount(20)
+  await expect(answer).not.toContainText('*')
+  await expect(answer.locator('strong')).toHaveText([/^Le contrat peut .* recommandée 1\.$/, /^Le client 2 .* du mois 13\.$/, 'le remboursement', 'la clôture du dossier', 'Délai de préavis 1'])
+
+  for (const width of [390, 320, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    const { wider, apart } = await answer.evaluate((el) => {
+      const scroller = el.closest('.overflow-y-auto')!
+      const apart = [...el.querySelectorAll('.cite')].filter((pill) => {
+        // the last visible character before the pill, unless that is another pill
+        const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+        let prev: Text | null = null
+        while (texts.nextNode() && !pill.contains(texts.currentNode)) if (texts.currentNode.nodeValue!.trim()) prev = texts.currentNode as Text
+        if (!prev || prev.parentElement!.closest('.cite') || prev.parentElement!.closest('p, li') !== pill.closest('p, li')) return false
+        const range = document.createRange()
+        const end = prev.nodeValue!.trimEnd().length
+        range.setStart(prev, end - 1)
+        range.setEnd(prev, end)
+        const a = range.getBoundingClientRect()
+        const b = pill.getBoundingClientRect()
+        return Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > 10
+      })
+      return { wider: scroller.scrollWidth - scroller.clientWidth, apart: apart.length }
+    })
+    expect({ width, wider, apart }).toEqual({ width, wider: 0, apart: 0 })
+  }
+
+  await page.getByRole('button', { name: 'Copy', exact: false }).first().click()
+  expect(await page.evaluate(() => (window as any).copied)).toContain(MOCKED)
+  await pills.first().click()
+  await expect(page.getByTestId('highlight').first()).toBeInViewport()
+})
+
+test('widening to desktop with the sheet open leaves no dead Back press', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the panel is a sheet below 1024px only')
+  await page.goto('/?state=empty')
+  await page.goto('/?state=answer')
+  await page.setViewportSize({ width: 768, height: 1024 })
+  await page.getByRole('button', { name: /^Source \d+:/ }).first().click()
+  await expect(page.getByRole('dialog', { name: 'Documents and viewer' })).toBeVisible()
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await expect(page.getByRole('dialog', { name: 'Documents and viewer' })).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => history.state)).toBeNull()
+  await page.goBack()
+  await expect(page).toHaveURL(/state=empty/)
+})
+
+test('every example question is visible above the field on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone first screen')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  // the visible text, not the link's taller touch area
+  const derja = await page.locator('.derja-try').evaluate((el) => {
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    return range.getBoundingClientRect().bottom
+  })
+  expect(derja).toBeLessThanOrEqual((await page.locator('.composer').boundingBox())!.y)
+})
+
+test('bold that is still open while the answer streams is shown as bold, not as asterisks', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = window.fetch
+    window.fetch = (url, init) =>
+      String(url).includes('/api/chat')
+        ? Promise.resolve(new Response(new ReadableStream({ start: (c) => ((window as any).send = (text: string) => c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify({ type: 'token', text })}\n\n`))) }), { headers: { 'content-type': 'text/event-stream' } }))
+        : real(url, init)
+  })
+  await page.goto('/')
+  await page.getByLabel('Your question').fill('Quel préavis ?')
+  await page.keyboard.press('Enter')
+  const answer = page.locator('.answer-body')
+  for (const [token, bold] of [['- Le délai **', 0], ['de 60 jours', 1], [' [1', 1], [']', 1], ['*', 1], ['* suffit', 1]] as const) {
+    await page.waitForFunction(() => 'send' in window)
+    await page.evaluate((t) => (window as any).send(t), token)
+    await expect(answer.locator('strong')).toHaveCount(bold)
+    await expect(answer).not.toContainText('*')
+  }
+  await expect(answer.locator('strong .cite-ph')).toHaveText('1')
+  await expect(answer).toHaveText('Le délai de 60 jours 1 suffit')
 })

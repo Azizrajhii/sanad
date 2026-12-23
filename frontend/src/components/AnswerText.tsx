@@ -9,9 +9,23 @@ interface Props {
   onCite: (s: Source, opener: HTMLElement) => void
 }
 
-// **bold**, or a word with the citations and punctuation after it: those stay on one line (a no-break space does not hold a pill).
-const CHUNKS = /(\*\*[^*]+\*\*|[^\s[\]*]{0,30}(?: ?\[\d+(?:\s*,\s*\d+)*\])+[.,;:!?…)»]*)/g
-const CITED = /\[\d+(?:\s*,\s*\d+)*\]/
+// **bold**, or one [n] with the word before it and the punctuation after it. That unit stays on one line
+// (a no-break space does not hold a pill); further citations are units of their own, so a long run can wrap.
+const CHUNKS = /(\*\*[^*]+\*\*|(?:[^\s[\]*]{1,30} ?|(?<=[^\s\]]) )?\[\d+\][.,;:!?…)»]*)/g
+const CITED = /^(.*)\[(\d+)\](.*)$/
+
+/** One [n] per source, never alone in bold, and always a space between bold text and its citation (that space holds the pill). */
+const normalize = (line: string) =>
+  line
+    .replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_, ids: string) => ids.split(',').map((n) => `[${n.trim()}]`).join(''))
+    .replace(/\*\*((?:\s*\[\d+\])+)\*\*/g, '$1')
+    .replace(/(\*\*[^*]+\*\*)(?=\[\d+\])/g, '$1 ')
+
+/** While streaming, bold that is still open is shown as bold instead of raw asterisks. */
+const closeBold = (line: string) => {
+  const open = line.replace(/\*+$/, '')
+  return open.split('**').length % 2 ? open : `${open}**`
+}
 
 /** Tiny markdown subset (paragraphs, bullet/numbered lists, **bold**) with [n] citations as pills. */
 export function AnswerText({ text, sources, streaming, openId, onCite }: Props) {
@@ -38,13 +52,9 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
   const inline = (line: string, key: string): ReactNode[] =>
     line.split(CHUNKS).map((part, i) => {
       const k = `${key}-${i}`
-      if (CITED.test(part))
-        return (
-          <span key={k} className="whitespace-nowrap">
-            {part.split(/(\[[\d\s,]+\])/).map((t, j) => (CITED.test(t) ? t.match(/\d+/g)!.map((n, m) => pill(Number(n), `${j}-${m}`)) : t))}
-          </span>
-        )
-      if (part.startsWith('**') && part.endsWith('**')) return <strong key={k}>{part.slice(2, -2)}</strong>
+      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={k}>{inline(part.slice(2, -2), k)}</strong>
+      const [, word, id, after] = CITED.exec(part) ?? []
+      if (id) return <span key={k} className="whitespace-nowrap">{word}{pill(Number(id), k)}{after}</span>
       return part
     })
 
@@ -62,6 +72,7 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
   lines.forEach((raw, i) => {
     const line = raw.trim()
     const end = streaming && i === last && caret
+    const rich = (t: string) => inline(normalize(end ? closeBold(t) : t), `b${i}`)
     const bullet = /^([*\-•]|\d+[.)])\s+(.*)$/.exec(line)
     if (bullet) {
       const ordered = /\d/.test(bullet[1])
@@ -69,11 +80,11 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
         flush()
         list = { ordered, items: [] }
       }
-      list.items.push(<li key={i}>{inline(bullet[2], `l${i}`)}{end}</li>)
+      list.items.push(<li key={i}>{rich(bullet[2])}{end}</li>)
       return
     }
     flush()
-    if (line) blocks.push(<p key={`p${i}`}>{inline(line, `p${i}`)}{end}</p>)
+    if (line) blocks.push(<p key={`p${i}`}>{rich(line)}{end}</p>)
   })
   flush()
   return <div className="answer-body" dir="auto">{blocks}</div>

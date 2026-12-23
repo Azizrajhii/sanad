@@ -109,7 +109,7 @@
   .row:focus-visible { outline-offset: -2px; }
   .suggestion { grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; column-gap: var(--space-3); min-height: var(--size-row-min); line-height: var(--leading-ui); }
   .suggestion:hover { background-color: var(--color-raised); }
-  .empty .suggestion { align-content: start; padding-block: 20px; } /* neighbours start on the same line */
+  @media (min-width: 640px) { .empty .suggestion { align-content: start; padding-block: 20px; } } /* two columns: neighbours start on the same line */
   .refusal-next .suggestion { min-height: var(--size-touch); padding-block: var(--space-2); }
 
   /* ---------- thread ---------- */

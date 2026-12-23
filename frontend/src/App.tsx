@@ -88,6 +88,11 @@ export default function App({ review }: { review?: ReviewState }) {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
+  // Widening to desktop removes an open sheet without its own close: drop its history entry, or the next Back does nothing.
+  useEffect(() => {
+    if (desktop && history.state?.sheet) history.back()
+  }, [desktop])
+
   // Follow the streaming answer if the reader is near the bottom; always jump down when a new question is sent.
   const answers = messages.filter((m) => m.role === 'assistant')
   const asked = answers.length
