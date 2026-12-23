@@ -4,53 +4,55 @@ import type { Source } from '../api'
 interface Props {
   text: string
   sources: Source[]
-  onCite: (s: Source) => void
+  streaming: boolean
+  openId?: number // source currently shown in the viewer
+  onCite: (s: Source, opener: HTMLElement) => void
 }
 
 /** Tiny markdown subset (paragraphs, bullet/numbered lists, **bold**) with [n] citations as pills. */
-export function AnswerText({ text, sources, onCite }: Props) {
+export function AnswerText({ text, sources, streaming, openId, onCite }: Props) {
+  const pill = (n: number, key: string): ReactNode => {
+    const src = sources.find((s) => s.id === n)
+    // Inert placeholder with the same box until the source is known (sources arrive with the final event).
+    if (!src) return <span key={key} className="cite-ph" aria-hidden>{n}</span>
+    return (
+      <button
+        key={key}
+        type="button"
+        className="cite"
+        data-open={openId === n}
+        aria-current={openId === n || undefined}
+        onClick={(e) => onCite(src, e.currentTarget)}
+        title={`${src.doc_title}, page ${src.page}`}
+        aria-label={`Source ${n}: ${src.doc_title}, page ${src.page}`}
+      >
+        {n}
+      </button>
+    )
+  }
+
   const inline = (line: string, key: string): ReactNode[] =>
-    line.split(/(\*\*[^*]+\*\*|\[\d+\])/g).map((part, i) => {
+    line.split(/(\*\*[^*]+\*\*|\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) => {
       const k = `${key}-${i}`
-      const cite = /^\[(\d+)\]$/.exec(part)
-      if (cite) {
-        const n = Number(cite[1])
-        const src = sources.find((s) => s.id === n)
-        return (
-          <button
-            key={k}
-            type="button"
-            disabled={!src}
-            onClick={() => src && onCite(src)}
-            title={src ? `${src.doc_title} — page ${src.page}` : undefined}
-            aria-label={src ? `Source ${n}: ${src.doc_title}, page ${src.page}` : `Source ${n}`}
-            className="ml-0.5 inline-flex h-5 min-w-5 -translate-y-px items-center justify-center rounded-full bg-indigo-100 px-1.5 align-middle text-[11px] font-semibold text-indigo-700 transition hover:bg-indigo-600 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:cursor-default disabled:opacity-60 disabled:hover:bg-indigo-100 disabled:hover:text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200"
-          >
-            {n}
-          </button>
-        )
-      }
+      if (/^\[[\d\s,]+\]$/.test(part)) return part.match(/\d+/g)!.map((n, j) => pill(Number(n), `${k}-${j}`))
       if (part.startsWith('**') && part.endsWith('**')) return <strong key={k}>{part.slice(2, -2)}</strong>
       return part
     })
 
+  const caret = <span key="caret" className="caret" aria-hidden />
+  const lines = text.split('\n')
+  const last = lines.findLastIndex((l) => l.trim())
   const blocks: ReactNode[] = []
-  let list: { ordered: boolean; items: string[] } | null = null
+  let list: { ordered: boolean; items: ReactNode[] } | null = null
   const flush = () => {
     if (!list) return
     const Tag = list.ordered ? 'ol' : 'ul'
-    const n = blocks.length
-    blocks.push(
-      <Tag key={`l${n}`} className={`my-2 space-y-1.5 pl-5 ${list.ordered ? 'list-decimal' : 'list-disc'} marker:text-slate-400`}>
-        {list.items.map((it, i) => (
-          <li key={i}>{inline(it, `l${n}-${i}`)}</li>
-        ))}
-      </Tag>,
-    )
+    blocks.push(<Tag key={`l${blocks.length}`}>{list.items}</Tag>)
     list = null
   }
-  text.split('\n').forEach((raw, i) => {
+  lines.forEach((raw, i) => {
     const line = raw.trim()
+    const end = streaming && i === last && caret
     const bullet = /^([*\-•]|\d+[.)])\s+(.*)$/.exec(line)
     if (bullet) {
       const ordered = /\d/.test(bullet[1])
@@ -58,12 +60,12 @@ export function AnswerText({ text, sources, onCite }: Props) {
         flush()
         list = { ordered, items: [] }
       }
-      list.items.push(bullet[2])
+      list.items.push(<li key={i}>{inline(bullet[2], `l${i}`)}{end}</li>)
       return
     }
     flush()
-    if (line) blocks.push(<p key={`p${i}`} className="my-2 first:mt-0 last:mb-0">{inline(line, `p${i}`)}</p>)
+    if (line) blocks.push(<p key={`p${i}`}>{inline(line, `p${i}`)}{end}</p>)
   })
   flush()
-  return <div className="leading-relaxed">{blocks}</div>
+  return <div className="answer-body" dir="auto">{blocks}</div>
 }

@@ -1,0 +1,133 @@
+/* sanad-redesign motion.css - tokens only (tokens.css motion block). Unlayered: wins over Tailwind utilities,
+   so do NOT put Tailwind transition-* / animate-* on these hooks. Animates only transform, opacity, clip-path,
+   stroke-dashoffset, colours. Never width/height/top/left, never `transition: all`. */
+
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
+@keyframes mo-fade-out { to { opacity: 0; } }
+@keyframes mo-sheet-in { from { transform: translateY(100%); } }
+@keyframes mo-sheet-out { to { transform: translateY(100%); } }
+@keyframes mo-dialog-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes mo-dialog-out { to { opacity: 0; } }
+@keyframes mo-cite-settle { from { background-color: var(--color-raised); color: var(--color-text-muted); } }
+@keyframes mo-caret { 50% { opacity: 0; } }
+@keyframes mo-hl-failsafe { to { clip-path: inset(0 0 0 0); } }
+
+/* ---- generic colour feedback (hover/focus/press): CSS only, no movement ---- */
+.suggestion, .doc-row, .source, .cite, .panel-tab, .copy-answer, .viewer-back, .composer-send, .answer-error button,
+.refusal-next button, .upload-drop, .theme-toggle, .app-header button, .app-footer a, .composer {
+  transition-property: var(--tr-colors);
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+.composer-send:active { transform: translateY(1px); transition: transform var(--dur-instant) var(--ease-out), var(--tr-colors) var(--dur-fast) var(--ease-out); }
+@media (hover: hover) {
+  .suggestion .suggestion-arrow { transition: transform var(--dur-fast) var(--ease-out); }
+  .suggestion:hover .suggestion-arrow { transform: translateX(2px); }
+}
+.suggestion:active, .doc-row:active { background-color: var(--color-raised); }
+.composer-count { transition: color var(--dur-fast) var(--ease-out); }
+.composer-send > svg, .composer-icon { animation: mo-fade var(--dur-fast) var(--ease-out); } /* send <-> stop swap: key the icon so it remounts */
+
+/* ---- turn, streaming, pending ---- */
+.turn { animation: mo-fade var(--dur-fast) var(--ease-out); }                     /* question lands; opacity only */
+.answer-pending { animation: mo-fade var(--dur-base) var(--ease-out) var(--pending-delay) backwards; }
+.answer-pending[data-slow] .answer-pending-status { animation: mo-fade var(--dur-fast) var(--ease-out); }
+.answer-body > :not(:first-child) { animation: mo-fade var(--dur-fast) var(--ease-out); }  /* new paragraph/list; never per token */
+.answer-body { animation: mo-fade var(--dur-fast) var(--ease-out); }
+.answer .caret { animation: mo-caret var(--dur-caret) steps(1, end) infinite; }
+.answer[data-status="done"] .cite { animation: mo-cite-settle var(--dur-base) var(--ease-settle); }  /* placeholder -> button */
+.answer[data-status="done"] .sources,
+.answer[data-status="done"] .answer-actions { animation: mo-rise var(--dur-base) var(--ease-settle) 80ms backwards; }
+
+/* ---- open citation / open source / open doc: rule slides in, colour via tokens ---- */
+.source, .doc-row { position: relative; }
+.source::before, .doc-row::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px;
+  background: var(--color-primary); transform: scaleY(0); transform-origin: top;
+  transition: transform var(--dur-base) var(--ease-settle);
+}
+.source[data-open="true"]::before, .doc-row[aria-current="true"]::before { transform: scaleY(1); }
+.doc-row::before { background: var(--color-text); width: 2px; }
+
+/* ---- refusal: ONE settle (block opacity + 4px rise, rule scaleY), 220 ms, no per-child delays ---- */
+.refusal { position: relative; animation: mo-rise var(--dur-base) var(--ease-out) backwards; }
+.refusal::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px;
+  background: var(--color-success); transform-origin: top;
+  animation: mo-rule var(--dur-base) var(--ease-out) backwards;
+}
+@keyframes mo-rule { from { transform: scaleY(0); } }
+
+/* ---- error ---- */
+.answer-error { animation: mo-fade var(--dur-fast) var(--ease-out); }
+
+/* ---- copy: label swap inside a fixed-width stack (L059) ---- */
+.copy-labels, .copy-icons { display: inline-grid; }
+.copy-labels > *, .copy-icons > * { grid-area: 1 / 1; transition: opacity var(--dur-fast) var(--ease-out); }
+.copy-answer[data-state="idle"] [data-label="copied"], .copy-answer[data-state="idle"] [data-label="error"],
+.copy-answer[data-state="copied"] [data-label="idle"], .copy-answer[data-state="copied"] [data-label="error"],
+.copy-answer[data-state="error"] [data-label="idle"], .copy-answer[data-state="error"] [data-label="copied"],
+.copy-answer:not([data-state="copied"]) .copy-check, .copy-answer[data-state="copied"] .copy-icon { opacity: 0; }
+.copy-check path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset var(--dur-base) var(--ease-settle); }
+.copy-answer[data-state="copied"] .copy-check path { stroke-dashoffset: 0; }
+.copy-answer[data-state="error"] { color: var(--color-danger); }
+
+/* ---- panel ---- */
+[role="tabpanel"] { animation: mo-fade var(--dur-fast) var(--ease-out); }           /* opacity only: viewer width never changes */
+.viewer-back { animation: mo-fade var(--dur-fast) var(--ease-out); }
+
+/* ---- THE moment: citation -> PDF, marker drawn over the white page ---------------------------
+   .hl keeps its full final box from frame 0 (toBeInViewport). Only the child strips are clipped.
+   Default (no JS, reduced motion, JS late) = fully drawn. Re-centre runs never touch data-drawn. */
+.pdf-scroller { scroll-behavior: auto; }                /* smooth only via JS scrollTo({behavior}) so re-centring is instant */
+.pdf-page { isolation: isolate; }                       /* multiply blends against the canvas only */
+.hl { display: flex; flex-direction: column; pointer-events: none; mix-blend-mode: multiply; }
+.hl-line {
+  flex: 1 1 0; background: var(--color-pdf-marker);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-mark) var(--ease-out) calc(var(--i, 0) * var(--hl-stagger));
+  transition-delay: calc(var(--i, 0) * min(var(--hl-stagger), var(--dur-mark) / var(--n, 1)));
+}
+.hl[data-drawn="false"] .hl-line {
+  clip-path: inset(0 100% 0 0);                         /* stroke starts at the line start, ends at the line end */
+  animation: mo-hl-failsafe 1ms linear 2500ms forwards; /* if JS never flips data-drawn, finish anyway */
+}
+
+/* ---- theme toggle: View Transitions crossfade; per-element transitions off while it runs ---- */
+html[data-theming] *, html[data-theming] *::before, html[data-theming] *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-theme); animation-timing-function: var(--ease-out); }
+
+/* ---- mobile sheet (native <dialog class="sheet">, below 1024 only) ---- */
+@media (max-width: 1023.98px) {
+  .sheet[open] { animation: mo-sheet-in var(--dur-base) var(--ease-settle) backwards; }   /* transform only: clientWidth stable */
+  .sheet[open][data-state="closing"] { animation: mo-sheet-out var(--dur-sheet-out) var(--ease-in) forwards; }
+}
+
+/* ---- upload dialog ---- */
+.upload[open] { animation: mo-sheet-in var(--dur-base) var(--ease-settle) backwards; }          /* < 640: bottom sheet */
+.upload[open][data-state="closing"] { animation: mo-sheet-out var(--dur-sheet-out) var(--ease-in) forwards; }
+@media (min-width: 640px) {
+  .upload[open] { animation-name: mo-dialog-in; }
+  .upload[open][data-state="closing"] { animation-name: mo-dialog-out; }
+}
+.upload[open]::backdrop { animation: mo-fade var(--dur-base) var(--ease-out) backwards; }
+.upload[open][data-state="closing"]::backdrop { animation: mo-fade-out var(--dur-sheet-out) var(--ease-in) forwards; }
+.upload-bar { position: relative; overflow: hidden; }
+.upload-bar-fill {                                       /* builder: width 100%, style="--p:0..1" */
+  position: absolute; inset: 0; transform-origin: left; transform: scaleX(max(var(--p, 0), 0.03));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+[dir="rtl"] .upload-bar-fill { transform-origin: right; }
+.upload-stage, .upload-error { animation: mo-fade var(--dur-fast) var(--ease-out); }             /* key by stage */
+
+/* ---- reduced motion extras (tokens already collapse durations) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pdf-scroller { scroll-behavior: auto; }
+  .hl-line { transition: none; }
+  .answer .caret { animation: none; opacity: 1; }
+  .composer-send:active, .suggestion:hover .suggestion-arrow { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+:root[data-motion="off"] .answer .caret { animation: none; opacity: 1; }
+:root[data-motion="off"] .hl-line { transition: none; }

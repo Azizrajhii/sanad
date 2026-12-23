@@ -1,56 +1,84 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, FileText, FolderOpen, X } from 'lucide-react'
-import { documentUrl, fetchDocuments, type Collection, type DocMeta, type Source } from './api'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { ArrowLeft, X } from 'lucide-react'
+import { documentUrl, fetchDocuments, type ApiError, type Collection, type DocMeta, type Source } from './api'
 import { useChat } from './useChat'
+import type { ReviewState } from './review/states'
 import { Header } from './components/Header'
 import { EmptyState } from './components/EmptyState'
-import { Message } from './components/Message'
+import { Turn } from './components/Message'
 import { Composer } from './components/Composer'
 import { DocumentsList } from './components/DocumentsList'
+import { Footer } from './components/Footer'
+import { Panel, type Tab } from './components/Panel'
+import { Sheet } from './components/Sheet'
 import { UploadDialog } from './components/UploadDialog'
 import type { ViewerTarget } from './components/PdfViewer'
-import { ViewerBoundary } from './components/ViewerBoundary'
 
-// pdf.js is ~1 MB: load it only when a document is first opened.
-const PdfViewer = lazy(() => import('./components/PdfViewer').then((m) => ({ default: m.PdfViewer })))
+// A reload while the sheet was open leaves its history entry behind.
+if (history.state?.sheet) history.replaceState(null, '')
 
-const PORTFOLIO_URL = import.meta.env.VITE_PORTFOLIO_URL || '#'
-const UPWORK_URL = import.meta.env.VITE_UPWORK_URL || '#'
-
-type Tab = 'docs' | 'viewer'
-
-export default function App() {
+export default function App({ review }: { review?: ReviewState }) {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  const [collection, setCollection] = useState<Collection>('demo')
-  const [sessionDoc, setSessionDoc] = useState<DocMeta | null>(null)
+  const [collection, setCollection] = useState<Collection>(review?.sessionDoc ? 'session' : 'demo')
+  const [sessionDoc, setSessionDoc] = useState<DocMeta | null>(review?.sessionDoc ?? null)
+  const [expired, setExpired] = useState(false)
   const [docs, setDocs] = useState<DocMeta[] | null>(null)
-  const [docsError, setDocsError] = useState<string | null>(null)
-  const [tab, setTab] = useState<Tab>('docs')
-  const [target, setTarget] = useState<ViewerTarget | null>(null)
-  const [drawer, setDrawer] = useState(false)
-  const [uploading, setUploading] = useState(false)
+  const [docsFailed, setDocsFailed] = useState(false)
   const [docsKey, setDocsKey] = useState(0)
+  const [tab, setTab] = useState<Tab>(review?.target ? 'viewer' : 'docs')
+  const [target, setTarget] = useState<ViewerTarget | null>(review?.target ?? null)
+  const [drawer, setDrawer] = useState(!!review?.target || !!review?.sheet)
+  const [uploading, setUploading] = useState(!!review?.upload)
   const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
-  const { messages, busy, ask, retry, stop, reset } = useChat(collection)
+  const [status, setStatus] = useState({ text: '', n: 0 })
+  const { messages, busy, ask, retry, stop, reset } = useChat(collection, review?.messages)
   const scroller = useRef<HTMLDivElement>(null)
+  const sheetOpener = useRef<HTMLElement>(null)
+  const uploadOpener = useRef<HTMLElement>(null)
+
+  /** Polite announcement. Never use a text that e2e or the screenshot scripts look up on the page. */
+  const announce = useCallback((text: string) => setStatus((s) => ({ text, n: s.n + 1 })), [])
+  /** For buttons that disappear when used: keeps keyboard focus in the conversation. */
+  const focusThread = () => scroller.current?.focus({ preventScroll: true })
+
+  function toggleTheme() {
+    const next = !dark
+    window.Motion.setTheme(() => {
+      flushSync(() => setDark(next))
+      document.documentElement.classList.toggle('dark', next)
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
+    })
+    localStorage.setItem('sanad-theme', next ? 'dark' : 'light')
+    announce(next ? 'Dark mode on' : 'Light mode on')
+  }
+
+  const switchCollection = (c: Collection) => {
+    reset()
+    setTarget(null)
+    setTab('docs')
+    setCollection(c)
+    announce(c === 'session' ? 'Now answering from your uploaded PDF' : 'Back on the demo documents')
+    focusThread()
+  }
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('sanad-theme', dark ? 'dark' : 'light')
-  }, [dark])
-
-  useEffect(() => {
+    let stale = false
     setDocs(null)
-    setDocsError(null)
-    fetchDocuments(collection)
-      .then(setDocs)
-      .catch((e: Error) => {
-        setDocsError(e.message)
-        if (collection === 'session') {
-          setCollection('demo')
-          setSessionDoc(null)
-        }
+    setDocsFailed(false)
+    const load = review?.docs ? review.docs() : fetchDocuments(collection)
+    load
+      .then((d) => !stale && setDocs(d))
+      .catch((e: ApiError) => {
+        if (stale) return
+        if (collection === 'session' && e.code === 'expired') {
+          setExpired(true)
+          switchCollection('demo')
+        } else setDocsFailed(true)
       })
+    return () => {
+      stale = true
+    }
   }, [collection, docsKey])
 
   useEffect(() => {
@@ -61,122 +89,176 @@ export default function App() {
   }, [])
 
   // Follow the streaming answer if the reader is near the bottom; always jump down when a new question is sent.
-  const asked = messages.filter((m) => m.role === 'user').length
+  const answers = messages.filter((m) => m.role === 'assistant')
+  const asked = answers.length
   const lastAsked = useRef(asked)
   useEffect(() => {
     const el = scroller.current
-    if (!el) return
     const newQuestion = asked !== lastAsked.current
     lastAsked.current = asked
+    if (!el || !asked) return // the empty state is read from its top
     if (newQuestion || el.scrollHeight - el.scrollTop - el.clientHeight < 240) el.scrollTo({ top: el.scrollHeight })
   }, [messages, asked])
 
-  const open = useCallback(
-    (docId: string, title: string, page: number, bboxes: Source['bboxes']) => {
-      setTarget({ docId, title, url: documentUrl(docId, collection), page, bboxes, nonce: Date.now() })
-      setTab('viewer')
-      if (!desktop) setDrawer(true)
-    },
-    [collection, desktop],
-  )
+  const last = answers.at(-1)
+  useEffect(() => {
+    if (!last) return
+    if (last.status === 'pending') announce('Searching the documents')
+    else if (last.error?.code === 'stopped') announce('Answer stopped')
+    else if (last.status === 'error') announce('The answer failed')
+    else if (last.status === 'done') {
+      const n = last.sources?.length ?? 0
+      announce(last.notFound ? 'Answer ready: not found in the documents' : n ? `Answer ready, ${n} source${n === 1 ? '' : 's'} cited` : 'Answer ready')
+    }
+  }, [last?.id, last?.status])
 
-  const switchCollection = (c: Collection) => {
+  const askNow = (q: string) => {
+    setExpired(false)
+    void ask(q)
+    focusThread()
+  }
+  const newChat = () => {
     reset()
-    setTarget(null)
-    setTab('docs')
-    setCollection(c)
+    announce('New conversation started')
+  }
+  const openUpload = (opener: HTMLElement) => {
+    uploadOpener.current = opener
+    setUploading(true)
   }
 
-  const panel = (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-1 border-b border-slate-200 px-3 pt-2 dark:border-slate-800" role="tablist">
-        {(['docs', 'viewer'] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="tab"
-            aria-selected={tab === t}
-            disabled={t === 'viewer' && !target}
-            onClick={() => setTab(t)}
-            className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition disabled:opacity-40 ${tab === t ? 'border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'}`}
-          >
-            {t === 'docs' ? <FolderOpen className="size-4" aria-hidden /> : <FileText className="size-4" aria-hidden />}
-            {t === 'docs' ? 'Documents' : 'Viewer'}
-          </button>
-        ))}
-        <button type="button" onClick={() => setDrawer(false)} className="ml-auto rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800" aria-label="Close panel">
-          <X className="size-4" />
-        </button>
-      </div>
-      <div className="min-h-0 flex-1">
-        {tab === 'viewer' && target ? (
-          <ViewerBoundary url={target.url}>
-            <Suspense fallback={<div className="m-4 h-2/3 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />}>
-              {/* key: a new document gets a fresh viewer (page count, page size) */}
-              <PdfViewer key={target.url} target={target} />
-            </Suspense>
-          </ViewerBoundary>
-        ) : (
-          <DocumentsList docs={docs} error={docsError} isSession={collection === 'session'} onOpen={(d) => open(d.doc_id, d.title, 1, [])} onUpload={() => setUploading(true)} />
-        )}
-      </div>
-    </div>
+  const open = (t: Omit<ViewerTarget, 'url' | 'nonce'>) => {
+    setTarget({ ...t, url: documentUrl(t.docId, collection), nonce: Date.now() })
+    setTab('viewer')
+    if (!desktop) setDrawer(true)
+    announce(`Opened ${t.title} at page ${t.page}`)
+  }
+  const cite = (messageId: string, s: Source, opener: HTMLElement) => {
+    sheetOpener.current = opener
+    open({ docId: s.doc_id, title: s.doc_title, page: s.page, bboxes: s.bboxes, citeKey: `${messageId}:${s.id}` })
+  }
+
+  const viewerShown = tab === 'viewer' && (desktop || drawer)
+  const openId = (messageId: string) => (viewerShown && target?.citeKey?.startsWith(`${messageId}:`) ? Number(target.citeKey.slice(messageId.length + 1)) : undefined)
+
+  const panel = (close?: () => void) => (
+    <Panel tab={tab} onTab={setTab} target={target} onClose={close}>
+      <DocumentsList
+        docs={docs}
+        failed={docsFailed}
+        isSession={collection === 'session'}
+        openDocId={target?.docId}
+        onOpen={(d) => {
+          flushSync(() => open({ docId: d.doc_id, title: d.title, page: 1, bboxes: [] }))
+          document.getElementById('tab-viewer')?.focus() // the row that was clicked is gone
+        }}
+        onUpload={openUpload}
+        onRetry={() => setDocsKey((k) => k + 1)}
+      />
+    </Panel>
   )
 
   return (
-    <div className="flex h-dvh flex-col">
-      <Header dark={dark} onToggleTheme={() => setDark((d) => !d)} onNewChat={reset} onUpload={() => setUploading(true)} onDocuments={() => setDrawer(true)} />
+    <div className="app flex h-dvh flex-col">
+      <a href="#question" className="sr-only z-(--z-skip) focus:not-sr-only focus:absolute focus:m-2 focus:bg-(--color-cta) focus:px-4 focus:py-3 focus:text-ui focus:text-(--color-on-cta)">Skip to the question field</a>
+      <Header
+        dark={dark}
+        onToggleTheme={toggleTheme}
+        onNewChat={newChat}
+        onUpload={openUpload}
+        onDocuments={(opener) => {
+          sheetOpener.current = opener
+          setTab('docs')
+          setDrawer(true)
+        }}
+      />
       <div className="flex min-h-0 flex-1">
         <main className="flex min-w-0 flex-1 flex-col">
           {collection === 'session' && sessionDoc && (
-            <div className="flex items-center gap-2 border-b border-indigo-100 bg-indigo-50 px-4 py-2 text-sm text-indigo-900 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-100">
-              <FileText className="size-4 shrink-0" aria-hidden />
-              <span className="min-w-0 flex-1 truncate">
-                Answering from <strong>{sessionDoc.title}</strong> · temporary, deleted after 1 hour
-              </span>
-              <button type="button" onClick={() => switchCollection('demo')} className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-500/20">
-                <ArrowLeft className="size-3.5" aria-hidden /> Demo docs
+            <div className="session-banner flex flex-none flex-wrap items-center gap-x-4 border-b border-rule bg-card px-edge py-2 text-ui" data-kind="session">
+              <p className="flex min-w-0 flex-1 basis-full gap-1.5 sm:basis-0">
+                <span className="flex-none">Answering from</span>
+                <strong className="truncate font-semibold" title={sessionDoc.title}>{sessionDoc.title}</strong>
+              </p>
+              <p className="me-auto text-ink-muted">temporary, deleted after 1 hour</p>
+              <button type="button" onClick={() => switchCollection('demo')} className="btn" aria-label="Back to the demo documents">
+                <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden /> Demo docs
               </button>
             </div>
           )}
-          <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-            <div className="mx-auto max-w-3xl space-y-5 px-4 py-6">
-              {messages.length === 0 ? (
-                <EmptyState onAsk={(q) => void ask(q)} isSession={collection === 'session'} docTitle={sessionDoc?.title} />
+          {expired && collection === 'demo' && (
+            <div className="session-banner flex flex-none items-center gap-4 border-b border-rule bg-card ps-edge pe-1 py-1 text-ui" data-kind="expired">
+              <p className="me-auto py-2">Your PDF has expired. Uploaded files are kept for 1 hour, so you are back on the demo documents.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setExpired(false)
+                  focusThread()
+                }}
+                className="btn-icon"
+                aria-label="Dismiss this notice"
+              >
+                <X className="size-5" strokeWidth={1.75} aria-hidden />
+              </button>
+            </div>
+          )}
+          <div ref={scroller} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-offset-[-2px]">
+            <div className="mx-auto flex min-h-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-col px-edge pt-6">
+              {asked === 0 ? (
+                <EmptyState onAsk={askNow} onUpload={openUpload} isSession={collection === 'session'} docTitle={sessionDoc?.title} />
               ) : (
-                messages.map((m) => <Message key={m.id} msg={m} onCite={(s) => open(s.doc_id, s.doc_title, s.page, s.bboxes)} onRetry={retry} />)
+                <div className="thread" role="log" aria-live="off" aria-label="Conversation">
+                  {answers.map((m) => (
+                    <Turn
+                      key={m.id}
+                      msg={m}
+                      asked={answers.map((a) => a.question ?? '')}
+                      isLast={m === last}
+                      isSession={collection === 'session'}
+                      openId={openId(m.id)}
+                      onCite={(s, opener) => cite(m.id, s, opener)}
+                      onAsk={askNow}
+                      onRetry={(q) => {
+                        retry(q)
+                        focusThread()
+                      }}
+                      onUpload={openUpload}
+                      onDemo={() => switchCollection('demo')}
+                      announce={announce}
+                    />
+                  ))}
+                </div>
               )}
+              <Footer />
             </div>
           </div>
-          <div className="mx-auto w-full max-w-3xl px-4 pb-3">
-            <Composer busy={busy} onSend={(q) => void ask(q)} onStop={stop} />
-            <footer className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Answers come only from the documents — check the cited sources.</span>
-              <span aria-hidden className="hidden sm:inline">·</span>
-              <span>
-                Built by <a href={PORTFOLIO_URL} className="font-medium text-slate-700 hover:text-indigo-600 dark:text-slate-200">Aziz Rajhi</a> ·{' '}
-                <a href={PORTFOLIO_URL} className="hover:text-indigo-600">Portfolio</a> · <a href={UPWORK_URL} className="hover:text-indigo-600">Upwork</a>
-              </span>
-            </footer>
+          <div className="mx-auto w-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-none px-edge pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <Composer busy={busy} isSession={collection === 'session'} onSend={(q) => void (setExpired(false), ask(q))} onStop={stop} />
           </div>
         </main>
-        {desktop && (
-          <aside className="w-[44%] max-w-[760px] min-w-[380px] border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" aria-label="Documents and viewer">
-            {panel}
-          </aside>
-        )}
+        {desktop && <aside className="panel flex-none bg-card" aria-label="Documents and viewer">{panel()}</aside>}
       </div>
 
+      <div className="sr-status sr-only" role="status" aria-live="polite"><span key={status.n}>{status.text}</span></div>
+
       {drawer && !desktop && (
-        <div className="fixed inset-0 z-40" role="dialog" aria-modal="true" aria-label="Documents and viewer">
-          <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" onClick={() => setDrawer(false)} />
-          <div className="absolute inset-x-0 bottom-0 top-10 overflow-hidden rounded-t-2xl bg-white shadow-2xl dark:bg-slate-950">{panel}</div>
-        </div>
+        <Sheet
+          onClose={() => {
+            setDrawer(false)
+            announce('Panel closed')
+            sheetOpener.current?.focus()
+          }}
+        >
+          {panel}
+        </Sheet>
       )}
 
       {uploading && (
         <UploadDialog
-          onClose={() => setUploading(false)}
+          review={review?.upload}
+          onClose={() => {
+            setUploading(false)
+            uploadOpener.current?.focus()
+          }}
           onDone={(doc) => {
             setUploading(false)
             setSessionDoc(doc)

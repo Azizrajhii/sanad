@@ -29,6 +29,7 @@ export interface ChatDone {
   latency_ms: number
   sources: Source[]
   retrieved: Source[]
+  cached?: true
 }
 
 export interface ApiError {
@@ -55,13 +56,13 @@ export function sessionId(): string {
 }
 
 async function errorFrom(res: Response): Promise<ApiError> {
-  let message = `Request failed (${res.status}).`
+  let message = '' // callers have their own fallback text
   try {
     const body = await res.json()
     if (typeof body.detail === 'string') message = body.detail
-    else if (Array.isArray(body.detail)) message = 'Your question is empty or too long (1,000 characters max).'
+    else if (Array.isArray(body.detail)) message = 'Your question is empty or too long. The limit is 1,000 characters.'
   } catch {
-    /* non-JSON error body: keep the generic message */
+    /* non-JSON error body: the caller's fallback is used */
   }
   const code = res.status === 429 ? 'rate_limit' : res.status === 404 ? 'expired' : 'http'
   return { code, message }
@@ -104,7 +105,7 @@ export async function streamChat(
 
 export async function fetchDocuments(collection: Collection): Promise<DocMeta[]> {
   const res = await fetch(`/api/documents?collection=${collection}&session_id=${sessionId()}`)
-  if (!res.ok) throw new Error((await errorFrom(res)).message)
+  if (!res.ok) throw await errorFrom(res)
   return res.json()
 }
 
@@ -118,7 +119,8 @@ export async function uploadPdf(file: File, onEvent: (e: UploadEvent) => void): 
   form.append('session_id', sessionId())
   const res = await fetch('/api/upload', { method: 'POST', body: form })
   if (!res.ok) {
-    onEvent({ stage: 'error', message: (await errorFrom(res)).message })
+    const { code, message } = await errorFrom(res)
+    onEvent({ stage: 'error', message: message || (code === 'rate_limit' ? 'Too many uploads for now. Try again in a while.' : undefined) })
     return
   }
   await readSse(res, onEvent)

@@ -1,11 +1,21 @@
 import { useCallback, useRef, useState } from 'react'
-import { streamChat, type Collection } from './api'
+import { streamChat, type ChatDone, type Collection } from './api'
 import type { ChatMessage } from './components/Message'
 
 const HISTORY_MESSAGES = 12 // last 6 turns
 
-export function useChat(collection: Collection) {
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+/** The fields of the final event that the thread shows. */
+export const fromDone = (e: ChatDone): Partial<ChatMessage> => ({
+  content: e.answer,
+  sources: e.sources,
+  retrieved: e.retrieved,
+  notFound: e.not_found,
+  latencyMs: e.latency_ms,
+  cached: e.cached,
+})
+
+export function useChat(collection: Collection, initial: ChatMessage[] = []) {
+  const [messages, setMessages] = useState<ChatMessage[]>(initial)
   const abort = useRef<AbortController | null>(null)
   const busy = messages.some((m) => m.status === 'pending' || m.status === 'streaming')
 
@@ -33,7 +43,7 @@ export function useChat(collection: Collection) {
           (e) => {
             if (e.type === 'token') patch(id, (m) => ({ content: m.content + e.text, status: 'streaming' }))
             else if (e.type === 'done')
-              patch(id, { content: e.answer, sources: e.sources, notFound: e.not_found, latencyMs: e.latency_ms, status: 'done' })
+              patch(id, { ...fromDone(e), status: 'done' })
             else patch(id, { status: 'error', error: { code: e.code, message: e.message } })
           },
           ctrl.signal,

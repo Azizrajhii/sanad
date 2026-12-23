@@ -24,7 +24,8 @@ async function ask(page, question) {
 }
 
 async function desktop(theme) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: theme })
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
+  await ctx.addInitScript((t) => localStorage.setItem('sanad-theme', t), theme) // the app ignores the OS preference
   const page = await ctx.newPage()
   await page.goto(BASE)
   await page.getByRole('button', { name: 'Combien de jours de congé par an ?' }).waitFor()
@@ -104,7 +105,7 @@ if (want('07')) {
     else if (line.trim()) html += `<p>${inline(line)}</p>`
   }
   flush()
-  const css = `body{font-family:Inter,Segoe UI,system-ui,sans-serif;margin:0;background:#f8fafc;color:#0f172a}main{max-width:1100px;margin:40px auto;background:#fff;border-radius:16px;padding:40px 48px;box-shadow:0 1px 3px #0001}h1{color:#3730a3;margin:0 0 8px;font-size:30px}h2{margin-top:28px;font-size:19px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border-bottom:1px solid #e2e8f0;padding:8px 10px;text-align:left}th{background:#eef2ff;color:#3730a3}p,li{color:#334155;font-size:14px;line-height:1.6}code{background:#f1f5f9;padding:1px 5px;border-radius:4px}`
+  const css = `body{font-family:Georgia,serif;margin:0;background:#f6f1e7;color:#14161a}main{max-width:1100px;margin:40px auto;background:#fffdf8;border:1px solid #908b82;border-radius:4px;padding:40px 48px}h1{font-weight:400;margin:0 0 8px;font-size:30px}h2{margin-top:28px;font-size:19px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border-bottom:1px solid #d5d0c6;padding:8px 10px;text-align:left}th{background:#eae5db}p,li{font-size:14px;line-height:1.6}code{background:#eae5db;padding:1px 5px;border-radius:2px}`
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const page = await ctx.newPage()
   await page.setContent(`<html><head><meta charset="utf-8"><style>${css}</style></head><body><main>${html}</main></body></html>`)

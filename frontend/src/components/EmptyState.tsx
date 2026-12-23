@@ -1,4 +1,4 @@
-import { BookOpenCheck, Quote, ShieldCheck } from 'lucide-react'
+import { Check, Upload } from 'lucide-react'
 
 export const SUGGESTIONS: { q: string; lang: string }[] = [
   { q: 'Combien de jours de congé par an ?', lang: 'FR' },
@@ -9,43 +9,57 @@ export const SUGGESTIONS: { q: string; lang: string }[] = [
   { q: 'Quel est le salaire du directeur ?', lang: 'FR' },
 ]
 
-export function EmptyState({ onAsk, isSession, docTitle }: { onAsk: (q: string) => void; isSession: boolean; docTitle?: string }) {
+const LANG: Record<string, string> = { FR: 'Français', EN: 'English' }
+const REFUSED = 'Quel est le salaire du directeur ?'
+
+export function Suggestion({ q, lang, onAsk }: { q: string; lang: string; onAsk: (q: string) => void }) {
+  return (
+    <button type="button" onClick={() => onAsk(q)} className="row suggestion" data-kind={q === REFUSED ? 'refusal' : undefined}>
+      <span className="font-medium text-balance">{q}</span>
+      <span className="font-ctl text-meta tracking-wide text-ink-muted">{LANG[lang]}</span>
+      {q === REFUSED && (
+        <span className="col-span-full mt-1 flex items-center gap-1.5 font-ctl text-meta tracking-wide text-ink-muted">
+          <Check className="size-4 text-ok" strokeWidth={2} aria-hidden />
+          <span className="text-balance">Not in the documents. See Sanad refuse.</span>
+        </span>
+      )}
+    </button>
+  )
+}
+
+interface Props {
+  onAsk: (q: string) => void
+  onUpload: (opener: HTMLElement) => void
+  isSession: boolean
+  docTitle?: string
+}
+
+export function EmptyState({ onAsk, onUpload, isSession, docTitle }: Props) {
   if (isSession) {
     return (
-      <div className="mx-auto max-w-xl py-10 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight">Ask anything about “{docTitle}”</h2>
-        <p className="mt-2 text-slate-500 dark:text-slate-400">Every answer cites the page it comes from. If the answer is not in your PDF, Sanad will say so.</p>
+      <div className="empty py-2 md:py-8">
+        <h2 className="line-clamp-3 font-head text-hero tracking-tight text-balance wrap-anywhere">Ask anything about “{docTitle}”</h2>
+        <p className="mt-3 text-pretty">Every answer cites its page. If the answer is not in your PDF, Sanad says so.</p>
       </div>
     )
   }
   return (
-    <div className="mx-auto max-w-2xl py-6 sm:py-10">
-      <h2 className="text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Ask the company documents anything</h2>
-      <p className="mx-auto mt-3 max-w-xl text-center text-slate-600 text-pretty dark:text-slate-400">
-        Sanad answers questions from Nova Systems’ HR rules, customer FAQ and service contract — and cites the exact page and passage for every fact.
+    <div className="empty md:pt-8">
+      <h2 className="font-head text-hero tracking-tight text-balance">Ask Nova Systems’ documents anything</h2>
+      <p className="mt-3 max-w-measure text-pretty">
+        Sanad reads the HR rules, handbook, client FAQ and service contract of Nova Systems, a fictional company. Every fact comes with its page. Tap a citation number to see the exact passage in the PDF.
       </p>
-      <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-        <span className="inline-flex items-center gap-1.5"><Quote className="size-3.5 text-indigo-500" aria-hidden /> Page-level citations</span>
-        <span className="inline-flex items-center gap-1.5"><BookOpenCheck className="size-3.5 text-indigo-500" aria-hidden /> Click to see the source</span>
-        <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-indigo-500" aria-hidden /> Says when it doesn’t know</span>
+      <p id="suggestions-label" className="mt-6 mb-2 font-ctl text-ui font-semibold md:mt-8">Try a question</p>
+      <div role="group" aria-labelledby="suggestions-label" className="-mx-3 grid sm:grid-cols-2">
+        {SUGGESTIONS.map((s) => <Suggestion key={s.q} {...s} onAsk={onAsk} />)}
       </div>
-      <p className="mt-8 mb-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Try a question</p>
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        {SUGGESTIONS.map(({ q, lang }) => (
-          <button
-            key={q}
-            type="button"
-            onClick={() => onAsk(q)}
-            className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium shadow-sm transition hover:-translate-y-px hover:border-indigo-300 hover:shadow focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/50"
-          >
-            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{lang}</span>
-            <span className="flex-1">{q}</span>
-          </button>
-        ))}
-      </div>
-      <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-        Also works in Tunisian Derja — try <button type="button" onClick={() => onAsk("9addech men nhar congé 3andi fel 3am ?")} className="font-medium text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-300">“9addech men nhar congé 3andi fel 3am ?”</button>
+      <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-ui text-ink-muted">
+        Also works in Tunisian Derja. Try{' '}
+        <button type="button" onClick={() => onAsk('9addech men nhar congé 3andi fel 3am ?')} className="derja-try link">“9addech men nhar congé 3andi fel 3am ?”</button>
       </p>
+      <button type="button" onClick={(e) => onUpload(e.currentTarget)} className="btn mt-4 w-full md:hidden">
+        <Upload className="size-5" strokeWidth={1.75} aria-hidden /> Try your own PDF
+      </button>
     </div>
   )
 }

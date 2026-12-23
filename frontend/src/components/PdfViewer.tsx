@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { ExternalLink, FileText } from 'lucide-react'
 import type { BBox } from '../api'
+import { PageLoading, ViewerHead, ViewerProblem } from './ViewerHead'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
 
@@ -13,9 +13,14 @@ export interface ViewerTarget {
   page: number
   bboxes: BBox[]
   nonce: number
+  citeKey?: string // `${message id}:${source id}` of the citation that opened it
 }
 
+// GAP, the "- 32" (2 x --pdf-pad) and the "- 96" below are one geometry with the .pdf-scroller CSS: change them together.
 const GAP = 12
+
+// A box covers a whole paragraph; ~15pt per line gives the strips the marker is drawn in.
+const lineCount = (b: BBox) => Math.min(Math.max(Math.round((b[3] - b[1]) / 15), 1), 12)
 
 export function PdfViewer({ target }: { target: ViewerTarget }) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -56,23 +61,22 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
     const y = (target.page - 1) * stride + (firstBox ? firstBox[1] * scale - 96 : 0)
     setVisible(target.page)
     // smooth only for a new citation in an already-open document; jump instantly while the document lays out
-    requestAnimationFrame(() => el.scrollTo({ top: Math.max(0, y), behavior: isNew ? 'smooth' : 'instant' }))
+    requestAnimationFrame(() => el.scrollTo({ top: Math.max(0, y), behavior: isNew ? window.Motion.scrollBehavior(true) : 'instant' }))
   }, [target.nonce, numPages, sized, width]) // stride/scale derive from width/sized
 
+  // The marker stroke: drawn once per citation click, after the scroll lands. Re-centring keeps the same nodes, so it never redraws.
+  const drawnNonce = useRef(target.nonce)
+  useEffect(() => {
+    const el = scroller.current
+    if (!el || !numPages) return
+    const isNew = drawnNonce.current !== target.nonce
+    drawnNonce.current = target.nonce
+    return window.Motion.drawHighlights(el, { scroller: el, smooth: isNew && window.Motion.scrollBehavior(true) === 'smooth' })
+  }, [target.nonce, numPages, sized])
+
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
-        <FileText className="size-4 shrink-0 text-indigo-500" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{target.title}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Page {Math.min(visible, numPages || visible)} {numPages ? `of ${numPages}` : ''} · highlighted passage on page {target.page}
-          </p>
-        </div>
-        <a href={target.url} target="_blank" rel="noreferrer" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-100" aria-label="Open PDF in a new tab">
-          <ExternalLink className="size-4" />
-        </a>
-      </div>
+    <div className="viewer flex h-full min-h-0 flex-col">
+      <ViewerHead target={target} status={numPages ? `Page ${Math.min(visible, numPages)} of ${numPages}` : undefined} />
       <div
         ref={scroller}
         onScroll={(e) => setVisible(Math.floor((e.currentTarget.scrollTop + stride / 3) / stride) + 1)}
@@ -80,47 +84,62 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
         onTouchStart={markUserMoved}
         onPointerDown={markUserMoved}
         onKeyDown={markUserMoved}
-        className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-slate-100 px-4 py-4 dark:bg-slate-900/60"
+        tabIndex={0}
+        role="region"
+        aria-label={`${target.title}, pages`}
+        className="pdf-scroller min-h-0 flex-1 overflow-y-auto"
         data-testid="pdf-scroller"
       >
-        <Document
-          file={file}
-          onLoadSuccess={(pdf) => setNumPages(pdf.numPages)}
-          loading={<div className="mx-auto animate-pulse rounded bg-white dark:bg-slate-800" style={{ width, height: pageH }} />}
-          error={<p className="p-6 text-center text-sm text-slate-500">This document could not be loaded.</p>}
-        >
-          {Array.from({ length: numPages }, (_, i) => {
-            const n = i + 1
-            const near = Math.abs(n - visible) <= 2 || n === target.page
-            return (
-              <div key={n} className="relative mx-auto bg-white shadow-sm ring-1 ring-slate-200 dark:ring-slate-700" style={{ width, height: pageH, marginBottom: GAP }} data-page={n}>
-                {near && (
-                  <Page
-                    pageNumber={n}
-                    width={width}
-                    renderTextLayer={false}
-                    renderAnnotationLayer={false}
-                    loading=""
-                    onLoadSuccess={(p) => {
-                      const ratio = p.originalHeight / p.originalWidth
-                      setPage0((cur) => (cur.w === p.originalWidth && cur.ratio === ratio ? cur : { w: p.originalWidth, ratio }))
-                      setSized(true)
-                    }}
-                  />
-                )}
-                {n === target.page &&
-                  target.bboxes.map((b, j) => (
-                    <div
-                      key={`${target.nonce}-${j}`}
-                      data-testid="highlight"
-                      className="sanad-highlight pointer-events-none absolute rounded-sm"
-                      style={{ left: b[0] * scale - 3, top: b[1] * scale - 2, width: (b[2] - b[0]) * scale + 6, height: (b[3] - b[1]) * scale + 4 }}
-                    />
-                  ))}
-              </div>
-            )
-          })}
-        </Document>
+        <Suspense fallback={<PageLoading style={{ width, height: pageH }} />}>
+          <Document
+            file={file}
+            onLoadSuccess={(pdf) => setNumPages(pdf.numPages)}
+            loading={<PageLoading style={{ width, height: pageH }} />}
+            error={<ViewerProblem url={target.url} text="This document could not be loaded." />}
+          >
+            {Array.from({ length: numPages }, (_, i) => {
+              const n = i + 1
+              const near = Math.abs(n - visible) <= 2 || n === target.page
+              return (
+                <div key={n} className="pdf-page" style={{ width, height: pageH, marginBottom: GAP }} data-page={n}>
+                  {/* react-pdf suspends while a page loads. Without a boundary here the whole viewer is hidden for a moment and loses its scroll position. */}
+                  {near && (
+                    <Suspense fallback={null}>
+                      <Page
+                        pageNumber={n}
+                        width={width}
+                        renderTextLayer={false}
+                        renderAnnotationLayer={false}
+                        loading=""
+                        onLoadSuccess={(p) => {
+                          const ratio = p.originalHeight / p.originalWidth
+                          setPage0((cur) => (cur.w === p.originalWidth && cur.ratio === ratio ? cur : { w: p.originalWidth, ratio }))
+                          setSized(true)
+                        }}
+                      />
+                    </Suspense>
+                  )}
+                  {n === target.page &&
+                    target.bboxes.map((b, j) => {
+                      const lines = lineCount(b)
+                      return (
+                        // The box has its final size from the first frame; only the strips inside are drawn (motion.css).
+                        <div
+                          key={`${target.nonce}-${j}`}
+                          data-testid="highlight"
+                          data-drawn={window.Motion.reduced()}
+                          className="hl"
+                          style={{ '--n': lines, left: b[0] * scale - 3, top: b[1] * scale - 2, width: (b[2] - b[0]) * scale + 6, height: (b[3] - b[1]) * scale + 4 } as CSSProperties}
+                        >
+                          {Array.from({ length: lines }, (_, k) => <span key={k} className="hl-line" style={{ '--i': k } as CSSProperties} />)}
+                        </div>
+                      )
+                    })}
+                </div>
+              )
+            })}
+          </Document>
+        </Suspense>
       </div>
     </div>
   )
