@@ -1,8 +1,12 @@
-// UI behaviour that needs no answer from the model: ?state=… shows recorded real answers.
+// UI behaviour that needs no answer from the model: ?state=… shows recorded real answers (dev server only).
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
 const recorded = JSON.parse(readFileSync(new URL('../src/review/fixtures.json', import.meta.url), 'utf8'))
+
+// BASE_URL points at a production build, which has no ?state=… switches
+const production = !!process.env.BASE_URL
+const NO_SWITCHES = 'needs the ?state=… switches of the dev server'
 
 /** Replaces the chat endpoint with a stream that the test feeds through send(). */
 const controlChat = (page: Page) =>
@@ -44,8 +48,17 @@ test('empty state starts at its top and no link points to "#"', async ({ page })
   await expect(page.locator('a[href="#"], a[href=""]')).toHaveCount(0)
 })
 
+test('a production build ignores the ?state=… review switches', async ({ page }) => {
+  test.skip(!production, 'the dev server keeps the switches')
+  await page.goto('/?state=refusal&theme=dark')
+  await expect(page.getByRole('heading', { name: /documents anything/ })).toBeVisible()
+  await expect(page.getByText('Copy answer')).toHaveCount(0)
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+})
+
 test('mobile sheet is a real modal: Esc and Back close it and focus returns to the citation', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'the panel is a sheet below 1024px only')
+  test.skip(production, NO_SWITCHES)
   await page.goto('/?state=answer')
   const pill = page.getByRole('button', { name: /^Source \d+:/ }).first()
   const sheet = page.getByRole('dialog', { name: 'Documents and viewer' })
@@ -63,6 +76,7 @@ test('mobile sheet is a real modal: Esc and Back close it and focus returns to t
 test('the marker is complete at once under reduced motion, and a user gesture stops re-centring', async ({ page, isMobile }) => {
   test.skip(isMobile, 'resizing the side panel is a desktop case')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  test.skip(production, NO_SWITCHES)
   await page.goto('/?state=answer')
   await page.evaluate(() => {
     new MutationObserver(() => {
@@ -104,6 +118,7 @@ test('the skip link moves focus to the field without scrolling the app away', as
 })
 
 test('the marker waits for the cited page to be painted', async ({ page }) => {
+  test.skip(production, NO_SWITCHES)
   await page.goto('/?state=answer')
   await page.evaluate(() => {
     const seen = ((window as any).seen = [] as string[])
@@ -174,6 +189,7 @@ test('citations inside bold and long runs of citations never break or widen the 
 
 test('widening to desktop with the sheet open leaves no dead Back press', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'the panel is a sheet below 1024px only')
+  test.skip(production, NO_SWITCHES)
   await page.goto('/?state=empty')
   await page.goto('/?state=answer')
   await page.setViewportSize({ width: 768, height: 1024 })

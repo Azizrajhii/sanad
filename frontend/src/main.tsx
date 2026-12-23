@@ -8,9 +8,9 @@ import './styles/motion.css'
 import './motion.js'
 import App from './App.tsx'
 
-// ?state=… review switches: recorded real answers, in a chunk that is only fetched when the parameter is present.
+// ?state=… review switches: recorded answers and staged errors, on the dev server only; the production build leaves them out.
 const params = new URLSearchParams(location.search)
-const review = params.has('state') ? (await import('./review/states')).reviewState(params) : undefined
+const review = import.meta.env.DEV && params.has('state') ? (await import('./review/states')).reviewState(params) : undefined
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
