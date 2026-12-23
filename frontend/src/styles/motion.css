@@ -91,7 +91,9 @@
 }
 .hl[data-drawn="false"] .hl-line {
   clip-path: inset(0 100% 0 0);                         /* stroke starts at the line start, ends at the line end */
-  animation: mo-hl-failsafe 1ms linear 2500ms forwards; /* if JS never flips data-drawn, finish anyway */
+}
+.pdf-page[data-painted="true"] .hl[data-drawn="false"] .hl-line {
+  animation: mo-hl-failsafe 1ms linear 2500ms forwards; /* if JS never flips data-drawn, finish anyway; counts from the painted page, never on blank paper */
 }
 
 /* ---- theme toggle: View Transitions crossfade; per-element transitions off while it runs ---- */

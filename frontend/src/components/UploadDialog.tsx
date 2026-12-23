@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { CircleAlert, FileUp, ShieldCheck, X } from 'lucide-react'
 import { uploadPdf, type DocMeta } from '../api'
 
@@ -28,8 +29,11 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
   }, [])
 
   function fail(message: string) {
-    setStage(null)
-    setError(message)
+    flushSync(() => {
+      setStage(null)
+      setError(message)
+    })
+    drop.current?.focus() // the drop zone is back: ready for another file
   }
 
   async function handle(file: File | undefined) {

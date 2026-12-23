@@ -59,3 +59,40 @@ test('the marker is complete at once under reduced motion, and a user gesture st
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.getByTestId('highlight').first()).not.toBeInViewport()
 })
+
+test('the skip link moves focus to the field without scrolling the app away', async ({ page }) => {
+  for (const url of ['/', '/?state=thread']) {
+    await page.goto(url)
+    await expect(page.getByRole('button', { name: /Règlement intérieur.*9 pages|^Documents$/ })).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Skip to the question field' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByLabel('Your question')).toBeFocused()
+    await expect(page.getByRole('heading', { name: 'Sanad' })).toBeInViewport({ ratio: 1 })
+    // nothing outside the inner scrollers moved, and nothing outside them can
+    const moved = await page.evaluate(() => {
+      const root = document.documentElement
+      const outer = [root, document.body, document.getElementById('root')!, document.querySelector('.app')!, document.querySelector('main')!]
+      return [root.scrollHeight - innerHeight, ...outer.map((e) => e.scrollTop)]
+    })
+    expect(moved).toEqual([0, 0, 0, 0, 0, 0])
+  }
+})
+
+test('the marker waits for the cited page to be painted', async ({ page }) => {
+  await page.goto('/?state=answer')
+  await page.evaluate(() => {
+    const seen = ((window as any).seen = [] as string[])
+    new MutationObserver((ms) =>
+      ms.forEach((m) => {
+        const hl = m.target as HTMLElement
+        if (hl.dataset.drawn !== 'true') return
+        const canvas = hl.parentElement!.querySelector('canvas')
+        seen.push(canvas && canvas.style.visibility !== 'hidden' && canvas.width > 0 ? 'painted' : 'blank')
+      }),
+    ).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-drawn'] })
+  })
+  const pill = page.getByRole('button', { name: /^Source \d+:/ }).first()
+  await pill.click()
+  await expect.poll(() => page.evaluate(() => (window as any).seen)).toEqual(['painted'])
+})

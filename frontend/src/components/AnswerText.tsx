@@ -9,6 +9,10 @@ interface Props {
   onCite: (s: Source, opener: HTMLElement) => void
 }
 
+// **bold**, or a word with the citations and punctuation after it: those stay on one line (a no-break space does not hold a pill).
+const CHUNKS = /(\*\*[^*]+\*\*|[^\s[\]*]{0,30}(?: ?\[\d+(?:\s*,\s*\d+)*\])+[.,;:!?…)»]*)/g
+const CITED = /\[\d+(?:\s*,\s*\d+)*\]/
+
 /** Tiny markdown subset (paragraphs, bullet/numbered lists, **bold**) with [n] citations as pills. */
 export function AnswerText({ text, sources, streaming, openId, onCite }: Props) {
   const pill = (n: number, key: string): ReactNode => {
@@ -32,9 +36,14 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
   }
 
   const inline = (line: string, key: string): ReactNode[] =>
-    line.split(/(\*\*[^*]+\*\*|\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) => {
+    line.split(CHUNKS).map((part, i) => {
       const k = `${key}-${i}`
-      if (/^\[[\d\s,]+\]$/.test(part)) return part.match(/\d+/g)!.map((n, j) => pill(Number(n), `${k}-${j}`))
+      if (CITED.test(part))
+        return (
+          <span key={k} className="whitespace-nowrap">
+            {part.split(/(\[[\d\s,]+\])/).map((t, j) => (CITED.test(t) ? t.match(/\d+/g)!.map((n, m) => pill(Number(n), `${j}-${m}`)) : t))}
+          </span>
+        )
       if (part.startsWith('**') && part.endsWith('**')) return <strong key={k}>{part.slice(2, -2)}</strong>
       return part
     })

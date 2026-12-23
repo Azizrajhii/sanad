@@ -60,7 +60,6 @@ async function errorFrom(res: Response): Promise<ApiError> {
   try {
     const body = await res.json()
     if (typeof body.detail === 'string') message = body.detail
-    else if (Array.isArray(body.detail)) message = 'Your question is empty or too long. The limit is 1,000 characters.'
   } catch {
     /* non-JSON error body: the caller's fallback is used */
   }
@@ -97,7 +96,9 @@ export async function streamChat(
     signal,
   })
   if (!res.ok) {
-    onEvent({ type: 'error', ...(await errorFrom(res)) })
+    const error = await errorFrom(res)
+    if (res.status === 422 && !error.message) error.message = 'Your question is empty or too long. The limit is 1,000 characters.'
+    onEvent({ type: 'error', ...error })
     return
   }
   await readSse(res, onEvent)

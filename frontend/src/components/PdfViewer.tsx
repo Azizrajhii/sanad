@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import type { BBox } from '../api'
@@ -21,6 +21,33 @@ const GAP = 12
 
 // A box covers a whole paragraph; ~15pt per line gives the strips the marker is drawn in.
 const lineCount = (b: BBox) => Math.min(Math.max(Math.round((b[3] - b[1]) / 15), 1), 12)
+
+interface PdfPageProps {
+  n: number
+  width: number
+  onPainted: (n: number, width: number) => void
+  onSize: (width: number, ratio: number) => void
+}
+
+function PdfPage({ n, width, onPainted, onSize }: PdfPageProps) {
+  useEffect(() => () => onPainted(n, 0), [n, onPainted]) // scrolled far away: its canvas is gone
+  const done = () => onPainted(n, width)
+  return (
+    // react-pdf suspends while a page loads. Without a boundary here the whole viewer is hidden for a moment and loses its scroll position.
+    <Suspense fallback={null}>
+      <Page
+        pageNumber={n}
+        width={width}
+        renderTextLayer={false}
+        renderAnnotationLayer={false}
+        loading=""
+        onLoadSuccess={(p) => onSize(p.originalWidth, p.originalHeight / p.originalWidth)}
+        onRenderSuccess={done}
+        onRenderError={done} // nothing more will come: show the mark anyway
+      />
+    </Suspense>
+  )
+}
 
 export function PdfViewer({ target }: { target: ViewerTarget }) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -64,15 +91,20 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
     requestAnimationFrame(() => el.scrollTo({ top: Math.max(0, y), behavior: isNew ? window.Motion.scrollBehavior(true) : 'instant' }))
   }, [target.nonce, numPages, sized, width]) // stride/scale derive from width/sized
 
-  // The marker stroke: drawn once per citation click, after the scroll lands. Re-centring keeps the same nodes, so it never redraws.
-  const drawnNonce = useRef(target.nonce)
+  // The marker stroke: drawn once per citation click, when the scroll has landed and the cited page is painted at this width.
+  // Re-centring and resizing keep the same highlight nodes, so they never redraw it.
+  const [settled, setSettled] = useState(target.nonce) // the first open jumps: nothing to wait for
+  const [painted, setPainted] = useState<Record<number, number>>({}) // page -> width of its finished canvas
+  const onPainted = useCallback((n: number, w: number) => setPainted((cur) => ({ ...cur, [n]: w })), [])
   useEffect(() => {
-    const el = scroller.current
-    if (!el || !numPages) return
-    const isNew = drawnNonce.current !== target.nonce
-    drawnNonce.current = target.nonce
-    return window.Motion.drawHighlights(el, { scroller: el, smooth: isNew && window.Motion.scrollBehavior(true) === 'smooth' })
-  }, [target.nonce, numPages, sized])
+    if (!numPages || settled === target.nonce) return
+    return window.Motion.whenScrollSettled(scroller.current!, () => setSettled(target.nonce))
+  }, [target.nonce, numPages])
+  const pagePainted = painted[target.page] === width
+  const ready = pagePainted && settled === target.nonce
+  useEffect(() => {
+    if (ready) return window.Motion.drawHighlights(scroller.current!)
+  }, [ready, target.nonce])
 
   return (
     <div className="viewer flex h-full min-h-0 flex-col">
@@ -101,23 +133,17 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
               const n = i + 1
               const near = Math.abs(n - visible) <= 2 || n === target.page
               return (
-                <div key={n} className="pdf-page" style={{ width, height: pageH, marginBottom: GAP }} data-page={n}>
-                  {/* react-pdf suspends while a page loads. Without a boundary here the whole viewer is hidden for a moment and loses its scroll position. */}
+                <div key={n} className="pdf-page" data-painted={painted[n] === width} style={{ width, height: pageH, marginBottom: GAP }} data-page={n}>
                   {near && (
-                    <Suspense fallback={null}>
-                      <Page
-                        pageNumber={n}
-                        width={width}
-                        renderTextLayer={false}
-                        renderAnnotationLayer={false}
-                        loading=""
-                        onLoadSuccess={(p) => {
-                          const ratio = p.originalHeight / p.originalWidth
-                          setPage0((cur) => (cur.w === p.originalWidth && cur.ratio === ratio ? cur : { w: p.originalWidth, ratio }))
-                          setSized(true)
-                        }}
-                      />
-                    </Suspense>
+                    <PdfPage
+                      n={n}
+                      width={width}
+                      onPainted={onPainted}
+                      onSize={(w, ratio) => {
+                        setPage0((cur) => (cur.w === w && cur.ratio === ratio ? cur : { w, ratio }))
+                        setSized(true)
+                      }}
+                    />
                   )}
                   {n === target.page &&
                     target.bboxes.map((b, j) => {

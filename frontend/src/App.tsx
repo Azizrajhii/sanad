@@ -158,7 +158,7 @@ export default function App({ review }: { review?: ReviewState }) {
   )
 
   return (
-    <div className="app flex h-dvh flex-col">
+    <div className="app relative flex h-dvh flex-col overflow-clip">
       <a href="#question" className="sr-only z-(--z-skip) focus:not-sr-only focus:absolute focus:m-2 focus:bg-(--color-cta) focus:px-4 focus:py-3 focus:text-ui focus:text-(--color-on-cta)">Skip to the question field</a>
       <Header
         dark={dark}
@@ -201,7 +201,7 @@ export default function App({ review }: { review?: ReviewState }) {
               </button>
             </div>
           )}
-          <div ref={scroller} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-offset-[-2px]">
+          <div ref={scroller} tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto outline-offset-[-2px]">
             <div className="mx-auto flex min-h-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-col px-edge pt-6">
               {asked === 0 ? (
                 <EmptyState onAsk={askNow} onUpload={openUpload} isSession={collection === 'session'} docTitle={sessionDoc?.title} />
@@ -260,10 +260,13 @@ export default function App({ review }: { review?: ReviewState }) {
             uploadOpener.current?.focus()
           }}
           onDone={(doc) => {
-            setUploading(false)
+            flushSync(() => {
+              setUploading(false)
+              setDrawer(false)
+            }) // both modals must be gone before focus can move into the conversation
+            if (history.state?.sheet) history.back() // the sheet was removed without its own close: drop its history entry
             setSessionDoc(doc)
             setDocsKey((k) => k + 1)
-            setDrawer(false)
             switchCollection('session')
           }}
         />

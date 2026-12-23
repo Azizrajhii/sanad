@@ -109,6 +109,7 @@
   .row:focus-visible { outline-offset: -2px; }
   .suggestion { grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; column-gap: var(--space-3); min-height: var(--size-row-min); line-height: var(--leading-ui); }
   .suggestion:hover { background-color: var(--color-raised); }
+  .empty .suggestion { align-content: start; padding-block: 20px; } /* neighbours start on the same line */
   .refusal-next .suggestion { min-height: var(--size-touch); padding-block: var(--space-2); }
 
   /* ---------- thread ---------- */
@@ -120,7 +121,8 @@
   }
   .turn-q::before { content: ''; display: block; width: var(--size-rule-short); height: 2px; margin-bottom: var(--space-3); background: var(--color-cta); }
   .answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .answer-body { max-width: var(--measure); text-align: start; text-wrap: pretty; overflow-wrap: break-word; }
+  /* self-start: an Arabic answer starts at the right edge, under its question */
+  .answer-body { justify-self: self-start; width: 100%; max-width: var(--measure); text-align: start; text-wrap: pretty; overflow-wrap: break-word; }
   .answer-body > * + * { margin-top: var(--space-3); }
   .answer-body strong { font-weight: var(--weight-strong); }
   .answer-body :is(ul, ol) { padding-inline-start: var(--space-5); }
