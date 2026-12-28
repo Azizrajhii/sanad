@@ -73,7 +73,7 @@ export function Composer({ busy, isSession, onSend, onStop }: Props) {
       </div>
       {/* phones: the counter shows only near the limit */}
       <div className={`meta flex justify-between px-0.5 pt-1.5 ${length < MAX * 0.8 ? 'max-md:hidden' : ''}`}>
-        <p className="max-md:hidden">Enter to send<span className="sep">Shift+Enter for a new line</span></p>
+        <p className="max-md:hidden">Enter to send<span className="sep"> Shift+Enter for a new line</span></p>
         <p className="composer-count ms-auto inline-flex items-center gap-1" data-level={length >= MAX ? 'max' : length >= MAX * 0.9 ? 'warn' : undefined}>
           {length >= MAX && <CircleAlert className="size-3.5" aria-hidden />}
           {length}/1,000

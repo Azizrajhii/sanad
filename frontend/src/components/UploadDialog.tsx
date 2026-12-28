@@ -119,7 +119,7 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
             <span className="drop-icon"><CloudUpload className="size-6" aria-hidden /></span>
             <b>{dragging ? 'Drop to upload' : 'Drop your PDF here'}</b>
             <span className="text-[13px] text-(--muted)">or <span className="font-bold text-(--accent-text) underline underline-offset-3">browse files</span></span>
-            <span id="upload-limits" className="label mt-4">1 PDF<span className="sep">max 5 MB</span><span className="sep">max 20 pages</span></span>
+            <span id="upload-limits" className="label mt-4">1 PDF<span className="sep"> max 5 MB</span><span className="sep"> max 20 pages</span></span>
           </button>
         ) : (
           <div className="grid min-h-50 content-center gap-5">
@@ -128,7 +128,7 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
                 <FileText className="size-5 flex-none text-(--accent)" aria-hidden />
                 <div className="min-w-0">
                   <p className="truncate text-[13px] font-semibold">{file.name}</p>
-                  <p className="meta">{(file.size / 1024 / 1024).toFixed(2)} MB<span className="sep">PDF</span></p>
+                  <p className="meta">{(file.size / 1024 / 1024).toFixed(2)} MB<span className="sep"> PDF</span></p>
                 </div>
               </div>
             )}

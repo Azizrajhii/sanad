@@ -57,7 +57,7 @@ export function DocumentsList({ docs, failed, isSession, openDocId, onOpen, onUp
                   <span className="file-icon"><FileText className="size-5" strokeWidth={1.75} aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="doc-title line-clamp-2 text-sm font-semibold wrap-anywhere" title={d.title}>{d.title}</span>
-                    <span className="meta mt-1 block">{d.pages === 1 ? '1 page' : `${d.pages} pages`}<span className="sep">{d.language.toUpperCase()}</span></span>
+                    <span className="meta mt-1 block">{d.pages === 1 ? '1 page' : `${d.pages} pages`}<span className="sep"> {d.language.toUpperCase()}</span></span>
                   </span>
                   <ChevronRight className="doc-chevron size-4 flex-none text-(--faint)" aria-hidden />
                 </button>

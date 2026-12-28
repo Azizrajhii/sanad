@@ -123,7 +123,7 @@ function Sources({ sources, openId, onCite }: { sources: Source[] } & Pick<Props
           </span>
           <span className="mt-1.5 line-clamp-2 text-[13px] font-bold wrap-anywhere" title={s.doc_title}>{s.doc_title}</span>
           <span className="meta block wrap-anywhere">
-            Page {s.page}<span className="sep">Paragraph {s.paragraph_index}</span>{s.section && <span className="sep">{s.section}</span>}
+            Page {s.page}<span className="sep"> Paragraph {s.paragraph_index}</span>{s.section && <span className="sep"> {s.section}</span>}
           </span>
           <span className="source-excerpt line-clamp-3" dir="auto">{s.snippet}</span>
           <span className="flex items-center gap-1.5 border-t border-(--line) pt-2 text-xs text-(--accent-text)">

@@ -44,6 +44,8 @@ button, a, .composer, .upload-drop {
   flex: 1 1 0; background: var(--mark); clip-path: inset(0 0 0 0);
   transition: clip-path var(--dur-mark) var(--ease-out) calc(var(--i, 0) * min(var(--hl-stagger), var(--dur-mark) / var(--n, 1)));
 }
+.hl::before { transition: opacity var(--dur-fast) var(--ease-out); }
+.hl[data-drawn='false']::before { opacity: 0; } /* no edge on a page that is still blank */
 .hl[data-drawn='false'] .hl-line { clip-path: inset(0 100% 0 0); }
 .pdf-page[data-painted='true'] .hl[data-drawn='false'] .hl-line { animation: mo-hl-failsafe 1ms linear 2500ms forwards; } /* if JS never flips data-drawn */
 

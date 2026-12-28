@@ -116,3 +116,11 @@ No tuning of chunk size, RRF weights or top-k was needed.
 - **Image size: 553 MB** as `docker image ls` reports it. Most of it is the `python:3.12-slim` base, PyMuPDF (116 MB, the MuPDF C library itself), numpy (66 MB) and the Google SDK. The frontend, index and app add about 3 MB. PyMuPDF's unused declared dependencies (onnxruntime, networkx, pymupdf4llm) are skipped with `--no-deps`, there are no build tools in the final stage, and bytecode is pre-compiled so a 0.1-CPU cold start doesn't compile the app.
 - **Render.** The Blueprint is a free plan in Frankfurt with a health check on `/api/health`. `GEMINI_API_KEY` is declared with `sync: false`, so it's entered in the dashboard. `VITE_UPWORK_URL` is set as a variable and also as the Dockerfile's build-arg default. **There is no `RENDER_API_KEY` in `.env`**, so the service wasn't created through the API. DEPLOY.md has the click-by-click Blueprint steps and the cron-job.org keep-alive.
 - **Hugging Face removed.** Docker Spaces need PRO (`402`), so `deploy/push_space.py` and its Space README were deleted, and the docs now cover Render only. Koyeb was never in the docs (it's closed to new accounts).
+
+## UI v3 (orange and slate design)
+The look comes from a static prototype; behaviour, API calls and scroll logic are unchanged. Where the prototype and the quality rules disagreed:
+- **Contrast.** White on `#d85e35` is 3.8:1, so filled buttons use `#c24d26` in light mode, and dark text on `#f07a50` in dark mode. `#d85e35` stays for the large title, icons and rules. The greys used for text are darker than in the prototype, and nothing is under 12 px.
+- **No invented data.** Left out: file sizes and types of the demo documents, "just now", "every claim is linked" and a "more" button that did nothing. A refusal says "Checked the 6 closest passages", which is what the API returns, not a total.
+- **Two columns from 1024 px**, not 760: below that the viewer is still the bottom sheet, because the PDF is unreadable in a 340 px column.
+- **Upload starts as soon as a file is chosen.** The prototype's extra "Process document" step only served its simulation.
+- **"Clear conversation" was dropped**: it did the same as "New chat".

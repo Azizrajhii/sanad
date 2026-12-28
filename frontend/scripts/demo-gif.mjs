@@ -50,6 +50,9 @@ try {
   await page.getByText(/highlighted passage on page 4/).waitFor()
   await pause(2500)
   await ask('Quel est le salaire du directeur ?')
+  await pause(1500)
+  await page.getByText('You could ask instead').hover()
+  await page.mouse.wheel(0, 2000) // the whole refusal
   await pause(2500)
 } catch (err) {
   await page.screenshot({ path: `${DIR}/../demo-gif-failure.png` })

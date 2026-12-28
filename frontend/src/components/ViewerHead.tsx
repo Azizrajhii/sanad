@@ -25,7 +25,7 @@ export function ViewerCitation({ cite }: { cite: ViewerTarget['cite'] }) {
     <div className="viewer-cite">
       <p className="label flex items-center gap-2"><span className="cite-mini">{cite.id}</span> Selected citation</p>
       {cite.section && <p className="mt-1.5 truncate text-[13px] font-semibold" title={cite.section}>{cite.section}</p>}
-      <p className="meta first-letter:uppercase">highlighted passage on page {cite.page}<span className="sep">paragraph {cite.paragraph_index}</span></p>
+      <p className="meta first-letter:uppercase">highlighted passage on page {cite.page}<span className="sep"> paragraph {cite.paragraph_index}</span></p>
     </div>
   )
 }

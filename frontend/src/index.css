@@ -24,7 +24,7 @@
   .title { font: 800 28px/1.18 var(--font-display); letter-spacing: -0.045em; text-wrap: balance; }
   .period { color: var(--accent); }
   .dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-  .sep::before { content: ''; display: inline-block; width: 3px; height: 3px; margin-inline: 7px; vertical-align: middle; border-radius: 50%; background: var(--faint); }
+  .sep::before { content: ''; display: inline-block; width: 3px; height: 3px; margin-inline: 7px 0; vertical-align: middle; border-radius: 50%; background: var(--faint); }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
   button.card:hover { border-color: var(--accent); }
   .btn {
