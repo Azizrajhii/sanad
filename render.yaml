@@ -19,3 +19,5 @@ services:
       # Read by the frontend build (Docker build arg of the same name).
       - key: VITE_UPWORK_URL
         value: https://www.upwork.com/freelancers/~0133b594276e5c594c
+      - key: VITE_PORTFOLIO_URL
+        value: https://azizrajhii.github.io

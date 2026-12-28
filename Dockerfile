@@ -9,7 +9,7 @@ WORKDIR /web/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
-ARG VITE_PORTFOLIO_URL=#
+ARG VITE_PORTFOLIO_URL=https://azizrajhii.github.io
 ARG VITE_UPWORK_URL=https://www.upwork.com/freelancers/~0133b594276e5c594c
 ENV VITE_PORTFOLIO_URL=$VITE_PORTFOLIO_URL VITE_UPWORK_URL=$VITE_UPWORK_URL
 RUN npm run build
