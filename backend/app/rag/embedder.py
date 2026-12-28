@@ -8,7 +8,6 @@ import logging
 import sqlite3
 import threading
 import time
-from functools import lru_cache
 
 import numpy as np
 
@@ -58,13 +57,22 @@ class _DiskCache:
 _cache = _DiskCache()
 
 
-@lru_cache(maxsize=1)
-def _client():  # noqa: ANN202 - genai.Client
-    from google import genai
+_client_lock = threading.Lock()
+_client_instance = None
 
-    if not config.GEMINI_API_KEY:
-        raise LLMError("config", "GEMINI_API_KEY is not set")
-    return genai.Client(api_key=config.GEMINI_API_KEY)
+
+def _client():  # noqa: ANN202 - genai.Client
+    """One shared Gemini client, created once even when the first requests arrive at the same moment."""
+    global _client_instance
+    if _client_instance is None:
+        with _client_lock:
+            if _client_instance is None:
+                from google import genai
+
+                if not config.GEMINI_API_KEY:
+                    raise LLMError("config", "GEMINI_API_KEY is not set")
+                _client_instance = genai.Client(api_key=config.GEMINI_API_KEY)
+    return _client_instance
 
 
 def _gemini(texts: list[str], task: str, retries: int) -> np.ndarray:

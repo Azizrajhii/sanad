@@ -73,7 +73,7 @@ def _safe(text: str) -> str:
     return text.replace("<", "‹").replace(">", "›")  # documents can never open or close our delimiters
 
 
-def build_prompt(hits: list[Hit], question: str) -> str:
+def build_prompt(hits: list[Hit], question: str, reply_language_of: str | None = None) -> str:
     parts = ["<sources>"]
     for i, h in enumerate(hits, start=1):
         c = h.chunk
@@ -85,6 +85,12 @@ def build_prompt(hits: list[Hit], question: str) -> str:
         "</sources>", "", "<question>", _safe(question), "</question>", "",
         "Answer from the sources only. Every factual sentence must end with its [n] citation, e.g. \"... 30 jours [2].\"",
     ]
+    if reply_language_of and reply_language_of.strip() != question.strip():
+        parts += [
+            "", "<user_message>", _safe(reply_language_of), "</user_message>",
+            "Write the answer in the language and script of <user_message> (the user's own words), "
+            "even if the question above or earlier turns use another language.",
+        ]
     return "\n".join(parts)
 
 
@@ -190,7 +196,7 @@ def chat_events(index: Index, llm: LLMProvider, question: str, history: list[Tur
         t_ret = time.perf_counter()
         hits = retrieve(index, query)
         retrieval_ms = int((time.perf_counter() - t_ret) * 1000)
-        prompt = build_prompt(hits, query)
+        prompt = build_prompt(hits, query, reply_language_of=question)
         raw: list[str] = []
         try:
             for piece in llm.stream(SYSTEM_PROMPT, prompt):
