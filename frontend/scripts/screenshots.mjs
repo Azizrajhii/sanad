@@ -49,7 +49,7 @@ if (want('04')) {
   const { ctx, page } = await desktop('light')
   await page.getByRole('button', { name: 'Try your own PDF' }).first().click()
   await page.getByTestId('upload-input').setInputFiles(UPLOAD_PDF)
-  await page.getByText('Answering from').waitFor({ timeout: 120_000 })
+  await page.getByText('asking your own document').waitFor({ timeout: 120_000 })
   await ask(page, 'How much is the training budget per employee?')
   await page.getByRole('button', { name: /^Source 1:/ }).first().click()
   await page.getByTestId('highlight').first().waitFor()
@@ -64,7 +64,7 @@ if (want('05')) {
   await page.goto(BASE)
   await page.getByRole('button', { name: 'What is the refund policy?' }).click()
   await page.getByText('Copy answer').waitFor({ timeout: 60_000 })
-  await page.getByText('Sources', { exact: true }).scrollIntoViewIfNeeded()
+  await page.getByText('Referenced passages').scrollIntoViewIfNeeded()
   await shot(page, '05-mobile')
   await page.getByRole('button', { name: /^Source 1:/ }).first().click()
   await page.getByTestId('highlight').first().waitFor()
@@ -105,7 +105,7 @@ if (want('07')) {
     else if (line.trim()) html += `<p>${inline(line)}</p>`
   }
   flush()
-  const css = `body{font-family:Georgia,serif;margin:0;background:#f6f1e7;color:#14161a}main{max-width:1100px;margin:40px auto;background:#fffdf8;border:1px solid #908b82;border-radius:4px;padding:40px 48px}h1{font-weight:400;margin:0 0 8px;font-size:30px}h2{margin-top:28px;font-size:19px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border-bottom:1px solid #d5d0c6;padding:8px 10px;text-align:left}th{background:#eae5db}p,li{font-size:14px;line-height:1.6}code{background:#eae5db;padding:1px 5px;border-radius:2px}`
+  const css = `body{font-family:'Segoe UI',sans-serif;margin:0;background:#f4f6f7;color:#182328}main{max-width:1100px;margin:40px auto;background:#fff;border:1px solid #dfe5e7;border-radius:10px;padding:40px 48px}h1{font-weight:800;letter-spacing:-.03em;margin:0 0 8px;font-size:30px}h2{margin-top:28px;font-size:19px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border-bottom:1px solid #dfe5e7;padding:8px 10px;text-align:left}th{background:#edf1f3}p,li{font-size:14px;line-height:1.6}code{background:#edf1f3;padding:1px 5px;border-radius:2px}`
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const page = await ctx.newPage()
   await page.setContent(`<html><head><meta charset="utf-8"><style>${css}</style></head><body><main>${html}</main></body></html>`)

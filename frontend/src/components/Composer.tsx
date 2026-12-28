@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, CircleAlert, Square } from 'lucide-react'
+import { CircleAlert, Send, Square } from 'lucide-react'
 
 const MAX = 1000
 
@@ -68,18 +68,16 @@ export function Composer({ busy, isSession, onSend, onStop }: Props) {
           aria-disabled={!busy && !value.trim()}
           aria-label={busy ? 'Stop generating' : 'Send question'}
         >
-          {busy ? <Square key="stop" className="size-4 fill-current" aria-hidden /> : <ArrowUp key="send" className="size-5" strokeWidth={1.75} style={swapped.current ? undefined : { animation: 'none' }} aria-hidden />}
+          {busy ? <Square key="stop" className="size-4 fill-current" aria-hidden /> : <Send key="send" className="size-4.5" style={swapped.current ? undefined : { animation: 'none' }} aria-hidden />}
         </button>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2 font-ctl text-meta tracking-wide text-ink-muted empty:hidden">
-        <p className="hidden md:block">Enter sends, Shift+Enter adds a line</p>
-        <p className="hidden md:block">Answers come only from the documents. Check the cited sources.</p>
-        {length >= MAX * 0.8 && (
-          <p className="composer-count ms-auto inline-flex items-center gap-1 tabular-nums" data-level={length >= MAX ? 'max' : length >= MAX * 0.9 ? 'warn' : undefined}>
-            {length >= MAX && <CircleAlert className="size-4" strokeWidth={1.75} aria-hidden />}
-            {length} / {MAX}
-          </p>
-        )}
+      {/* phones: the counter shows only near the limit */}
+      <div className={`meta flex justify-between px-0.5 pt-1.5 ${length < MAX * 0.8 ? 'max-md:hidden' : ''}`}>
+        <p className="max-md:hidden">Enter to send<span className="sep">Shift+Enter for a new line</span></p>
+        <p className="composer-count ms-auto inline-flex items-center gap-1" data-level={length >= MAX ? 'max' : length >= MAX * 0.9 ? 'warn' : undefined}>
+          {length >= MAX && <CircleAlert className="size-3.5" aria-hidden />}
+          {length}/1,000
+        </p>
       </div>
       <p className="sr-only" aria-live="polite">
         {length >= MAX ? 'Character limit reached. The question can be 1,000 characters at most.' : length >= MAX * 0.9 ? '100 characters left' : ''}

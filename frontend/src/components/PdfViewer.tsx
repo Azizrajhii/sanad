@@ -1,8 +1,8 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import type { BBox } from '../api'
-import { PageLoading, ViewerHead, ViewerProblem } from './ViewerHead'
+import type { BBox, Source } from '../api'
+import { PageLoading, ViewerCitation, ViewerHead, ViewerProblem } from './ViewerHead'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
 
@@ -13,7 +13,8 @@ export interface ViewerTarget {
   page: number
   bboxes: BBox[]
   nonce: number
-  citeKey?: string // `${message id}:${source id}` of the citation that opened it
+  cite?: Source // the citation that opened it
+  citeKey?: string // `${message id}:${source id}`
 }
 
 // GAP, the "- 32" (2 x --pdf-pad) and the "- 96" below are one geometry with the .pdf-scroller CSS: change them together.
@@ -167,6 +168,7 @@ export function PdfViewer({ target }: { target: ViewerTarget }) {
           </Document>
         </Suspense>
       </div>
+      <ViewerCitation cite={target.cite} />
     </div>
   )
 }

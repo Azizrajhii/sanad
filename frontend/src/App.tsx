@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowLeft, X } from 'lucide-react'
+import { ArrowUpRight, FileText, X } from 'lucide-react'
 import { documentUrl, fetchDocuments, type ApiError, type Collection, type DocMeta, type Source } from './api'
 import { useChat } from './useChat'
 import type { ReviewState } from './review/states'
@@ -47,7 +47,7 @@ export default function App({ review }: { review?: ReviewState }) {
     window.Motion.setTheme(() => {
       flushSync(() => setDark(next))
       document.documentElement.classList.toggle('dark', next)
-      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim()
     })
     localStorage.setItem('sanad-theme', next ? 'dark' : 'light')
     announce(next ? 'Dark mode on' : 'Light mode on')
@@ -105,7 +105,7 @@ export default function App({ review }: { review?: ReviewState }) {
     lastId.current = last?.id
     if (!el || !last) return // the empty state is read from its top
     if (!newQuestion && el.scrollHeight - el.scrollTop - el.clientHeight >= 240) return
-    const start = [...el.querySelectorAll<HTMLElement>('.turn-q')].at(-1)!.offsetTop - 24 // the space above the first question
+    const start = [...el.querySelectorAll<HTMLElement>('.turn-ask')].at(-1)!.offsetTop - 24 // the space above the first question
     el.scrollTo({ top: newQuestion ? start : Math.max(el.scrollTop, start) }) // the browser stops at the end of the content
   }, [messages])
 
@@ -142,14 +142,14 @@ export default function App({ review }: { review?: ReviewState }) {
   }
   const cite = (messageId: string, s: Source, opener: HTMLElement) => {
     sheetOpener.current = opener
-    open({ docId: s.doc_id, title: s.doc_title, page: s.page, bboxes: s.bboxes, citeKey: `${messageId}:${s.id}` })
+    open({ docId: s.doc_id, title: s.doc_title, page: s.page, bboxes: s.bboxes, cite: s, citeKey: `${messageId}:${s.id}` })
   }
 
   const viewerShown = tab === 'viewer' && (desktop || drawer)
   const openId = (messageId: string) => (viewerShown && target?.citeKey?.startsWith(`${messageId}:`) ? Number(target.citeKey.slice(messageId.length + 1)) : undefined)
 
   const panel = (close?: () => void) => (
-    <Panel tab={tab} onTab={setTab} target={target} onClose={close}>
+    <Panel tab={tab} onTab={setTab} target={target} count={docs?.length} onClose={close}>
       <DocumentsList
         docs={docs}
         failed={docsFailed}
@@ -167,7 +167,7 @@ export default function App({ review }: { review?: ReviewState }) {
 
   return (
     <div className="app relative flex h-dvh flex-col overflow-clip">
-      <a href="#question" className="sr-only z-(--z-skip) focus:not-sr-only focus:absolute focus:m-2 focus:bg-(--color-cta) focus:px-4 focus:py-3 focus:text-ui focus:text-(--color-on-cta)">Skip to the question field</a>
+      <a href="#question" className="sr-only z-50 focus:not-sr-only focus:absolute focus:m-2 focus:rounded-md focus:bg-(--accent-fill) focus:px-4 focus:py-3 focus:text-sm focus:text-(--on-accent)">Skip to the question field</a>
       <Header
         dark={dark}
         onToggleTheme={toggleTheme}
@@ -179,40 +179,39 @@ export default function App({ review }: { review?: ReviewState }) {
           setDrawer(true)
         }}
       />
-      <div className="flex min-h-0 flex-1">
+      {collection === 'session' && sessionDoc && (
+        <div className="banner">
+          <p className="flex min-w-0 max-w-full items-center gap-2 max-sm:pt-2">
+            <FileText className="size-4 flex-none" aria-hidden />
+            <span className="flex-none">You’re asking your own document</span>
+            <strong className="truncate font-semibold max-sm:hidden" title={sessionDoc.title}>{sessionDoc.title}</strong>
+          </p>
+          <p className="max-lg:hidden">Deleted after 1 hour</p>
+          <button type="button" onClick={() => switchCollection('demo')}>Back to the demo <ArrowUpRight className="size-3.5" aria-hidden /></button>
+        </div>
+      )}
+      {expired && collection === 'demo' && (
+        <div className="banner !flex-nowrap">
+          <p className="py-2">Your PDF has expired. Uploaded files are kept for 1 hour, so you are back on the demo documents.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setExpired(false)
+              focusThread()
+            }}
+            className="min-w-(--touch) justify-center"
+            aria-label="Dismiss this notice"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+      )}
+      <div className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1">
         <main className="flex min-w-0 flex-1 flex-col">
-          {collection === 'session' && sessionDoc && (
-            <div className="session-banner flex flex-none flex-wrap items-center gap-x-4 border-b border-rule bg-card px-edge py-2 text-ui" data-kind="session">
-              <p className="flex min-w-0 flex-1 basis-full gap-1.5 sm:basis-0">
-                <span className="flex-none">Answering from</span>
-                <strong className="truncate font-semibold" title={sessionDoc.title}>{sessionDoc.title}</strong>
-              </p>
-              <p className="me-auto text-ink-muted">temporary, deleted after 1 hour</p>
-              <button type="button" onClick={() => switchCollection('demo')} className="btn" aria-label="Back to the demo documents">
-                <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden /> Demo docs
-              </button>
-            </div>
-          )}
-          {expired && collection === 'demo' && (
-            <div className="session-banner flex flex-none items-center gap-4 border-b border-rule bg-card ps-edge pe-1 py-1 text-ui" data-kind="expired">
-              <p className="me-auto py-2">Your PDF has expired. Uploaded files are kept for 1 hour, so you are back on the demo documents.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setExpired(false)
-                  focusThread()
-                }}
-                className="btn-icon"
-                aria-label="Dismiss this notice"
-              >
-                <X className="size-5" strokeWidth={1.75} aria-hidden />
-              </button>
-            </div>
-          )}
           <div ref={scroller} tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto outline-offset-[-2px]">
-            <div className="mx-auto flex min-h-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-col px-edge pt-6">
+            <div className="mx-auto flex min-h-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-col px-(--pad-x) pt-4 lg:pt-6">
               {asked === 0 ? (
-                <EmptyState onAsk={askNow} onUpload={openUpload} isSession={collection === 'session'} docTitle={sessionDoc?.title} />
+                <EmptyState onAsk={askNow} isSession={collection === 'session'} docTitle={sessionDoc?.title} />
               ) : (
                 <div className="thread" role="log" aria-live="off" aria-label="Conversation">
                   {answers.map((m) => (
@@ -236,14 +235,20 @@ export default function App({ review }: { review?: ReviewState }) {
                   ))}
                 </div>
               )}
-              <Footer />
+              {!desktop && <div className="mt-auto pt-5"><Footer /></div>}
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-none px-edge pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="mx-auto w-full max-w-[calc(var(--chat-max)+2*var(--pad-x))] flex-none px-(--pad-x) pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            {desktop && asked > 0 && (
+              <p className="label mb-2 flex items-center gap-2">
+                <span className="dot" aria-hidden />Asking about <span className="text-(--text)">{collection === 'session' ? 'your PDF' : 'Nova Systems docs'}</span>
+              </p>
+            )}
             <Composer busy={busy} isSession={collection === 'session'} onSend={(q) => void (setExpired(false), ask(q))} onStop={stop} />
+            {desktop && <div className="pt-2"><Footer /></div>}
           </div>
         </main>
-        {desktop && <aside className="panel flex-none bg-card" aria-label="Documents and viewer">{panel()}</aside>}
+        {desktop && <aside className="panel flex-none" aria-label="Documents and viewer">{panel()}</aside>}
       </div>
 
       <div className="sr-status sr-only" role="status" aria-live="polite"><span key={status.n}>{status.text}</span></div>

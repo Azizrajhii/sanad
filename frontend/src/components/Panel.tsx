@@ -1,24 +1,26 @@
 import { Suspense, lazy, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { FileText, PanelRight, X } from 'lucide-react'
 import type { ViewerTarget } from './PdfViewer'
 import { ViewerBoundary } from './ViewerBoundary'
-import { PageLoading, ViewerHead } from './ViewerHead'
+import { PageLoading, ViewerCitation, ViewerHead } from './ViewerHead'
 
 // pdf.js is ~1 MB: load it only when a document is first opened.
 const PdfViewer = lazy(() => import('./PdfViewer').then((m) => ({ default: m.PdfViewer })))
 
 export type Tab = 'docs' | 'viewer'
 const LABEL: Record<Tab, string> = { docs: 'Documents', viewer: 'Viewer' }
+const ICON = { docs: FileText, viewer: PanelRight }
 
 interface Props {
   tab: Tab
   onTab: (t: Tab) => void
   target: ViewerTarget | null
+  count?: number // documents in the collection
   onClose?: () => void // sheet only
   children: ReactNode // the document list
 }
 
-export function Panel({ tab, onTab, target, onClose, children }: Props) {
+export function Panel({ tab, onTab, target, count, onClose, children }: Props) {
   // Fade between tabs, but show the first panel at once.
   const first = useRef<Tab | null>(tab)
   if (first.current !== tab) first.current = null
@@ -32,9 +34,11 @@ export function Panel({ tab, onTab, target, onClose, children }: Props) {
   }
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-none items-center border-b border-rule bg-card">
-        <div className="panel-tabs flex" role="tablist" aria-label="Documents and viewer" onKeyDown={onKeyDown}>
-          {(['docs', 'viewer'] as const).map((t) => (
+      <div className="panel-bar">
+        <div className="flex gap-5" role="tablist" aria-label="Documents and viewer" onKeyDown={onKeyDown}>
+          {(['docs', 'viewer'] as const).map((t) => {
+            const Icon = ICON[t]
+            return (
             <button
               key={t}
               id={`tab-${t}`}
@@ -47,13 +51,15 @@ export function Panel({ tab, onTab, target, onClose, children }: Props) {
               disabled={t === 'viewer' && !target}
               onClick={() => onTab(t)}
             >
-              {LABEL[t]}
+              <Icon className="size-4" aria-hidden /> {LABEL[t]}
+              {t === 'docs' && !!count && <span className="panel-count" aria-hidden>{String(count).padStart(2, '0')}</span>}
             </button>
-          ))}
+            )
+          })}
         </div>
         {onClose && (
-          <button type="button" onClick={onClose} className="btn-icon ms-auto me-1" aria-label="Close panel">
-            <X className="size-5" strokeWidth={1.75} aria-hidden />
+          <button type="button" onClick={onClose} className="btn btn-icon ms-auto" aria-label="Close panel">
+            <X className="size-4" aria-hidden />
           </button>
         )}
       </div>
@@ -65,6 +71,7 @@ export function Panel({ tab, onTab, target, onClose, children }: Props) {
                 <div className="viewer flex h-full flex-col">
                   <ViewerHead target={target} />
                   <div className="pdf-scroller min-h-0 flex-1 overflow-hidden"><PageLoading /></div>
+                  <ViewerCitation cite={target.cite} />
                 </div>
               }
             >

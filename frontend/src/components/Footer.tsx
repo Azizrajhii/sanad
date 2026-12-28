@@ -1,3 +1,5 @@
+import { ArrowUpRight, ShieldCheck } from 'lucide-react'
+
 // The Docker build passes "#" when a URL is not set: treat it like empty, a link never points to "#".
 const LINKS = [
   ['Portfolio', import.meta.env.VITE_PORTFOLIO_URL],
@@ -6,15 +8,16 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="app-footer mt-auto pt-8 font-ctl text-meta tracking-wide text-ink-muted">
-      <p className="pb-2 text-balance md:hidden">Answers come only from the documents. Check the cited sources.</p>
-      <div className="flex flex-wrap items-center gap-x-6 border-t border-rule py-1">
-        <p className="flex min-h-touch items-center">
-          <span>Built by <span translate="no" className="font-semibold text-ink">Aziz Rajhi</span></span>
-        </p>
+    <footer className="flex flex-wrap items-center justify-between gap-x-4 text-xs text-(--muted)">
+      <p className="flex items-center gap-1.5">
+        <ShieldCheck className="size-3.5 flex-none text-(--green)" aria-hidden /> Answers come only from the documents. Check the cited sources.
+      </p>
+      <div className="flex flex-wrap items-center gap-x-4">
+        <p>Built by <b translate="no" className="font-semibold text-(--text)">Aziz Rajhi</b></p>
         {LINKS.map(([label, url]) => (
-          <a key={label} href={url} target="_blank" rel="noopener" className="link">
+          <a key={label} href={url} target="_blank" rel="noopener" className="link min-w-(--touch)">
             {label}
+            <ArrowUpRight className="size-3" aria-hidden />
             <span className="sr-only"> opens in a new tab</span>
           </a>
         ))}

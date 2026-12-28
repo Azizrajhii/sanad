@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/instrument-serif/400.css' // latin + latin-ext, each with its unicode-range
-import '@fontsource-variable/newsreader/wght.css'
-import '@fontsource-variable/jetbrains-mono/wght.css'
+import '@fontsource-variable/manrope/wght.css' // each file has its unicode-range: latin-ext loads only when needed
+import '@fontsource-variable/dm-sans/wght.css'
+import '@fontsource/dm-mono/400.css'
+import '@fontsource/dm-mono/500.css'
 import './index.css'
 import './styles/motion.css'
 import './motion.js'

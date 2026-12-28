@@ -1,26 +1,31 @@
 import type { ReactNode } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, FileText } from 'lucide-react'
 import type { ViewerTarget } from './PdfViewer'
 
 /** Viewer title bar. Separate from PdfViewer so the loading fallback can show it before the pdf.js chunk arrives. */
 export function ViewerHead({ target, status = `Page ${target.page}` }: { target: ViewerTarget; status?: string }) {
   return (
-    <div className="viewer-head flex-none border-b border-rule bg-card ps-4 pe-1 pb-2">
-      <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 truncate text-ui font-semibold" title={target.title}>{target.title}</p>
-        <a href={target.url} target="_blank" rel="noopener" className="btn-icon" aria-label="Open PDF in a new tab">
-          <ExternalLink className="size-5" strokeWidth={1.75} aria-hidden />
-        </a>
+    <div className="viewer-head">
+      <span className="viewer-icon"><FileText className="size-4" aria-hidden /></span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[13px] font-semibold" title={target.title}>{target.title}</p>
+        <p className="meta">{status}</p>
       </div>
-      <p className="viewer-status flex flex-wrap items-center gap-x-4 text-meta">
-        <span className="font-cite font-medium">{status}</span>
-        {target.bboxes.length > 0 && (
-          <span className="inline-flex items-center gap-1.5 font-ctl tracking-wide">
-            <span className="hl-swatch" aria-hidden />
-            <span>highlighted passage on page {target.page}</span>
-          </span>
-        )}
-      </p>
+      <a href={target.url} target="_blank" rel="noopener" className="btn btn-icon" aria-label="Open PDF in a new tab" title="Open PDF in a new tab">
+        <ExternalLink className="size-4" aria-hidden />
+      </a>
+    </div>
+  )
+}
+
+/** The citation that opened the viewer, under the page. */
+export function ViewerCitation({ cite }: { cite: ViewerTarget['cite'] }) {
+  if (!cite) return null
+  return (
+    <div className="viewer-cite">
+      <p className="label flex items-center gap-2"><span className="cite-mini">{cite.id}</span> Selected citation</p>
+      {cite.section && <p className="mt-1.5 truncate text-[13px] font-semibold" title={cite.section}>{cite.section}</p>}
+      <p className="meta first-letter:uppercase">highlighted passage on page {cite.page}<span className="sep">paragraph {cite.paragraph_index}</span></p>
     </div>
   )
 }
@@ -36,7 +41,7 @@ export function PageLoading({ style }: { style?: React.CSSProperties }): ReactNo
 
 export function ViewerProblem({ url, text }: { url: string; text: string }) {
   return (
-    <div role="alert" className="grid justify-items-start p-4 text-ui">
+    <div role="alert" className="grid justify-items-start p-5 text-sm">
       <p>{text}</p>
       <a href={url} target="_blank" rel="noopener" className="link">Open the PDF in a new tab</a>
     </div>

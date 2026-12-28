@@ -43,7 +43,7 @@ test('theme is light whatever the OS prefers, and the choice is remembered', asy
 
 test('empty state starts at its top and no link points to "#"', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: /documents anything/ })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('heading', { name: /Answers live in your documents/ })).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('button', { name: 'Combien de jours de congé par an ?' })).toBeInViewport({ ratio: 1 })
   await expect(page.locator('a[href="#"], a[href=""]')).toHaveCount(0)
 })
@@ -51,7 +51,7 @@ test('empty state starts at its top and no link points to "#"', async ({ page })
 test('a production build ignores the ?state=… review switches', async ({ page }) => {
   test.skip(!production, 'the dev server keeps the switches')
   await page.goto('/?state=refusal&theme=dark')
-  await expect(page.getByRole('heading', { name: /documents anything/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Answers live in your documents/ })).toBeVisible()
   await expect(page.getByText('Copy answer')).toHaveCount(0)
   await expect(page.locator('html')).not.toHaveClass(/dark/)
 })
@@ -241,7 +241,7 @@ const newestTurn = (page: Page) =>
     const line = document.createRange()
     line.selectNodeContents(first)
     const { top: lineTop, bottom: lineBottom } = line.getClientRects()[0]
-    return { question: Math.round(turn.querySelector('.turn-q')!.getBoundingClientRect().top - top), line: Math.round(lineTop - top), lineBottom: lineBottom - top, height: scroller.clientHeight, scrollTop: scroller.scrollTop }
+    return { question: Math.round(turn.querySelector('.turn-ask')!.getBoundingClientRect().top - top), line: Math.round(lineTop - top), lineBottom: lineBottom - top, height: scroller.clientHeight, scrollTop: scroller.scrollTop }
   })
 const expectStartVisible = async (page: Page, what: string) => {
   const at = await newestTurn(page)
@@ -287,7 +287,7 @@ for (const [width, height] of [[1440, 900], [1440, 1080], [390, 844]]) {
 test('following an answer stops when the reader scrolls away and never moves backwards', async ({ page }) => {
   await controlChat(page)
   await page.goto('/')
-  await expect(page.locator('.suggestion').first()).toBeVisible()
+  await expect(page.locator('.question-card').first()).toBeVisible()
   await askQuestion(page, 'first ?')
   await send(page, { ...long, type: 'done' })
   await askQuestion(page, 'second ?')

@@ -24,3 +24,4 @@ frontend/demo-gif-failure.png
 .ruff_cache/
 eval/*.tmp.md
 PROMPT*.md
+design/

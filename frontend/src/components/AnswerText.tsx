@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Source } from '../api'
 
 interface Props {
@@ -27,12 +28,14 @@ const closeBold = (line: string) => {
   return open.split('**').length % 2 ? open : `${open}**`
 }
 
+const arrow = <ArrowUpRight className="size-2.5" aria-hidden />
+
 /** Tiny markdown subset (paragraphs, bullet/numbered lists, **bold**) with [n] citations as pills. */
 export function AnswerText({ text, sources, streaming, openId, onCite }: Props) {
   const pill = (n: number, key: string): ReactNode => {
     const src = sources.find((s) => s.id === n)
     // Inert placeholder with the same box until the source is known (sources arrive with the final event).
-    if (!src) return <span key={key} className="cite-ph" aria-hidden>{n}</span>
+    if (!src) return <span key={key} className="cite-ph" aria-hidden>{n}{arrow}</span>
     return (
       <button
         key={key}
@@ -44,7 +47,7 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
         title={`${src.doc_title}, page ${src.page}`}
         aria-label={`Source ${n}: ${src.doc_title}, page ${src.page}`}
       >
-        {n}
+        {n}{arrow}
       </button>
     )
   }

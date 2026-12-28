@@ -46,7 +46,7 @@ export function reviewState(params: URLSearchParams): ReviewState {
     case 'answer-open': {
       const messages = turn(REC.conge)
       const s = REC.conge.done.sources[0]
-      return { messages, target: { docId: s.doc_id, title: s.doc_title, url: documentUrl(s.doc_id, 'demo'), page: s.page, bboxes: s.bboxes, nonce: 1, citeKey: `${messages[1].id}:${s.id}` } }
+      return { messages, target: { docId: s.doc_id, title: s.doc_title, url: documentUrl(s.doc_id, 'demo'), page: s.page, bboxes: s.bboxes, cite: s, nonce: 1, citeKey: `${messages[1].id}:${s.id}` } }
     }
     case 'refusal': return { messages: turn(REC.refusal) }
     case 'error': return { messages: turn(REC.conge, { ...blank, status: 'error', error: error(params.get('code') ?? 'unavailable') }) }

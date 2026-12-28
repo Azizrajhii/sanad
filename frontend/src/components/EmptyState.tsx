@@ -1,4 +1,4 @@
-import { Check, Upload } from 'lucide-react'
+import { ChevronRight, Languages } from 'lucide-react'
 
 export const SUGGESTIONS: { q: string; lang: string }[] = [
   { q: 'Combien de jours de congé par an ?', lang: 'FR' },
@@ -9,57 +9,50 @@ export const SUGGESTIONS: { q: string; lang: string }[] = [
   { q: 'Quel est le salaire du directeur ?', lang: 'FR' },
 ]
 
-const LANG: Record<string, string> = { FR: 'Français', EN: 'English' }
 const REFUSED = 'Quel est le salaire du directeur ?'
-
-export function Suggestion({ q, lang, onAsk }: { q: string; lang: string; onAsk: (q: string) => void }) {
-  return (
-    <button type="button" onClick={() => onAsk(q)} className="row suggestion" data-kind={q === REFUSED ? 'refusal' : undefined}>
-      <span className="font-medium text-balance">{q}</span>
-      <span className="font-ctl text-meta tracking-wide text-ink-muted">{LANG[lang]}</span>
-      {q === REFUSED && (
-        <span className="col-span-full mt-1 flex items-center gap-1.5 font-ctl text-meta tracking-wide text-ink-muted">
-          <Check className="size-4 text-ok" strokeWidth={2} aria-hidden />
-          <span className="text-balance">Not in the documents. See Sanad refuse.</span>
-        </span>
-      )}
-    </button>
-  )
-}
 
 interface Props {
   onAsk: (q: string) => void
-  onUpload: (opener: HTMLElement) => void
   isSession: boolean
   docTitle?: string
 }
 
-export function EmptyState({ onAsk, onUpload, isSession, docTitle }: Props) {
+export function EmptyState({ onAsk, isSession, docTitle }: Props) {
   if (isSession) {
     return (
-      <div className="empty py-2 md:py-8">
-        <h2 className="line-clamp-3 font-head text-hero tracking-tight text-balance wrap-anywhere">Ask anything about “{docTitle}”</h2>
-        <p className="mt-3 text-pretty">Every answer cites its page. If the answer is not in your PDF, Sanad says so.</p>
+      <div className="empty py-4">
+        <p className="label label-accent eyebrow">Your document</p>
+        <h2 className="hero line-clamp-4 !text-[clamp(28px,3.4vw,44px)]">Ask anything about “{docTitle}”</h2>
+        <p className="empty-copy">Every answer cites its page. If the answer is not in your PDF, Sanad says so.</p>
       </div>
     )
   }
   return (
-    <div className="empty md:pt-8">
-      <h2 className="font-head text-hero tracking-tight text-balance">Ask Nova Systems’ documents anything</h2>
-      <p className="mt-3 max-w-measure text-pretty">
-        Sanad reads the HR rules, handbook, client FAQ and service contract of Nova Systems, a fictional company. Every fact comes with its page. Tap a citation number to see the exact passage in the PDF.
-      </p>
-      <p id="suggestions-label" className="mt-6 mb-2 font-ctl text-ui font-semibold md:mt-8">Try a question</p>
-      <div role="group" aria-labelledby="suggestions-label" className="-mx-3 grid sm:grid-cols-2">
-        {SUGGESTIONS.map((s) => <Suggestion key={s.q} {...s} onAsk={onAsk} />)}
+    <div className="empty">
+      <p className="label label-accent eyebrow">Document intelligence</p>
+      <h2 className="hero">Answers live in <br /><em>your documents.</em></h2>
+      <p className="empty-copy">Ask in your own words. Sanad finds the exact passage, then shows you where it came from.</p>
+      <div className="label mb-2 flex justify-between">
+        <p id="suggestions-label">Try a question</p>
+        <p>{SUGGESTIONS.length} examples</p>
       </div>
-      <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-ui text-ink-muted">
-        Also works in Tunisian Derja. Try{' '}
-        <button type="button" onClick={() => onAsk('9addech men nhar congé 3andi fel 3am ?')} className="derja-try link">“9addech men nhar congé 3andi fel 3am ?”</button>
-      </p>
-      <button type="button" onClick={(e) => onUpload(e.currentTarget)} className="btn mt-4 w-full md:hidden">
-        <Upload className="size-5" strokeWidth={1.75} aria-hidden /> Try your own PDF
-      </button>
+      <div role="group" aria-labelledby="suggestions-label" className="question-grid">
+        {SUGGESTIONS.map(({ q, lang }, i) => (
+          <button key={q} type="button" onClick={() => onAsk(q)} className="card question-card" data-kind={q === REFUSED ? 'refusal' : undefined}>
+            <span className="meta self-start" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+            <span className="question-text">{q}{q === REFUSED && <small>Not in the documents</small>}</span>
+            <span className="lang">{lang}</span>
+            <ChevronRight className="size-3.5 text-(--faint)" aria-hidden />
+          </button>
+        ))}
+      </div>
+      <div className="derja">
+        <Languages className="mt-0.5 size-4 flex-none text-(--accent)" aria-hidden />
+        <p>
+          Also works in Tunisian Derja. Try{' '}
+          <button type="button" onClick={() => onAsk('9addech men nhar congé 3andi fel 3am ?')} className="derja-try">“9addech men nhar congé 3andi fel 3am ?”</button>
+        </p>
+      </div>
     </div>
   )
 }
