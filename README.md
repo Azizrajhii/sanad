@@ -1,9 +1,9 @@
 # Sanad · سند: cited answers from your company PDFs
 
-[![Live demo](https://img.shields.io/badge/live%20demo-coming%20soon-lightgrey)](#)
+[![Live demo](https://img.shields.io/badge/live%20demo-open-8A1442)](https://sanad-xa4p.onrender.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![Sanad demo: a question, a cited answer, the PDF opening on the highlighted passage, and an honest refusal](portfolio-assets/demo.gif)
+![Sanad demo: the home page, a question, a cited answer with the PDF open on the highlighted passage, and an honest refusal](portfolio-assets/demo.gif)
 
 **Ask your company documents a question and get an answer where every fact links to the exact page, with the passage highlighted in the PDF.**
 
@@ -13,11 +13,28 @@ Sanad is a retrieval-augmented (RAG) chatbot for company PDFs such as HR rules, 
 
 - **Answers only from the documents.** Every sentence ends with a numbered citation, and clicking one opens the PDF on that page with the paragraph highlighted.
 - **Says "not in the documents"** instead of inventing an answer, and suggests a related question the documents can answer.
-- **Speaks the user's language:** French, English, Arabic and Tunisian Derja ("9addech men nhar congé fel 3am?").
+- **Understands French, English and Tunisian Derja** ("9addech men nhar congé fel 3am?").
 - **Try your own PDF.** Upload a PDF (≤ 5 MB, ≤ 20 pages) and chat with it. It stays private to your session and is deleted after an hour.
 - **Runs on a free 512 MB server.** There is no local model: embeddings and answers come from the Gemini API, and the whole server peaks at about 125 MB of RAM.
 
 The demo uses four documents of a fictional Tunisian company, *Nova Systems SARL*.
+
+## The website
+
+| Page | What it is for |
+|---|---|
+| `/` | What Sanad does, with a real cited answer joined to its page |
+| `/demo` | The chatbot beside the PDF. On a wide screen a new answer opens its first source by itself |
+| `/documents` | The four demo documents, with questions to try |
+| `/documents/:id` | A reader with page list, search that ignores accents, and zoom |
+| `/how-it-works` | The eight steps from PDF to marked paragraph |
+| `/evaluation` | All 35 test questions with their answers and results |
+
+| Home | Evaluation |
+|---|---|
+| ![Home page](portfolio-assets/01-home.jpg) | ![Evaluation page](portfolio-assets/07-eval-report.jpg) |
+
+Every page is in [portfolio-assets/pages](portfolio-assets/pages), on desktop and phone. The same demo as a video: [demo.mp4](portfolio-assets/demo.mp4).
 
 ## How it works
 
@@ -68,7 +85,7 @@ Measured on 35 questions: 30 answerable ones (French, English and Derja) and 5 t
 | Embeddings | Gemini `gemini-embedding-001` (768 dims), batched, cached on disk by text hash |
 | Search | NumPy cosine similarity + `rank_bm25`, fused with RRF |
 | LLM | Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.5-flash`) behind an `LLMProvider` interface |
-| Frontend | React 19, TypeScript (strict), Vite, Tailwind CSS 4, react-pdf |
+| Frontend | React 19, TypeScript (strict), Vite, Tailwind CSS 4, React Router, react-pdf. Each page is rendered to HTML at build time |
 | Tests | pytest (offline fakes for the LLM and embeddings), Playwright end-to-end on desktop and mobile |
 | Deploy | One Docker image (FastAPI serves the built frontend) on Render's free plan |
 
@@ -120,6 +137,7 @@ See [DEPLOY.md](DEPLOY.md). Render's free web service (512 MB, no card) deploys 
 2. Build the index once with `cd backend; .venv\Scripts\python -m app.ingest`. It is idempotent, so unchanged files are skipped. Commit `backend/data/index/` so the server starts without any API call.
 3. Edit the suggested questions in `frontend/src/components/EmptyState.tsx`, then run `.venv\Scripts\python -m app.scripts.build_suggested_cache` to pre-compute their answers.
 4. Write a few of your own questions in `eval/questions.jsonl` and run the eval. It's the quickest way to see whether the answers can be trusted on your documents.
+5. For the website around the chatbot, describe your documents in `frontend/src/data/documents.json`, then run `backend\.venv\Scripts\python scripts\build_frontend_data.py`. It writes the page images, the search data and the numbers shown. Its worked examples point to three questions of the demo evaluation, so change those too, along with the texts in `frontend/src/routes/`.
 
 Well-structured documents (chapters, articles, numbered sections) give the best citations, because headings are detected from font size and bold text.
 
@@ -135,11 +153,11 @@ backend/
     scripts/    build_suggested_cache
   data/         committed demo index and pre-computed suggested answers
   tests/        pytest suite
-frontend/       React app; e2e/ Playwright tests; scripts/ screenshot and GIF recorders
+frontend/       React app (src/routes: one file per page); e2e/ Playwright tests; scripts/ pre-render, screenshots, GIF
 demo-docs/      fictional Nova Systems PDFs and their generator
 eval/           questions, eval runner, report
-scripts/        measure_memory.py
-portfolio-assets/  screenshots, demo GIF, portfolio texts
+scripts/        measure_memory.py, build_frontend_data.py (the website's data, from the eval files and the PDFs)
+portfolio-assets/  screenshots, demo GIF and video, portfolio texts
 ```
 
 ## Limitations

@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleAlert, Send, Square } from 'lucide-react'
+import { ArrowUp, CircleAlert, Square } from 'lucide-react'
 
 const MAX = 1000
 
 interface Props {
   busy: boolean
   isSession: boolean
+  prefill?: string // put in the field once, not sent
   onSend: (q: string) => void
   onStop: () => void
 }
 
-export function Composer({ busy, isSession, onSend, onStop }: Props) {
+export function Composer({ busy, isSession, prefill, onSend, onStop }: Props) {
   const [value, setValue] = useState('')
   const ref = useRef<HTMLTextAreaElement>(null)
   const length = value.length
@@ -23,6 +24,12 @@ export function Composer({ busy, isSession, onSend, onStop }: Props) {
     el.style.height = 'auto'
     el.style.height = `${Math.min(el.scrollHeight, 160)}px`
   }, [value])
+
+  useEffect(() => {
+    if (!prefill) return
+    setValue(prefill.slice(0, MAX))
+    if (window.matchMedia('(min-width: 64rem)').matches) ref.current!.focus() // on a phone the keyboard would cover the screen
+  }, [prefill])
 
   function submit() {
     const q = value.trim()
@@ -68,19 +75,19 @@ export function Composer({ busy, isSession, onSend, onStop }: Props) {
           aria-disabled={!busy && !value.trim()}
           aria-label={busy ? 'Stop generating' : 'Send question'}
         >
-          {busy ? <Square key="stop" className="size-4 fill-current" aria-hidden /> : <Send key="send" className="size-4.5" style={swapped.current ? undefined : { animation: 'none' }} aria-hidden />}
+          {busy ? <Square key="stop" className="fill-current" aria-hidden /> : <ArrowUp key="send" style={swapped.current ? undefined : { animation: 'none' }} aria-hidden />}
         </button>
       </div>
       {/* phones: the counter shows only near the limit */}
-      <div className={`meta flex justify-between px-0.5 pt-1.5 ${length < MAX * 0.8 ? 'max-md:hidden' : ''}`}>
-        <p className="max-md:hidden">Enter to send<span className="sep"> Shift+Enter for a new line</span></p>
+      <div className={`meta composer-hint ${length < MAX * 0.8 ? 'max-lg:hidden' : ''}`}>
+        <p className="max-lg:hidden">Enter to send, Shift+Enter for a new line</p>
         <p className="composer-count ms-auto inline-flex items-center gap-1" data-level={length >= MAX ? 'max' : length >= MAX * 0.9 ? 'warn' : undefined}>
-          {length >= MAX && <CircleAlert className="size-3.5" aria-hidden />}
+          {length >= MAX && <CircleAlert aria-hidden />}
           {length}/1,000
         </p>
       </div>
       <p className="sr-only" aria-live="polite">
-        {length >= MAX ? 'Character limit reached. The question can be 1,000 characters at most.' : length >= MAX * 0.9 ? '100 characters left' : ''}
+        {length >= MAX ? 'Character limit reached. The question can be 1,000 characters at most.' : length >= MAX * 0.9 ? '100 characters or fewer left' : ''}
       </p>
     </form>
   )

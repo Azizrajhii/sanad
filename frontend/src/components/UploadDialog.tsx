@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
-import { Check, CircleAlert, CloudUpload, FileText, LoaderCircle, ShieldCheck, X } from 'lucide-react'
+import { Check, CloudUpload, FileText, LoaderCircle, TriangleAlert, X } from 'lucide-react'
+import { External } from './Footer'
 import { uploadPdf, type DocMeta } from '../api'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -89,12 +90,9 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
     >
       <div className="grid gap-4 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="label label-accent">Personal document demo</p>
-            <h2 id="upload-title" className="title mt-1.5 !text-2xl">Try your own PDF<span className="period" aria-hidden>.</span></h2>
-          </div>
-          <button type="button" onClick={close} disabled={busy} title={busy ? 'Wait until the upload finishes' : undefined} className="btn btn-icon" aria-label="Close">
-            <X className="size-4" aria-hidden />
+          <h2 id="upload-title" className="dialog-title">Try your own PDF</h2>
+          <button type="button" onClick={close} disabled={busy} title={busy ? 'Wait until the upload finishes' : undefined} className="btn btn-icon btn-quiet" aria-label="Close">
+            <X aria-hidden />
           </button>
         </div>
 
@@ -116,26 +114,26 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
             }}
             className="upload-drop"
           >
-            <span className="drop-icon"><CloudUpload className="size-6" aria-hidden /></span>
+            <CloudUpload aria-hidden />
             <b>{dragging ? 'Drop to upload' : 'Drop your PDF here'}</b>
-            <span className="text-[13px] text-(--muted)">or <span className="font-bold text-(--accent-text) underline underline-offset-3">browse files</span></span>
-            <span id="upload-limits" className="label mt-4">1 PDF<span className="sep"> max 5 MB</span><span className="sep"> max 20 pages</span></span>
+            <span>or <span className="link-look">browse files</span></span>
+            <span id="upload-limits" className="meta mt-3">1 PDF, up to 5 MB and 20 pages</span>
           </button>
         ) : (
-          <div className="grid min-h-50 content-center gap-5">
+          <div className="upload-progress">
             {file && (
-              <div className="card flex items-center gap-3 bg-(--surface-2) p-3">
-                <FileText className="size-5 flex-none text-(--accent)" aria-hidden />
+              <div className="upload-file">
+                <FileText aria-hidden />
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold">{file.name}</p>
-                  <p className="meta">{(file.size / 1024 / 1024).toFixed(2)} MB<span className="sep"> PDF</span></p>
+                  <p className="truncate font-semibold">{file.name}</p>
+                  <p className="meta">{(file.size / 1024 / 1024).toFixed(2)} MB, PDF</p>
                 </div>
               </div>
             )}
             <ol className="flex flex-wrap justify-between gap-2">
               {STEPS.map(([id, label], i) => (
                 <li key={id} className="step" data-state={i < step ? 'done' : i === step ? 'active' : 'todo'}>
-                  <span>{i < step ? <Check className="size-3" aria-hidden /> : i === step ? <LoaderCircle className="spin size-3" aria-hidden /> : i + 1}</span>
+                  <span>{i < step ? <Check aria-hidden /> : i === step ? <LoaderCircle className="spin" aria-hidden /> : i + 1}</span>
                   {label}
                 </li>
               ))}
@@ -145,7 +143,7 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
             </div>
           </div>
         )}
-        <p className="sr-only" aria-live="polite">{stage && (step === STEPS.length ? 'Ready' : STEPS[step][1])}</p>
+        <p className="sr-only" aria-live="polite">{stage && ['Step 1 of 3, sending the file', 'Step 2 of 3, reading the pages', 'Step 3 of 3, preparing the search', 'Your file is ready'][step]}</p>
         <input
           ref={input}
           type="file"
@@ -158,17 +156,16 @@ export function UploadDialog({ onClose, onDone, review }: Props) {
           data-testid="upload-input"
         />
         {error && (
-          <p role="alert" className="flex items-start gap-2 text-sm text-(--danger)">
-            <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden /> {error}
+          <p role="alert" className="upload-error">
+            <TriangleAlert aria-hidden /> {error}
           </p>
         )}
-        <p className="flex items-start gap-2 text-[13px] text-pretty text-(--green)">
-          <ShieldCheck className="mt-0.5 size-4 flex-none" aria-hidden />
-          Your file is temporary: used only in your session and deleted after 1 hour, or when the server restarts.
-        </p>
-        <p className="border-t border-(--line) pt-3 text-xs text-pretty text-(--muted)">
-          The PDF needs selectable text and no password. One file per session: a new upload replaces the previous one.
-        </p>
+        <div className="upload-notes">
+          <p>Used only in your session and deleted within about an hour, or when the server restarts. Its text is processed by Google’s Gemini API. Don’t upload confidential files.</p>
+          {/* a new tab, so a running upload is not lost */}
+          <External href="/how-it-works#privacy">How uploads are handled</External>
+          <p className="meta">The PDF needs selectable text and no password. A new upload replaces the previous one. Up to 5 uploads an hour.</p>
+        </div>
       </div>
     </dialog>
   )

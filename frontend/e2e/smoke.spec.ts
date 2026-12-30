@@ -5,8 +5,8 @@ test('visitor asks a suggested question, gets a cited answer and sees the highli
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   page.on('pageerror', (e) => errors.push(e.message))
 
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Sanad' })).toBeVisible()
+  await page.goto('/demo')
+  await expect(page.getByRole('heading', { name: 'Ask the documents' })).toBeVisible()
   const chips = page.getByRole('button', { name: /Combien de jours de congé|refund policy|préavis|heures du support|probation|salaire du directeur/ })
   await expect(chips).toHaveCount(6)
 
@@ -24,17 +24,17 @@ test('visitor asks a suggested question, gets a cited answer and sees the highli
 })
 
 test('switching from a long to a shorter document keeps the viewer working', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'documents panel flow is covered on desktop')
+  test.skip(isMobile, 'the document select sits beside the chat on desktop')
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/')
-  await page.getByRole('button', { name: /Règlement intérieur.*9 pages/ }).click()
+  await page.goto('/demo')
+  const shown = page.getByLabel('Document shown')
+  await shown.selectOption({ label: 'Règlement intérieur — Nova Systems SARL' })
   await expect(page.locator('[data-page="1"] canvas')).toBeVisible()
   await page.getByTestId('pdf-scroller').hover()
   await page.mouse.wheel(0, 20000) // a real gesture, so the viewer stops re-centering on the citation
   await expect(page.locator('[data-page="9"] canvas')).toBeVisible()
-  await page.getByRole('tab', { name: 'Documents' }).click()
-  await page.getByRole('button', { name: /FAQ Clients.*5 pages/ }).click()
+  await shown.selectOption({ label: 'FAQ Clients — NovaDesk by Nova Systems' })
   await expect(page.getByText('Page 1 of 5')).toBeVisible()
   await expect(page.locator('[data-page="1"] canvas')).toBeVisible()
 
@@ -47,7 +47,7 @@ test('switching from a long to a shorter document keeps the viewer working', asy
 })
 
 test('unanswerable question is refused honestly', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/demo')
   await page.getByRole('button', { name: 'Quel est le salaire du directeur ?' }).click()
   await expect(page.getByText(/no answer invented/)).toBeVisible()
 })

@@ -13,6 +13,6 @@ frames = []
 for f in files:
     im = Image.open(f).convert("RGB")
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    frames.append(im.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
+    frames.append(im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE))
 frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True, disposal=1)
 print(f"{out} — {len(frames)} frames, {sum(durations) / 1000:.1f} s, {out.stat().st_size / 1e6:.1f} MB")

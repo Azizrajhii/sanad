@@ -1,5 +1,6 @@
-import { ChevronRight, Languages } from 'lucide-react'
+import { CircleMinus } from 'lucide-react'
 
+// backend/app/scripts/build_suggested_cache.py reads the questions from this file: keep the format and the texts.
 export const SUGGESTIONS: { q: string; lang: string }[] = [
   { q: 'Combien de jours de congé par an ?', lang: 'FR' },
   { q: 'What is the refund policy?', lang: 'EN' },
@@ -10,6 +11,7 @@ export const SUGGESTIONS: { q: string; lang: string }[] = [
 ]
 
 const REFUSED = 'Quel est le salaire du directeur ?'
+const DERJA = '9addech men nhar congé 3andi fel 3am ?'
 
 interface Props {
   onAsk: (q: string) => void
@@ -20,39 +22,31 @@ interface Props {
 export function EmptyState({ onAsk, isSession, docTitle }: Props) {
   if (isSession) {
     return (
-      <div className="empty py-4">
-        <p className="label label-accent eyebrow">Your document</p>
-        <h2 className="hero line-clamp-4 !text-[clamp(28px,3.4vw,44px)]">Ask anything about “{docTitle}”</h2>
-        <p className="empty-copy">Every answer cites its page. If the answer is not in your PDF, Sanad says so.</p>
+      <div className="empty">
+        <h2 className="empty-title">Ask anything about “{docTitle}”</h2>
+        <p>Answers cite their page. If the answer is not in your PDF, Sanad says so.</p>
       </div>
     )
   }
   return (
     <div className="empty">
-      <p className="label label-accent eyebrow">Document intelligence</p>
-      <h2 className="hero">Answers live in <br /><em>your documents.</em></h2>
-      <p className="empty-copy">Ask in your own words. Sanad finds the exact passage, then shows you where it came from.</p>
-      <div className="label mb-2 flex justify-between">
-        <p id="suggestions-label">Try a question</p>
-        <p>{SUGGESTIONS.length} examples</p>
-      </div>
-      <div role="group" aria-labelledby="suggestions-label" className="question-grid">
-        {SUGGESTIONS.map(({ q, lang }, i) => (
-          <button key={q} type="button" onClick={() => onAsk(q)} className="card question-card" data-kind={q === REFUSED ? 'refusal' : undefined}>
-            <span className="meta self-start" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
-            <span className="question-text">{q}{q === REFUSED && <small>Not in the documents</small>}</span>
-            <span className="lang">{lang}</span>
-            <ChevronRight className="size-3.5 text-(--faint)" aria-hidden />
+      <h2 className="empty-title">Ask the documents</h2>
+      <p>Pick a question or write your own. The answer cites its page and paragraph.</p>
+      <div role="group" aria-label="Try a question" className="question-grid">
+        {SUGGESTIONS.map(({ q, lang }) => (
+          <button key={q} type="button" onClick={() => onAsk(q)} className="question-card">
+            <span className="question-text">
+              <span lang={lang.toLowerCase()}>{q}</span>
+              {q === REFUSED && <small><CircleMinus aria-hidden /> Not in the documents</small>}
+            </span>
+            <span className="chip">{lang}</span>
           </button>
         ))}
       </div>
-      <div className="derja">
-        <Languages className="mt-0.5 size-4 flex-none text-(--accent)" aria-hidden />
-        <p>
-          Also works in Tunisian Derja. Try{' '}
-          <button type="button" onClick={() => onAsk('9addech men nhar congé 3andi fel 3am ?')} className="derja-try">“9addech men nhar congé 3andi fel 3am ?”</button>
-        </p>
-      </div>
+      <p className="derja">
+        Sanad also understands Tunisian Derja; the answer may come in French. Try{' '}
+        <button type="button" onClick={() => onAsk(DERJA)} className="derja-try" lang="aeb-Latn">“{DERJA}”</button>
+      </p>
     </div>
   )
 }

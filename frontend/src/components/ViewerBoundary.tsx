@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react'
 import { ViewerProblem } from './ViewerHead'
 
-/** Keeps a PDF-viewer failure inside the panel instead of blanking the whole app. */
+/** Keeps a PDF-viewer failure inside the pane instead of blanking the whole page. */
 export class ViewerBoundary extends Component<{ children: ReactNode; url: string }, { failed: boolean }> {
   state = { failed: false }
 
@@ -14,6 +14,6 @@ export class ViewerBoundary extends Component<{ children: ReactNode; url: string
   }
 
   render() {
-    return this.state.failed ? <ViewerProblem url={this.props.url} text="The viewer hit a problem." /> : this.props.children
+    return this.state.failed ? <ViewerProblem url={this.props.url} text="The viewer hit a problem." onRetry={() => this.setState({ failed: false })} /> : this.props.children
   }
 }

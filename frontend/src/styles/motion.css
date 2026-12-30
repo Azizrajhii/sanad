@@ -1,32 +1,34 @@
-/* Motion only, unlayered: it wins over Tailwind utilities, so put no transition-* / animate-* on these hooks.
-   Animates transform, opacity, clip-path, stroke-dashoffset and colours; never width, height, top or left. */
+/* Sanad v4 motion. Replaces frontend/src/styles/motion.css. Unlayered: it wins over Tailwind utilities,
+   so put no transition-* / animate-* utilities on these hooks. Tokens: tokens.css, motion block.
+   Animates transform, opacity, clip-path and colours only. */
 @keyframes mo-fade { from { opacity: 0; } }
-@keyframes mo-rise { from { opacity: 0; transform: translateY(5px); } }
 @keyframes mo-fade-out { to { opacity: 0; } }
 @keyframes mo-sheet-in { from { transform: translateY(100%); } }
 @keyframes mo-sheet-out { to { transform: translateY(100%); } }
 @keyframes mo-caret { 50% { opacity: 0; } }
 @keyframes mo-spin { to { transform: rotate(360deg); } }
 @keyframes mo-hl-failsafe { to { clip-path: inset(0 0 0 0); } }
+/* hero: an explicit end frame, because "none" cannot be interpolated to an inset; nothing stays behind after the run */
+@keyframes mo-hero-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes mo-hero-stroke { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes mo-hero-edge { from { opacity: 0; } }
 
-button, a, .composer, .upload-drop {
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+/* ---- hover, focus, press: colour only, no lift ---- */
+button, a, summary, select, .composer, .upload-drop, .source, .cite, .qdot, .question-card, .page-thumb {
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .question-card:hover, .cite:hover { transform: translateY(-2px); }
-  .btn-primary:hover, .source:hover { transform: translateY(-1px); }
-  .doc-row:hover .doc-chevron { transform: translateX(3px); }
-}
-.doc-chevron { transition: transform var(--dur-fast) var(--ease-out); }
-.composer-send > svg { animation: mo-fade var(--dur-fast) var(--ease-out); } /* send <-> stop swap: the icon is keyed */
+:is(.btn-primary, .nav-cta, .composer-send, .question-card):active:not(:disabled) { transform: scale(0.98); }
 
-/* ---- turn, streaming, pending ---- */
-.turn, .answer-body, .answer-body > :not(:first-child), .answer-error { animation: mo-fade var(--dur-fast) var(--ease-out); }
+/* ---- conversation: new content fades in place, nothing rises or staggers ---- */
+.turn, .answer-body > :not(:first-child), .answer-error { animation: mo-fade var(--dur-fast) var(--ease-out); }
+.answer[data-status='done'] :is(.sources, .answer-actions), .refusal { animation: mo-fade var(--dur-base) var(--ease-out); }
 .answer-pending { animation: mo-fade var(--dur-base) var(--ease-out) var(--pending-delay) backwards; }
+.answer-pending-status > * { animation: mo-fade var(--dur-base) var(--ease-out); } /* swap to the 6 s text */
 .answer .caret { animation: mo-caret var(--dur-caret) steps(1, end) infinite; }
-.answer[data-status='done'] :is(.sources, .answer-actions), .refusal { animation: mo-rise var(--dur-base) var(--ease-settle) backwards; }
+.composer-send > svg { animation: mo-fade var(--dur-fast) var(--ease-out); }
 
-/* ---- copy: label swap inside a fixed-width stack ---- */
+/* copy label swap inside a fixed-width stack */
 .copy-labels, .copy-icons { display: inline-grid; }
 .copy-labels > *, .copy-icons > * { grid-area: 1 / 1; transition: opacity var(--dur-fast) var(--ease-out); }
 .copy-answer[data-state='idle'] :is([data-label='copied'], [data-label='error']),
@@ -34,41 +36,61 @@ button, a, .composer, .upload-drop {
 .copy-answer[data-state='error'] :is([data-label='idle'], [data-label='copied']),
 .copy-answer:not([data-state='copied']) .copy-check, .copy-answer[data-state='copied'] .copy-icon { opacity: 0; }
 
-[role='tabpanel'] { animation: mo-fade var(--dur-fast) var(--ease-out); } /* opacity only: the viewer width never changes */
-
-/* ---- citation -> PDF: the marker is drawn over the page. .hl has its final box from the first frame, only the strips
-   are clipped. Without JS or with reduced motion it is fully drawn. ---- */
-.pdf-page { isolation: isolate; } /* multiply blends against the canvas only */
+/* ---- THE moment, app: the marker is drawn over the PDF page. The .hl box is final from the first frame;
+   only the strips are clipped. Reduced motion or no script: fully drawn. ---- */
+.pdf-page { isolation: isolate; }
 .hl { display: flex; flex-direction: column; pointer-events: none; mix-blend-mode: multiply; }
 .hl-line {
-  flex: 1 1 0; background: var(--mark); clip-path: inset(0 0 0 0);
-  transition: clip-path var(--dur-mark) var(--ease-out) calc(var(--i, 0) * min(var(--hl-stagger), var(--dur-mark) / var(--n, 1)));
+  flex: 1 1 0; background: var(--color-pdf-marker); clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-mark) var(--ease-pencil) calc(var(--i, 0) * min(var(--hl-stagger), var(--dur-mark) / var(--n, 1)));
 }
 .hl::before { transition: opacity var(--dur-fast) var(--ease-out); }
-.hl[data-drawn='false']::before { opacity: 0; } /* no edge on a page that is still blank */
+.hl[data-drawn='false']::before { opacity: 0; }
 .hl[data-drawn='false'] .hl-line { clip-path: inset(0 100% 0 0); }
-.pdf-page[data-painted='true'] .hl[data-drawn='false'] .hl-line { animation: mo-hl-failsafe 1ms linear 2500ms forwards; } /* if JS never flips data-drawn */
+.pdf-page[data-painted='true'] .hl[data-drawn='false'] .hl-line { animation: mo-hl-failsafe 1ms linear 2500ms forwards; }
+/* in the sheet, do not draw while it is still sliding up */
+.sheet .hl-line { transition-delay: calc(var(--dur-base) + var(--i, 0) * min(var(--hl-stagger), var(--dur-mark) / var(--n, 1))); }
 
-/* ---- theme toggle: View Transitions crossfade; per-element transitions are off while it runs ---- */
+/* ---- THE moment, landing: CSS only, runs from first paint. No JS, no observer, nothing to hydrate.
+   Markup is the finished state; scripting off, reduced motion, ?motion=off or an old browser show it as is.
+   h1, sub, CTAs, question and all document text are never animated. ---- */
+.passage { position: relative; isolation: isolate; }
+.mark { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; pointer-events: none; }
+.mark > span { flex: 1 1 0; background: var(--color-pdf-marker); }
+.mark::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--stroke-bar)); width: var(--stroke-bar); background: var(--color-pdf-marker-edge); }
+.mark > span + span, .hl-line + .hl-line { margin-top: -1px; } /* no hairline of white between the strips */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) .hero-visual:not([data-play='done']) {
+    & .hero-answer > * { animation: mo-hero-down var(--hero-answer-dur) var(--ease-out) var(--hero-answer-delay) backwards; }
+    & .hero-link { animation: mo-hero-down var(--hero-line-dur) var(--ease-pencil) var(--hero-line-delay) backwards; }
+    & .mark > span { animation: mo-hero-stroke var(--hero-mark-dur) var(--ease-pencil) calc(var(--hero-mark-delay) + var(--i, 0) * var(--hero-mark-stagger)) backwards; }
+    & .mark::before { animation: mo-hero-edge var(--dur-fast) var(--ease-out) var(--hero-mark-delay) backwards; }
+  }
+}
+
+/* ---- theme: existing Motion.setTheme crossfade ---- */
 html[data-theming] *, html[data-theming] *::before, html[data-theming] *::after { transition: none !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-out); }
 
-/* ---- dialogs ---- */
-.sheet[open], .upload[open] { animation: mo-sheet-in var(--dur-base) var(--ease-settle) backwards; }
-:is(.sheet, .upload)[open][data-state='closing'] { animation: mo-sheet-out var(--dur-out) var(--ease-in) forwards; }
-@media (min-width: 640px) {
-  .upload[open] { animation-name: mo-rise; }
-  .upload[open][data-state='closing'] { animation-name: mo-fade-out; }
-}
-.upload[open]::backdrop { animation: mo-fade var(--dur-base) var(--ease-out) backwards; }
-.upload[open][data-state='closing']::backdrop { animation: mo-fade-out var(--dur-out) var(--ease-in) forwards; }
+/* ---- menu, sheet, dialogs ---- */
+.site-menu { opacity: 0; transition: opacity var(--dur-out) var(--ease-out), display var(--dur-out) allow-discrete, overlay var(--dur-out) allow-discrete; }
+.site-menu:popover-open { opacity: 1; }
+@starting-style { .site-menu:popover-open { opacity: 0; } }
+
+.sheet[open] { animation: mo-sheet-in var(--dur-base) var(--ease-settle) backwards; }
+.sheet[open][data-state='closing'] { animation: mo-sheet-out var(--dur-out) var(--ease-in) forwards; }
+:is(.upload, .pages-dialog)[open] { animation: mo-fade var(--dur-base) var(--ease-out); }
+:is(.upload, .pages-dialog)[open][data-state='closing'] { animation: mo-fade-out var(--dur-out) var(--ease-in) forwards; }
+:is(.upload, .pages-dialog)[open]::backdrop { animation: mo-fade var(--dur-base) var(--ease-out); }
+:is(.upload, .pages-dialog)[open][data-state='closing']::backdrop { animation: mo-fade-out var(--dur-out) var(--ease-in) forwards; }
 .upload-bar-fill { transform-origin: left; transform: scaleX(max(var(--p, 0), 0.03)); transition: transform var(--dur-base) var(--ease-out); }
 .spin { animation: mo-spin 1s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hl-line { transition: none; }
+  .hl-line, .sheet .hl-line { transition: none; }
   .answer .caret, .spin { animation: none; }
+  :is(.btn-primary, .nav-cta, .composer-send, .question-card):active { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
 :root[data-motion='off'] :is(.answer .caret, .spin) { animation: none; }
-:root[data-motion='off'] .hl-line { transition: none; }
+:root[data-motion='off'] :is(.hl-line, .sheet .hl-line) { transition: none; }
