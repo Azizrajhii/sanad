@@ -1,0 +1,54 @@
+[
+  {
+    "id": "reglement-interieur-nova",
+    "title": "Règlement intérieur — Nova Systems SARL",
+    "short": "Règlement",
+    "pages": 9,
+    "lang": "fr",
+    "langLabel": "French",
+    "description": "Working hours, remote work, leave, sickness, expenses, equipment, security and discipline.",
+    "questions": [
+      { "q": "Combien de jours de télétravail par semaine sont autorisés ?", "lang": "fr" },
+      { "q": "What is the mileage allowance when I use my personal car for work?", "lang": "en" }
+    ]
+  },
+  {
+    "id": "contrat-de-service-nova",
+    "title": "Contrat de prestation de services SaaS — NovaDesk",
+    "short": "Contrat",
+    "pages": 7,
+    "lang": "fr",
+    "langLabel": "French",
+    "description": "NovaDesk service contract: price, payment, penalties, service levels, data, confidentiality and termination.",
+    "questions": [
+      { "q": "Quel est le préavis de résiliation du contrat ?", "lang": "fr" },
+      { "q": "Quelles sont les pénalités en cas de retard de paiement ?", "lang": "fr" }
+    ]
+  },
+  {
+    "id": "faq-clients-nova",
+    "title": "FAQ Clients — NovaDesk by Nova Systems",
+    "short": "FAQ",
+    "pages": 5,
+    "lang": "fr",
+    "langLabel": "French and English",
+    "description": "Plans, billing and support in French. Refunds, privacy and account deletion in English.",
+    "questions": [
+      { "q": "Where is customer data stored?", "lang": "en" },
+      { "q": "Combien coûte la formule Business de NovaDesk ?", "lang": "fr" }
+    ]
+  },
+  {
+    "id": "employee-handbook-nova-en",
+    "title": "Employee Handbook — Nova Systems",
+    "short": "Handbook",
+    "pages": 5,
+    "lang": "en",
+    "langLabel": "English",
+    "description": "Onboarding, probation, performance reviews and bonus, training and code of conduct.",
+    "questions": [
+      { "q": "What is the probation period?", "lang": "en" },
+      { "q": "What is the annual training budget per employee?", "lang": "en" }
+    ]
+  }
+]

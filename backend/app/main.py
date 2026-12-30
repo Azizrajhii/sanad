@@ -6,7 +6,7 @@ import time
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator, Awaitable, Callable
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -65,9 +65,17 @@ if STATIC_DIR.exists():
     mimetypes.add_type("text/javascript", ".mjs")
     app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    root = STATIC_DIR.resolve()
+
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def spa(path: str) -> FileResponse:
-        file = (STATIC_DIR / path).resolve()
-        if path and file.is_file() and file.is_relative_to(STATIC_DIR.resolve()):
-            return FileResponse(file)
-        return FileResponse(STATIC_DIR / "index.html")
+        """Every page is pre-rendered to its own file: /demo -> demo.html, /documents/<id> -> documents/<id>.html."""
+        path = path.rstrip("/")
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, "Not found.")
+        for name in (path, f"{path}.html") if path else ("index.html",):
+            file = (root / name).resolve()
+            if file.is_relative_to(root) and file.is_file():
+                return FileResponse(file)
+        missing = root / "404.html"
+        return FileResponse(missing, status_code=404) if missing.is_file() else FileResponse(root / "index.html")

@@ -1,17 +1,16 @@
 // Review switches (?state=…): every state of the UI without waiting for, or calling, the chat API.
 // Answers are real final events recorded from the local backend (fixtures.json); nothing here is written by hand
 // except the length test of ?state=long.
-import { documentUrl, type ApiError, type ChatDone, type DocMeta } from '../api'
+import type { ApiError, ChatDone, DocMeta } from '../api'
 import type { ChatMessage } from '../components/Message'
-import type { ViewerTarget } from '../components/PdfViewer'
+import type { PaneTarget } from '../components/PdfPane'
 import { fromDone } from '../useChat'
 import fixtures from './fixtures.json'
 
 export interface ReviewState {
   messages?: ChatMessage[]
-  target?: ViewerTarget
+  target?: PaneTarget
   sessionDoc?: DocMeta
-  docs?: () => Promise<DocMeta[]>
   sheet?: boolean
   upload?: string
 }
@@ -46,20 +45,17 @@ export function reviewState(params: URLSearchParams): ReviewState {
     case 'answer-open': {
       const messages = turn(REC.conge)
       const s = REC.conge.done.sources[0]
-      return { messages, target: { docId: s.doc_id, title: s.doc_title, url: documentUrl(s.doc_id, 'demo'), page: s.page, bboxes: s.bboxes, cite: s, nonce: 1, citeKey: `${messages[1].id}:${s.id}` } }
+      return { messages, target: { docId: s.doc_id, title: s.doc_title, page: s.page, bboxes: s.bboxes, cite: s, nonce: 1, citeKey: `${messages[1].id}:${s.id}` } }
     }
     case 'refusal': return { messages: turn(REC.refusal) }
     case 'error': return { messages: turn(REC.conge, { ...blank, status: 'error', error: error(params.get('code') ?? 'unavailable') }) }
     case 'thread': return { messages: [REC.conge, REC.refusal, REC.preavis].flatMap((r) => turn(r)) }
     case 'long': return {
       sessionDoc: { ...uploaded, title: `${TITLE} `.repeat(5).slice(0, 120) },
-      docs: () => Promise.resolve([uploaded]),
       messages: turn(REC.refund, { question: `${'x'.repeat(200)} ${`${REC.preavis.question} `.repeat(20)}`.slice(0, 1000) }),
     }
-    case 'session': return { sessionDoc: uploaded, docs: () => Promise.resolve([uploaded]) }
-    case 'docs-loading': return { docs: () => new Promise(() => {}), sheet: true }
-    case 'docs-error': return { docs: () => Promise.reject({ code: 'http', message: '' }), sheet: true }
-    case 'viewer-error': return { target: { docId: 'missing', title: 'Missing document', url: documentUrl('missing', 'demo'), page: 1, bboxes: [], nonce: 1 } }
+    case 'session': return { sessionDoc: uploaded }
+    case 'viewer-error': return { target: { docId: 'missing', title: 'Missing document', page: 1, bboxes: [], nonce: 1 } }
     case 'sheet': return { sheet: true }
     case 'upload': return { upload: params.get('stage') ?? 'idle' }
     default: return {}

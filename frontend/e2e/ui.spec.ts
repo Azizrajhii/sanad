@@ -29,43 +29,46 @@ const send = async (page: Page, ...events: { type: string; [k: string]: unknown 
   }, events)
 }
 
-test('theme is light whatever the OS prefers, and the choice is remembered', async ({ browser, baseURL }) => {
-  const page = await (await browser.newContext({ baseURL, colorScheme: 'dark' })).newPage()
-  await page.goto('/')
+test('theme is light whatever the OS prefers, and the choice is remembered', async ({ page, isMobile }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/demo')
   await expect(page.locator('html')).not.toHaveClass(/dark/)
+  const menu = page.getByRole('button', { name: 'Menu' })
+  if (isMobile) await menu.click()
   await page.getByRole('button', { name: 'Switch to dark mode' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => ((window as any).darkBeforeApp = document.documentElement.classList.contains('dark'))))
   await page.reload()
   expect(await page.evaluate(() => (window as any).darkBeforeApp)).toBe(true) // set before first paint: no flash
+  if (isMobile) await menu.click()
   await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
 })
 
 test('empty state starts at its top and no link points to "#"', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: /Answers live in your documents/ })).toBeInViewport({ ratio: 1 })
+  await page.goto('/demo')
+  await expect(page.getByRole('heading', { name: 'Ask the documents' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('button', { name: 'Combien de jours de congé par an ?' })).toBeInViewport({ ratio: 1 })
   await expect(page.locator('a[href="#"], a[href=""]')).toHaveCount(0)
 })
 
 test('a production build ignores the ?state=… review switches', async ({ page }) => {
   test.skip(!production, 'the dev server keeps the switches')
-  await page.goto('/?state=refusal&theme=dark')
-  await expect(page.getByRole('heading', { name: /Answers live in your documents/ })).toBeVisible()
+  await page.goto('/demo?state=refusal&theme=dark')
+  await expect(page.getByRole('heading', { name: 'Ask the documents' })).toBeVisible()
   await expect(page.getByText('Copy answer')).toHaveCount(0)
   await expect(page.locator('html')).not.toHaveClass(/dark/)
 })
 
 test('mobile sheet is a real modal: Esc and Back close it and focus returns to the citation', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'the panel is a sheet below 1024px only')
+  test.skip(!isMobile, 'the viewer is a sheet below 1024px only')
   test.skip(production, NO_SWITCHES)
-  await page.goto('/?state=answer')
+  await page.goto('/demo?state=answer')
   const pill = page.getByRole('button', { name: /^Source \d+:/ }).first()
-  const sheet = page.getByRole('dialog', { name: 'Documents and viewer' })
+  const sheet = page.getByRole('dialog', { name: 'Document viewer' })
   for (const leave of [() => page.keyboard.press('Escape'), () => page.goBack()]) {
     await pill.click()
     await expect(page.getByTestId('highlight').first()).toBeInViewport()
-    await expect(page.getByRole('tab', { name: 'Viewer' })).toBeFocused()
+    await expect(sheet).toBeFocused()
     await leave()
     await expect(sheet).toHaveCount(0)
     await expect(pill).toBeFocused()
@@ -77,7 +80,7 @@ test('the marker is complete at once under reduced motion, and a user gesture st
   test.skip(isMobile, 'resizing the side panel is a desktop case')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   test.skip(production, NO_SWITCHES)
-  await page.goto('/?state=answer')
+  await page.goto('/demo?state=answer')
   await page.evaluate(() => {
     new MutationObserver(() => {
       const line = document.querySelector('.hl-line')
@@ -99,18 +102,18 @@ test('the marker is complete at once under reduced motion, and a user gesture st
 })
 
 test('the skip link moves focus to the field without scrolling the app away', async ({ page }) => {
-  for (const url of ['/', '/?state=thread']) {
+  for (const url of ['/demo', '/demo?state=thread']) {
     await page.goto(url)
-    await expect(page.getByRole('button', { name: /Règlement intérieur.*9 pages|^Documents$/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Try your own PDF' })).toBeVisible()
     await page.keyboard.press('Tab')
     await expect(page.getByRole('link', { name: 'Skip to the question field' })).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByLabel('Your question')).toBeFocused()
-    await expect(page.getByRole('heading', { name: 'Sanad' })).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.wordmark')).toBeInViewport({ ratio: 1 })
     // nothing outside the inner scrollers moved, and nothing outside them can
     const moved = await page.evaluate(() => {
       const root = document.documentElement
-      const outer = [root, document.body, document.getElementById('root')!, document.querySelector('.app')!, document.querySelector('main')!]
+      const outer = [root, document.body, document.getElementById('root')!, document.querySelector('.app-frame')!, document.querySelector('main')!]
       return [root.scrollHeight - innerHeight, ...outer.map((e) => e.scrollTop)]
     })
     expect(moved).toEqual([0, 0, 0, 0, 0, 0])
@@ -119,7 +122,7 @@ test('the skip link moves focus to the field without scrolling the app away', as
 
 test('the marker waits for the cited page to be painted', async ({ page }) => {
   test.skip(production, NO_SWITCHES)
-  await page.goto('/?state=answer')
+  await page.goto('/demo?state=answer')
   await page.evaluate(() => {
     const seen = ((window as any).seen = [] as string[])
     new MutationObserver((ms) =>
@@ -148,7 +151,7 @@ const MOCKED = [
 test('citations inside bold and long runs of citations never break or widen the answer', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void ((window as any).copied = t) } }))
   await page.route('**/api/chat', (r) => r.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ ...recorded.refund.done, type: 'done', answer: MOCKED })}\n\n` }))
-  await page.goto('/')
+  await page.goto('/demo')
   await page.getByLabel('Your question').fill('Quel préavis ?')
   await page.keyboard.press('Enter')
 
@@ -188,16 +191,16 @@ test('citations inside bold and long runs of citations never break or widen the 
 })
 
 test('widening to desktop with the sheet open leaves no dead Back press', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'the panel is a sheet below 1024px only')
+  test.skip(!isMobile, 'the viewer is a sheet below 1024px only')
   test.skip(production, NO_SWITCHES)
-  await page.goto('/?state=empty')
-  await page.goto('/?state=answer')
+  await page.goto('/demo?state=empty')
+  await page.goto('/demo?state=answer')
   await page.setViewportSize({ width: 768, height: 1024 })
   await page.getByRole('button', { name: /^Source \d+:/ }).first().click()
-  await expect(page.getByRole('dialog', { name: 'Documents and viewer' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Document viewer' })).toBeVisible()
   await page.setViewportSize({ width: 1024, height: 768 })
-  await expect(page.getByRole('dialog', { name: 'Documents and viewer' })).toHaveCount(0)
-  await expect.poll(() => page.evaluate(() => history.state)).toBeNull()
+  await expect(page.getByRole('dialog', { name: 'Document viewer' })).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => history.state?.sheet)).toBeUndefined()
   await page.goBack()
   await expect(page).toHaveURL(/state=empty/)
 })
@@ -205,7 +208,7 @@ test('widening to desktop with the sheet open leaves no dead Back press', async 
 test('every example question is visible above the field on a phone', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'phone first screen')
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/demo')
   await page.evaluate(() => document.fonts.ready)
   // the visible text, not the link's taller touch area
   const derja = await page.locator('.derja-try').evaluate((el) => {
@@ -218,7 +221,7 @@ test('every example question is visible above the field on a phone', async ({ pa
 
 test('bold that is still open while the answer streams is shown as bold, not as asterisks', async ({ page }) => {
   await controlChat(page)
-  await page.goto('/')
+  await page.goto('/demo')
   await page.getByLabel('Your question').fill('Quel préavis ?')
   await page.keyboard.press('Enter')
   const answer = page.locator('.answer-body')
@@ -266,7 +269,7 @@ for (const [width, height] of [[1440, 900], [1440, 1080], [390, 844]]) {
     await controlChat(page)
     for (const [name, done] of Object.entries(ANSWERS))
       for (const streamed of [false, true]) {
-        await page.goto('/')
+        await page.goto('/demo')
         for (const turn of ['first', 'second']) {
           const what = `${name}, ${streamed ? 'streamed' : 'at once'}, ${turn} question`
           await askQuestion(page, `${turn} ?`)
@@ -286,7 +289,7 @@ for (const [width, height] of [[1440, 900], [1440, 1080], [390, 844]]) {
 
 test('following an answer stops when the reader scrolls away and never moves backwards', async ({ page }) => {
   await controlChat(page)
-  await page.goto('/')
+  await page.goto('/demo')
   await expect(page.locator('.question-card').first()).toBeVisible()
   await askQuestion(page, 'first ?')
   await send(page, { ...long, type: 'done' })
@@ -319,7 +322,7 @@ test('following an answer stops when the reader scrolls away and never moves bac
 
 test('an error, its retry and a refusal are visible with their question', async ({ page }) => {
   await controlChat(page)
-  await page.goto('/')
+  await page.goto('/demo')
   await askQuestion(page, 'first ?')
   await send(page, { ...long, type: 'done' })
   await askQuestion(page, 'second ?')

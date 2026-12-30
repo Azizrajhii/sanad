@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import type { Source } from '../api'
 
 interface Props {
@@ -28,26 +27,27 @@ const closeBold = (line: string) => {
   return open.split('**').length % 2 ? open : `${open}**`
 }
 
-const arrow = <ArrowUpRight className="size-2.5" aria-hidden />
+/** The first letter of the text is Arabic. */
+const ARABIC_FIRST = /^\P{L}*\p{Script=Arabic}/u
 
 /** Tiny markdown subset (paragraphs, bullet/numbered lists, **bold**) with [n] citations as pills. */
 export function AnswerText({ text, sources, streaming, openId, onCite }: Props) {
   const pill = (n: number, key: string): ReactNode => {
     const src = sources.find((s) => s.id === n)
     // Inert placeholder with the same box until the source is known (sources arrive with the final event).
-    if (!src) return <span key={key} className="cite-ph" aria-hidden>{n}{arrow}</span>
+    if (!src) return <span key={key} className="cite-ph" aria-hidden>{n}</span>
     return (
       <button
         key={key}
         type="button"
         className="cite"
-        data-open={openId === n}
+        data-open={openId === n || undefined}
         aria-current={openId === n || undefined}
         onClick={(e) => onCite(src, e.currentTarget)}
         title={`${src.doc_title}, page ${src.page}`}
         aria-label={`Source ${n}: ${src.doc_title}, page ${src.page}`}
       >
-        {n}{arrow}
+        {n}
       </button>
     )
   }
@@ -57,7 +57,7 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
       const k = `${key}-${i}`
       if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={k}>{inline(part.slice(2, -2), k)}</strong>
       const [, word, id, after] = CITED.exec(part) ?? []
-      if (id) return <span key={k} className="whitespace-nowrap">{word}{pill(Number(id), k)}{after}</span>
+      if (id) return <span key={k} className="whitespace-nowrap">{word}{pill(Number(id), k)}{after && <span className="cite-after">{after}</span>}</span>
       return part
     })
 
@@ -90,5 +90,5 @@ export function AnswerText({ text, sources, streaming, openId, onCite }: Props) 
     if (line) blocks.push(<p key={`p${i}`}>{rich(line)}{end}</p>)
   })
   flush()
-  return <div className="answer-body" dir="auto">{blocks}</div>
+  return <div className="answer-body" dir="auto" lang={ARABIC_FIRST.test(text) ? 'ar' : undefined}>{blocks}</div>
 }

@@ -1,0 +1,146 @@
+{
+ "summary": {
+  "date": "2026-12-11",
+  "questions": 35,
+  "answerable": 30,
+  "unanswerable": 5,
+  "pageCited": 30,
+  "factsFound": 39,
+  "factsTotal": 40,
+  "refused": 5,
+  "wronglyRefused": 0,
+  "latency": 0.867,
+  "rankedFirst": 28,
+  "citationPrecision": 0.983,
+  "passages": 118,
+  "pages": 26
+ },
+ "examples": {
+  "q25": {
+   "id": "q25",
+   "lang": "en",
+   "question": "What is the probation period?",
+   "answer": "The probation period is 3 months for employees and 6 months for managers and executives (cadres) [2]. It can be renewed once for the same duration by a written agreement signed before the end of the first period [2].",
+   "source": {
+    "id": 2,
+    "doc_id": "employee-handbook-nova-en",
+    "doc_title": "Employee Handbook — Nova Systems",
+    "page": 2,
+    "paragraph_index": 1,
+    "section": "3. Probation period › 3.1 Duration",
+    "snippet": "The probation period is 3 months for employees and 6 months for managers and executives (cadres). It can be renewed once, for the same duration, by written agreement signed before the end of the first period.",
+    "bboxes": [
+     [
+      68.4,
+      113.4,
+      526.9,
+      158.8
+     ]
+    ],
+    "score": 0.0323
+   }
+  },
+  "q15": {
+   "id": "q15",
+   "lang": "fr",
+   "question": "Quelles sont les heures du support ?",
+   "answer": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés [1]. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques [1].",
+   "source": {
+    "id": 1,
+    "doc_id": "faq-clients-nova",
+    "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+    "page": 3,
+    "paragraph_index": 1,
+    "section": "3. Support client et niveaux de service (SLA) › 3.1 Quelles sont les heures du support ?",
+    "snippet": "Le support client est ouvert du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00 (heure de Tunis), hors jours fériés. Les clients Enterprise disposent en plus d'une astreinte 24 h/24 et 7 j/7 pour les incidents critiques.",
+    "bboxes": [
+     [
+      68.4,
+      113.4,
+      526.9,
+      158.8
+     ]
+    ],
+    "score": 0.0328
+   }
+  },
+  "q29": {
+   "id": "q29",
+   "lang": "derja",
+   "question": "9addech ynajem ykoun el remboursement mta3 repas m3a client ?",
+   "answer": "El plafond mta3 el remboursement mta3 repas m3a client walla partebaire houwa 120 TND par repas, w yzem ism el invité ykon mawjoud 3al note [1].",
+   "source": {
+    "id": 1,
+    "doc_id": "reglement-interieur-nova",
+    "doc_title": "Règlement intérieur — Nova Systems SARL",
+    "page": 6,
+    "paragraph_index": 2,
+    "section": "Chapitre 6 — Frais professionnels et remboursements › Article 6.2 — Repas",
+    "snippet": "Le plafond est de 120 TND par repas pour un repas d'affaires avec un client ou un partenaire (le nom des invités doit figurer sur la note). Pour un repas individuel pris en mission hors du gouvernorat d'affectation, le plafond est de 45 TND par repas.",
+    "bboxes": [
+     [
+      68.4,
+      184.9,
+      526.9,
+      230.3
+     ]
+    ],
+    "score": 0
+   }
+  }
+ },
+ "retrieved": [
+  {
+   "id": 1,
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "section": "3. Probation period › 3.2 During probation"
+  },
+  {
+   "id": 2,
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "section": "3. Probation period › 3.1 Duration"
+  },
+  {
+   "id": 3,
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 2,
+   "section": "3. Probation period › 3.3 End of probation review"
+  },
+  {
+   "id": 4,
+   "doc_title": "FAQ Clients — NovaDesk by Nova Systems",
+   "page": 5,
+   "section": "6. Account deletion › 6.2 Is deletion immediate?"
+  },
+  {
+   "id": 5,
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "section": "2. Onboarding › 2.4 30-day check-in"
+  },
+  {
+   "id": 6,
+   "doc_title": "Employee Handbook — Nova Systems",
+   "page": 1,
+   "section": "2. Onboarding › 2.2 Your onboarding buddy"
+  }
+ ],
+ "context": [
+  {
+   "heading": "3.2 During probation",
+   "text": "Either party may end the employment contract during the probation period with a notice of 1 week, without compensation. Remote work is not available during probation."
+  },
+  {
+   "heading": "3.3 End of probation review",
+   "text": "Two weeks before the end of the probation period, your manager holds a review meeting with you. Confirmation of your position is sent to you in writing."
+  }
+ ],
+ "refusal": {
+  "id": "u02",
+  "lang": "en",
+  "question": "Does Nova Systems offer stock options to employees?",
+  "answer": "I can't find this information in the documents. Would you like to know about the probation period duration at Nova Systems?"
+ }
+}

@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 const pushed = () => !!history.state?.sheet
 
-/** Panel as a modal sheet below 1024px. Closes with its button, Esc or the browser's Back button. */
+/** The PDF as a modal sheet below 1024px. Closes with its button, Esc or the browser's Back button. */
 export function Sheet({ children, onClose }: { children: (close: () => void) => ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const close = () => window.Motion.closeDialog(ref.current)
@@ -10,8 +10,8 @@ export function Sheet({ children, onClose }: { children: (close: () => void) => 
   useEffect(() => {
     const dialog = ref.current!
     if (!dialog.open) dialog.showModal()
-    dialog.querySelector<HTMLElement>('[role=tab][aria-selected=true]')?.focus()
-    if (!pushed()) history.pushState({ sheet: 1 }, '')
+    dialog.focus()
+    if (!pushed()) history.pushState({ ...history.state, sheet: 1 }, '') // keeps the router's own state
     window.addEventListener('popstate', close)
     return () => window.removeEventListener('popstate', close)
   }, [])
@@ -20,7 +20,8 @@ export function Sheet({ children, onClose }: { children: (close: () => void) => 
     <dialog
       ref={ref}
       className="sheet"
-      aria-label="Documents and viewer"
+      tabIndex={-1}
+      aria-label="Document viewer"
       onCancel={(e) => {
         if (e.target !== e.currentTarget) return // the file input fires a bubbling "cancel" too
         e.preventDefault()
